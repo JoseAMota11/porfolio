@@ -3,25 +3,27 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     id: "personal-library",
-    name: { en: "Personal Library Management System", es: "Sistema de Gestión de Biblioteca Personal" },
-    description: {
-      en: "Full-stack app to manage a personal book library: books, reviews and ratings, search and filters, favorites, and CSV export. REST API with JWT authentication.",
-      es: "Aplicación full-stack para gestionar una biblioteca personal: libros, reseñas y valoraciones, búsqueda y filtros, favoritos y exportación a CSV. API REST con autenticación JWT.",
+    name: {
+      en: "ReadStack — Personal Library Manager",
+      es: "ReadStack — Gestor de Biblioteca Personal",
     },
-    stack: ["Next.js", "TypeScript", "Ant Design", "Tailwind CSS", "React Hook Form", "Zod", "Express", "SQLite", "JWT"],
+    description: {
+      en: "Full-stack web application for organizing personal book collections, reviews, ratings, and favorites. Features JWT authentication, multi-user data isolation, search, filtering, pagination, CSV export, and responsive light/dark UI. Built with a REST API and automated tests.",
+      es: "Aplicación web full-stack para organizar bibliotecas personales, reseñas, valoraciones y favoritos. Incluye autenticación JWT, aislamiento de datos entre usuarios, búsqueda, filtros, paginación, exportación CSV e interfaz responsive con modo claro y oscuro. Desarrollada con una API REST y pruebas automatizadas.",
+    },
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Ant Design",
+      "Tailwind CSS",
+      "React Hook Form",
+      "Zod",
+      "Express",
+      "SQLite",
+      "JWT",
+    ],
     websiteUrl: "https://read-group-challenge.vercel.app",
-    repoUrl: "https://github.com/JoseAMota11/read-group-challenge",
-  },
-  {
-    id: "voter-eligibility",
-    name: { en: "Voter Eligibility Verification System", es: "Sistema de Verificación de Elegibilidad para Votar" },
-    description: {
-      en: "Full-stack CRUD app that registers people and checks whether each one can vote, based on Dominican nationality and legal age. Includes filters by field.",
-      es: "Aplicación CRUD full-stack que registra personas y determina si cada una puede votar, según la nacionalidad dominicana y la mayoría de edad. Incluye filtros por campo.",
-    },
-    stack: ["React", "TypeScript", "Vite", "Ant Design", "Tailwind CSS", "Express", "SQLite", "Zod"],
-    websiteUrl: "https://goetrack-project.vercel.app",
-    repoUrl: "https://github.com/JoseAMota11/goetrack-project",
+    repoUrl: "https://github.com/JoseAMota11/readstack",
   },
   {
     id: "agency-landing",
