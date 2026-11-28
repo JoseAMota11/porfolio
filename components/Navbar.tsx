@@ -17,15 +17,23 @@ export async function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b-2 border-border bg-background/92 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between gap-4">
         <a
-          href="#main"
-          className="rounded-md text-lg font-semibold tracking-tight"
+          href="#top"
+          className="group inline-flex items-center gap-2.5 rounded-lg text-base font-bold tracking-tight"
         >
-          {profile.name}
-          <span aria-hidden="true" className="text-accent">
-            .
+          <span
+            aria-hidden="true"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-accent bg-accent font-heading text-xs font-extrabold text-background shadow-[2px_2px_0_var(--foreground)] transition-transform duration-150 group-hover:-rotate-6"
+          >
+            JM
+          </span>
+          <span className="hidden sm:inline">
+            {profile.name}
+            <span aria-hidden="true" className="text-accent">
+              .
+            </span>
           </span>
         </a>
 
@@ -36,7 +44,7 @@ export async function Navbar() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="block rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+                    className="block rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface-elevated hover:text-accent"
                   >
                     {item.label}
                   </a>

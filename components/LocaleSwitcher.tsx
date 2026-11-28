@@ -27,7 +27,7 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
     <div
       role="group"
       aria-label={label}
-      className="flex items-center gap-0.5 rounded-full border border-border p-0.5"
+      className="flex items-center gap-0.5 rounded-lg border-2 border-border-strong bg-surface p-0.5 shadow-[2px_2px_0_var(--border)]"
     >
       {routing.locales.map((nextLocale) => {
         const isActive = nextLocale === locale;
@@ -40,7 +40,7 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
             aria-pressed={isActive}
             onClick={() => switchTo(nextLocale)}
             className={[
-              "rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors",
+              "cursor-pointer rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition-colors",
               isActive
                 ? "bg-accent text-background"
                 : "text-muted hover:text-foreground",

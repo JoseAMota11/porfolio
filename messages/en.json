@@ -12,8 +12,14 @@
     "language": "Language"
   },
   "hero": {
+    "availability": "Open to new opportunities",
     "viewProjects": "View projects",
-    "contactMe": "Contact me"
+    "contactMe": "Contact me",
+    "cardLabel": "Quick snapshot",
+    "cardFocus": "Core stack",
+    "cardExperience": "Experience",
+    "cardExperienceValue": "3 years in frontend",
+    "cardLanguages": "Languages"
   },
   "about": {
     "title": "About",
@@ -24,7 +30,8 @@
     "title": "Projects",
     "stackLabel": "Stack",
     "viewDemo": "Live demo",
-    "viewRepo": "Source code"
+    "viewRepo": "Source code",
+    "previewAlt": "Preview screenshot of {name}"
   },
   "experience": {
     "title": "Experience",
@@ -39,7 +46,10 @@
     "intro": "Open to new opportunities — email works best.",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "copyEmailAria": "Copy email address to clipboard"
   },
   "common": {
     "downloadCv": "Download CV"

@@ -12,8 +12,14 @@
     "language": "Idioma"
   },
   "hero": {
+    "availability": "Disponible para nuevas oportunidades",
     "viewProjects": "Ver proyectos",
-    "contactMe": "Contáctame"
+    "contactMe": "Contáctame",
+    "cardLabel": "Resumen rápido",
+    "cardFocus": "Stack principal",
+    "cardExperience": "Experiencia",
+    "cardExperienceValue": "3 años en frontend",
+    "cardLanguages": "Idiomas"
   },
   "about": {
     "title": "Sobre mí",
@@ -24,7 +30,8 @@
     "title": "Proyectos",
     "stackLabel": "Tecnologías",
     "viewDemo": "Demo",
-    "viewRepo": "Código fuente"
+    "viewRepo": "Código fuente",
+    "previewAlt": "Captura de pantalla de {name}"
   },
   "experience": {
     "title": "Experiencia",
@@ -39,7 +46,10 @@
     "intro": "Abierto a nuevas oportunidades: el correo es la mejor vía.",
     "email": "Correo",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "copyEmail": "Copiar correo",
+    "copied": "¡Copiado!",
+    "copyEmailAria": "Copiar dirección de correo al portapapeles"
   },
   "common": {
     "downloadCv": "Descargar CV"

@@ -47,14 +47,14 @@ export function MobileNav({
         aria-controls="mobile-nav"
         aria-label={isOpen ? closeLabel : openLabel}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border-2 border-border-strong bg-surface text-foreground shadow-[2px_2px_0_var(--border)] transition-all hover:border-accent hover:text-accent hover:shadow-[3px_3px_0_var(--accent)]"
       >
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={1.75}
+          strokeWidth={2}
           strokeLinecap="round"
           className="h-5 w-5"
         >
@@ -69,17 +69,17 @@ export function MobileNav({
       <div
         id="mobile-nav"
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b border-border bg-background"
+        className="absolute inset-x-0 top-full border-b-2 border-border bg-background/98 backdrop-blur-md"
       >
         <Container>
           <nav aria-label={label}>
-            <ul className="flex flex-col py-2">
+            <ul className="flex flex-col gap-1 py-3">
               {items.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="block rounded-md px-2 py-3 text-base text-muted transition-colors hover:text-foreground"
+                    className="block rounded-lg px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-surface hover:text-accent"
                   >
                     {item.label}
                   </a>

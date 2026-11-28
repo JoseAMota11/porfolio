@@ -19,6 +19,7 @@ export type Project = {
   stack: string[];
   websiteUrl: string;
   repoUrl: string;
+  image?: string;
 };
 
 export type SkillGroup = {

@@ -9,11 +9,15 @@ export async function Experience() {
   return (
     <Section id="experience" title={t("title")}>
       {experience.length > 0 ? (
-        <ul className="grid gap-6">
-          {experience.map((item) => (
-            <ExperienceItem key={item.id} experience={item} />
+        <ol className="relative space-y-8 border-l-2 border-border pl-6 sm:pl-9">
+          {experience.map((item, index) => (
+            <ExperienceItem
+              key={item.id}
+              experience={item}
+              isLatest={index === 0}
+            />
           ))}
-        </ul>
+        </ol>
       ) : (
         <p>TODO: experience</p>
       )}

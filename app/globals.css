@@ -4,23 +4,27 @@
   color-scheme: dark;
 
   --background: #0a0a0a;
-  --surface: #141414;
-  --foreground: #f2f2f2;
-  --muted: #a3a3a3;
+  --surface: #131313;
+  --surface-elevated: #1c1c1a;
+  --foreground: #f4f4f0;
+  --muted: #a8a8a3;
   --accent: #c9f24d;
-  --border: #262626;
+  --border: #2a2a28;
+  --border-strong: #3f3f3c;
 
   /* Navbar height (h-16) plus breathing room. */
-  --scroll-offset: 5rem;
+  --scroll-offset: 5.5rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
 
   --font-sans: var(--font-inter);
   --font-heading: var(--font-sora);
@@ -34,6 +38,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 h1,
@@ -64,12 +69,162 @@ h6 {
   outline: none;
 }
 
+/* Architectural dot-matrix backdrop for Hero */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    rgba(201, 242, 77, 0.16) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 26px 26px;
+}
+
+/* Tactile Neo-Brutalist card */
+.tactile-card {
+  border: 2px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: 4px 4px 0 var(--border);
+  transition:
+    transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms ease;
+}
+
+.tactile-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+/* Tactile pressable buttons */
+.tactile-btn-primary {
+  border: 2px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--background);
+  box-shadow: 4px 4px 0 rgba(201, 242, 77, 0.3);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 140ms ease;
+}
+
+.tactile-btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--foreground);
+}
+
+.tactile-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--foreground);
+}
+
+.tactile-btn-secondary {
+  border: 2px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--foreground);
+  box-shadow: 4px 4px 0 var(--border);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.tactile-btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.tactile-btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--accent);
+}
+
+/* Dark button for high-contrast lime surface */
+.tactile-btn-dark {
+  border: 2px solid var(--background);
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.32);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+    color 140ms ease;
+}
+
+.tactile-btn-dark:hover {
+  transform: translate(-2px, -2px);
+  color: var(--accent);
+  box-shadow: 6px 6px 0 #0a0a0a;
+}
+
+.tactile-btn-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0a0a0a;
+}
+
+.tactile-btn-outline-dark {
+  border: 2px solid var(--background);
+  background-color: transparent;
+  color: var(--background);
+  box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.25);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.tactile-btn-outline-dark:hover {
+  transform: translate(-2px, -2px);
+  background-color: var(--background);
+  color: var(--accent);
+  box-shadow: 6px 6px 0 #0a0a0a;
+}
+
+.tactile-btn-outline-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0a0a0a;
+}
+
+.tactile-chip {
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--surface-elevated);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.tactile-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 2px 2px 0 var(--accent);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 242, 77, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(201, 242, 77, 0);
+  }
+}
+
+.status-dot {
+  animation: status-pulse 2.2s ease-out infinite;
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     main section[id] > div:not(:focus-within) {
       animation: section-reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+      animation-range: entry 0% entry 28%;
     }
   }
 }

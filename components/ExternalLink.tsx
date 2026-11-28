@@ -4,9 +4,14 @@ import { getTranslations } from "next-intl/server";
 type ExternalLinkProps = {
   href: string;
   children: ReactNode;
+  className?: string;
 };
 
-export async function ExternalLink({ href, children }: ExternalLinkProps) {
+export async function ExternalLink({
+  href,
+  children,
+  className,
+}: ExternalLinkProps) {
   const t = await getTranslations("a11y");
 
   return (
@@ -14,7 +19,10 @@ export async function ExternalLink({ href, children }: ExternalLinkProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium text-accent underline underline-offset-4 hover:no-underline"
+      className={
+        className ??
+        "font-medium text-accent underline underline-offset-4 hover:no-underline"
+      }
     >
       {children}
       <span className="sr-only"> ({t("externalLink")})</span>

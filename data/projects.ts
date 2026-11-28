@@ -24,6 +24,7 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://read-group-challenge.vercel.app",
     repoUrl: "https://github.com/JoseAMota11/readstack",
+    image: "/projects/readstack.png",
   },
   {
     id: "agency-landing",
@@ -35,5 +36,6 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Vite", "Motion"],
     websiteUrl: "https://agency-landing-page-sable-ten.vercel.app",
     repoUrl: "https://github.com/JoseAMota11/agency-landing-page",
+    image: "/projects/agency-landing.png",
   },
 ];
