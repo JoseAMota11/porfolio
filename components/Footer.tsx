@@ -20,7 +20,9 @@ export async function Footer() {
             className="tactile-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
           >
             <span>{t("backToTop")}</span>
-            <span aria-hidden="true">↑</span>
+            <span aria-hidden="true" className="arrow-nudge-up">
+              ↑
+            </span>
           </a>
         </div>
       </Container>

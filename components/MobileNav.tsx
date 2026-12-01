@@ -22,6 +22,7 @@ export function MobileNav({
   closeLabel,
 }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -34,12 +35,25 @@ export function MobileNav({
       toggleRef.current?.focus();
     }
 
+    function handlePointerDown(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !rootRef.current?.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
   }, [isOpen]);
 
   return (
-    <div className="md:hidden">
+    <div ref={rootRef} className="lg:hidden">
       <button
         ref={toggleRef}
         type="button"
@@ -47,7 +61,7 @@ export function MobileNav({
         aria-controls="mobile-nav"
         aria-label={isOpen ? closeLabel : openLabel}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border-2 border-border-strong bg-surface text-foreground shadow-[2px_2px_0_var(--border)] transition-all hover:border-accent hover:text-accent hover:shadow-[3px_3px_0_var(--accent)]"
+        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border-2 border-border-strong bg-surface text-foreground shadow-[2px_2px_0_var(--border-strong)] transition-all hover:border-accent hover:text-accent hover:shadow-[3px_3px_0_var(--accent)]"
       >
         <svg
           aria-hidden="true"
@@ -58,18 +72,36 @@ export function MobileNav({
           strokeLinecap="round"
           className="h-5 w-5"
         >
-          {isOpen ? (
-            <path d="M6 6l12 12M18 6L6 18" />
-          ) : (
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          )}
+          <path
+            d="M4 7h16"
+            className={[
+              "origin-center [transform-box:fill-box] transition-transform duration-200",
+              isOpen ? "translate-y-[5px] rotate-45" : "",
+            ].join(" ")}
+          />
+          <path
+            d="M4 12h16"
+            className={[
+              "transition-opacity duration-150",
+              isOpen ? "opacity-0" : "opacity-100",
+            ].join(" ")}
+          />
+          <path
+            d="M4 17h16"
+            className={[
+              "origin-center [transform-box:fill-box] transition-transform duration-200",
+              isOpen ? "-translate-y-[5px] -rotate-45" : "",
+            ].join(" ")}
+          />
         </svg>
       </button>
 
       <div
         id="mobile-nav"
-        hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b-2 border-border bg-background/98 backdrop-blur-md"
+        data-open={isOpen ? "true" : "false"}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className="mobile-nav-panel absolute inset-x-0 top-full border-b-2 border-border bg-background/98 backdrop-blur-md"
       >
         <Container>
           <nav aria-label={label}>

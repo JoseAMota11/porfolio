@@ -9,8 +9,13 @@ export async function Projects() {
   return (
     <Section id="projects" title={t("title")}>
       <div className="grid gap-8 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projects.map((project, index) => (
+          <div
+            key={project.id}
+            className={index % 2 === 1 ? "reveal-up-delay h-full" : "reveal-up h-full"}
+          >
+            <ProjectCard project={project} />
+          </div>
         ))}
       </div>
     </Section>

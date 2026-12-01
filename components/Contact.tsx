@@ -25,7 +25,8 @@ export async function Contact() {
       className="border-t-2 border-border py-20 sm:py-24"
     >
       <Container>
-        <div className="rounded-3xl border-2 border-accent bg-accent p-7 text-background shadow-[6px_6px_0_var(--foreground)] sm:p-10 lg:p-12">
+        <div className="reveal-scale">
+          <div className="rounded-3xl border-2 border-accent bg-accent p-7 text-background shadow-[6px_6px_0_var(--foreground)] sm:p-10 lg:p-12">
           <div className="max-w-2xl">
             <h2
               id="contact-title"
@@ -45,13 +46,15 @@ export async function Contact() {
                 className="tactile-btn-dark inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold focus-visible:outline-background sm:text-base"
               >
                 <span>{profile.email}</span>
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true" className="arrow-nudge-tr">
+                  ↗
+                </span>
               </a>
               <CopyEmailButton
                 email={profile.email}
                 copyLabel={t("copyEmail")}
                 copiedLabel={t("copied")}
-                ariaLabel={t("copyEmailAria")}
+                failedLabel={t("copyFailed")}
               />
             </div>
           )}
@@ -69,7 +72,9 @@ export async function Contact() {
                   className="tactile-btn-outline-dark inline-flex items-center gap-1.5 rounded-xl px-5 py-3 text-sm font-semibold focus-visible:outline-background"
                 >
                   <span>{label}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true" className="arrow-nudge-tr">
+                    ↗
+                  </span>
                 </ExternalLink>
               ),
             )}
@@ -80,6 +85,7 @@ export async function Contact() {
               variant="dark"
             />
           </div>
+        </div>
         </div>
       </Container>
     </section>

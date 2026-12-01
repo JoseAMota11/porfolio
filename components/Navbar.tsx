@@ -38,13 +38,13 @@ export async function Navbar() {
         </a>
 
         <div className="flex items-center gap-3">
-          <nav aria-label={tA11y("mainNavigation")} className="hidden md:block">
+          <nav aria-label={tA11y("mainNavigation")} className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {items.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="block rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface-elevated hover:text-accent"
+                    className="nav-scroll-link block rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface-elevated hover:text-accent"
                   >
                     {item.label}
                   </a>
@@ -63,6 +63,10 @@ export async function Navbar() {
           />
         </div>
       </Container>
+      <div
+        aria-hidden="true"
+        className="scroll-progress pointer-events-none absolute inset-x-0 -bottom-[2px] h-[2px] bg-accent"
+      />
     </header>
   );
 }

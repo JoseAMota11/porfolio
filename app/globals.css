@@ -14,6 +14,11 @@
 
   /* Navbar height (h-16) plus breathing room. */
   --scroll-offset: 5.5rem;
+
+  /* Motion tokens tuned for tactile neo-brutalist feel. */
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @theme inline {
@@ -30,43 +35,45 @@
   --font-heading: var(--font-sora);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: clip;
-}
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  text-wrap: balance;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
 
-[id] {
-  scroll-margin-top: var(--scroll-offset);
-}
+  [id] {
+    scroll-margin-top: var(--scroll-offset);
+  }
 
-::selection {
-  background-color: var(--accent);
-  color: var(--background);
-}
+  ::selection {
+    background-color: var(--accent);
+    color: var(--background);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 
-:focus:not(:focus-visible) {
-  outline: none;
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 /* Architectural dot-matrix backdrop for Hero */
@@ -78,131 +85,135 @@ h6 {
   background-size: 26px 26px;
 }
 
-/* Tactile Neo-Brutalist card */
-.tactile-card {
-  border: 2px solid var(--border);
-  background-color: var(--surface);
-  box-shadow: 4px 4px 0 var(--border);
-  transition:
-    transform 160ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 160ms ease;
-}
+@layer components {
+  /* Tactile Neo-Brutalist card */
+  .tactile-card {
+    border: 2px solid var(--border);
+    background-color: var(--surface);
+    box-shadow: 4px 4px 0 var(--border-strong);
+  }
 
-.tactile-card:hover {
-  transform: translate(-2px, -2px);
-  border-color: var(--accent);
-  box-shadow: 6px 6px 0 var(--accent);
-}
+  /* Lift only cards that can be activated. */
+  .tactile-card-interactive {
+    transition:
+      transform 160ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 160ms ease;
+  }
 
-/* Tactile pressable buttons */
-.tactile-btn-primary {
-  border: 2px solid var(--accent);
-  background-color: var(--accent);
-  color: var(--background);
-  box-shadow: 4px 4px 0 rgba(201, 242, 77, 0.3);
-  transition:
-    transform 140ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 140ms ease;
-}
+  .tactile-card-interactive:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--accent);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
 
-.tactile-btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--foreground);
-}
+  /* The card link covers the whole card, so the card shows its focus ring. */
+  .tactile-card-interactive:has(.card-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 
-.tactile-btn-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--foreground);
-}
+  .card-link:focus-visible {
+    outline: none;
+  }
 
-.tactile-btn-secondary {
-  border: 2px solid var(--border-strong);
-  background-color: var(--surface);
-  color: var(--foreground);
-  box-shadow: 4px 4px 0 var(--border);
-  transition:
-    transform 140ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 140ms ease,
-    color 140ms ease;
-}
+  .tactile-chip {
+    border: 1.5px solid var(--border-strong);
+    background-color: var(--surface-elevated);
+  }
 
-.tactile-btn-secondary:hover {
-  transform: translate(-2px, -2px);
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 6px 6px 0 var(--accent);
-}
+  /* Tactile pressable buttons */
+  .tactile-btn-primary {
+    border: 2px solid var(--accent);
+    background-color: var(--accent);
+    color: var(--background);
+    box-shadow: 4px 4px 0 rgba(201, 242, 77, 0.3);
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 140ms ease;
+  }
 
-.tactile-btn-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--accent);
-}
+  .tactile-btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--foreground);
+  }
 
-/* Dark button for high-contrast lime surface */
-.tactile-btn-dark {
-  border: 2px solid var(--background);
-  background-color: var(--background);
-  color: var(--foreground);
-  box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.32);
-  transition:
-    transform 140ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
-    color 140ms ease;
-}
+  .tactile-btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--foreground);
+  }
 
-.tactile-btn-dark:hover {
-  transform: translate(-2px, -2px);
-  color: var(--accent);
-  box-shadow: 6px 6px 0 #0a0a0a;
-}
+  .tactile-btn-secondary {
+    border: 2px solid var(--border-strong);
+    background-color: var(--surface);
+    color: var(--foreground);
+    box-shadow: 4px 4px 0 var(--border-strong);
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 140ms ease,
+      color 140ms ease;
+  }
 
-.tactile-btn-dark:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #0a0a0a;
-}
+  .tactile-btn-secondary:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
 
-.tactile-btn-outline-dark {
-  border: 2px solid var(--background);
-  background-color: transparent;
-  color: var(--background);
-  box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.25);
-  transition:
-    transform 140ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 140ms ease,
-    color 140ms ease;
-}
+  .tactile-btn-secondary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--accent);
+  }
 
-.tactile-btn-outline-dark:hover {
-  transform: translate(-2px, -2px);
-  background-color: var(--background);
-  color: var(--accent);
-  box-shadow: 6px 6px 0 #0a0a0a;
-}
+  /* Dark button for high-contrast lime surface */
+  .tactile-btn-dark {
+    border: 2px solid var(--background);
+    background-color: var(--background);
+    color: var(--foreground);
+    box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.32);
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+      color 140ms ease;
+  }
 
-.tactile-btn-outline-dark:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #0a0a0a;
-}
+  .tactile-btn-dark:hover {
+    transform: translate(-2px, -2px);
+    color: var(--accent);
+    box-shadow: 6px 6px 0 #0a0a0a;
+  }
 
-.tactile-chip {
-  border: 1.5px solid var(--border-strong);
-  background-color: var(--surface-elevated);
-  transition:
-    transform 140ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 140ms ease,
-    color 140ms ease,
-    box-shadow 140ms ease;
-}
+  .tactile-btn-dark:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #0a0a0a;
+  }
 
-.tactile-chip:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 2px 2px 0 var(--accent);
+  .tactile-btn-outline-dark {
+    border: 2px solid var(--background);
+    background-color: transparent;
+    color: var(--background);
+    box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.25);
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .tactile-btn-outline-dark:hover {
+    transform: translate(-2px, -2px);
+    background-color: var(--background);
+    color: var(--accent);
+    box-shadow: 6px 6px 0 #0a0a0a;
+  }
+
+  .tactile-btn-outline-dark:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #0a0a0a;
+  }
 }
 
 @keyframes status-pulse {
@@ -219,25 +230,382 @@ h6 {
   animation: status-pulse 2.2s ease-out infinite;
 }
 
-@supports (animation-timeline: view()) {
+/* Interactive micro-motions */
+.arrow-nudge-down,
+.arrow-nudge-tr,
+.arrow-nudge-up {
+  display: inline-block;
+  transition: transform 160ms var(--ease-tactile);
+}
+
+:is(a, button):hover > .arrow-nudge-down,
+:is(a, button):focus-visible > .arrow-nudge-down {
+  transform: translateY(2.5px);
+}
+
+:is(a, button):hover > .arrow-nudge-tr,
+:is(a, button):focus-visible > .arrow-nudge-tr {
+  transform: translate(2px, -2px);
+}
+
+:is(a, button):hover > .arrow-nudge-up,
+:is(a, button):focus-visible > .arrow-nudge-up {
+  transform: translateY(-2.5px);
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.check-pop {
+  animation: check-pop 240ms var(--ease-pop) both;
+}
+
+/* Mobile navigation discrete open/close transition */
+.mobile-nav-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity 180ms var(--ease-snap),
+    transform 180ms var(--ease-snap),
+    display 180ms allow-discrete;
+}
+
+.mobile-nav-panel[data-open="true"] {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .mobile-nav-panel[data-open="true"] {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* Reading progress bar and experience rail default hidden until scroll-driven support applies */
+.scroll-progress {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.experience-timeline::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Animated left accent bar for About summary */
+.about-accent-bar {
+  position: relative;
+}
+
+.about-accent-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transform-origin: top;
+}
+
+/* Nav scroll-spy indicator (inactive by default) */
+.nav-scroll-link {
+  position: relative;
+}
+
+.nav-scroll-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+/* Hero entrance choreography (kept fast and visible on frame 1 to protect LCP) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-enter 380ms var(--ease-snap) both;
+    animation-delay: var(--stagger, 0ms);
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll-driven animations (Baseline: Chrome/Edge 115+, Safari 26+, Firefox 159+) */
+@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    main section[id] > div:not(:focus-within) {
-      animation: section-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
+    .scroll-progress {
+      opacity: 1;
+      animation: scroll-progress-grow 1ms linear both;
+      animation-timeline: scroll(root block);
     }
   }
 }
 
-@keyframes section-reveal {
-  from {
-    opacity: 0.85;
-    transform: translateY(1rem);
-  }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-dot-parallax {
+      animation: hero-dot-shift 1ms linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
 
+    .reveal-marker {
+      animation: marker-pop 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .reveal-up {
+      animation: reveal-up 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+
+    .reveal-up-delay {
+      animation: reveal-up 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 60px entry 260px;
+    }
+
+    .reveal-scale {
+      animation: reveal-scale 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+
+    .reveal-x {
+      animation: reveal-up 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+
+    @media (min-width: 768px) {
+      .reveal-x {
+        animation: reveal-from-right 1ms linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 200px;
+      }
+    }
+
+    .reveal-node {
+      animation: node-pop 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+
+    .about-accent-bar::before {
+      animation: bar-grow-y 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 32%;
+    }
+
+    .experience-timeline::before {
+      opacity: 1;
+      animation: bar-grow-y 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 82%;
+    }
+  }
+}
+
+/* Native CSS scroll-spy via timeline-scope + view-timeline */
+@supports (animation-timeline: view()) and (timeline-scope: --sec-about) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-spy-root {
+      timeline-scope:
+        --sec-about,
+        --sec-projects,
+        --sec-experience,
+        --sec-skills,
+        --sec-contact;
+    }
+
+    #about {
+      view-timeline: --sec-about block;
+      view-timeline-inset: 32% 32%;
+    }
+
+    #projects {
+      view-timeline: --sec-projects block;
+      view-timeline-inset: 32% 32%;
+    }
+
+    #experience {
+      view-timeline: --sec-experience block;
+      view-timeline-inset: 32% 32%;
+    }
+
+    #skills {
+      view-timeline: --sec-skills block;
+      view-timeline-inset: 32% 32%;
+    }
+
+    #contact {
+      view-timeline: --sec-contact block;
+      view-timeline-inset: 15% 10%;
+    }
+
+    .nav-scroll-link::after {
+      animation: nav-indicator-active 1ms linear both;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .nav-scroll-link[href="#about"]::after {
+      animation-timeline: --sec-about;
+    }
+
+    .nav-scroll-link[href="#projects"]::after {
+      animation-timeline: --sec-projects;
+    }
+
+    .nav-scroll-link[href="#experience"]::after {
+      animation-timeline: --sec-experience;
+    }
+
+    .nav-scroll-link[href="#skills"]::after {
+      animation-timeline: --sec-skills;
+    }
+
+    .nav-scroll-link[href="#contact"]::after {
+      animation-timeline: --sec-contact;
+    }
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-dot-shift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(48px);
+  }
+}
+
+@keyframes marker-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(6deg) scale(1);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes reveal-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes node-pop {
+  from {
+    opacity: 0.25;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bar-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes nav-indicator-active {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  8%,
+  92% {
+    opacity: 1;
+    transform: scaleX(1);
   }
 }
 

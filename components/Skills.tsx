@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { skills } from "../data/skills";
+import { CORE_STACK } from "./Hero";
 import { Section } from "./Section";
 
 const BENTO_SPANS = [
@@ -27,14 +28,18 @@ export async function Skills() {
             <div
               key={group.id}
               className={[
-                "tactile-card rounded-2xl p-6",
                 spanClass,
-                isPrimary ? "border-accent/60" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
+                index % 2 === 1 ? "reveal-up-delay" : "reveal-up",
+              ].join(" ")}
             >
-              <div className="flex items-center justify-between gap-3">
+              <div
+                className={[
+                  "tactile-card h-full rounded-2xl p-6",
+                  isPrimary ? "border-accent/60" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
                 <h3
                   id={headingId}
                   className="inline-flex items-center gap-2.5 font-heading text-lg font-bold text-foreground"
@@ -48,27 +53,26 @@ export async function Skills() {
                   />
                   {group.title[locale]}
                 </h3>
-                <span className="rounded-md border border-border-strong bg-surface-elevated px-2 py-0.5 text-xs font-semibold text-muted">
-                  {group.items.length}
-                </span>
-              </div>
 
-              <ul
-                aria-labelledby={headingId}
-                className="mt-5 flex flex-wrap gap-2.5"
-              >
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className={[
-                      "tactile-chip rounded-lg px-3 py-1.5 text-sm font-medium",
-                      isPrimary ? "text-foreground" : "text-muted",
-                    ].join(" ")}
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+                <ul
+                  aria-labelledby={headingId}
+                  className="mt-5 flex flex-wrap gap-2.5"
+                >
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className={[
+                        "tactile-chip rounded-lg px-3 py-1.5 text-sm",
+                        isPrimary && CORE_STACK.includes(item)
+                          ? "border-accent/50 bg-accent/10 font-semibold text-accent"
+                          : "font-medium text-muted",
+                      ].join(" ")}
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           );
         })}

@@ -1,10 +1,11 @@
+import type { CSSProperties } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
 import { skills } from "../data/skills";
 import { Container } from "./Container";
 import { CvLink } from "./CvLink";
 
-const CORE_STACK = (skills[0]?.items ?? []).slice(0, 4);
+export const CORE_STACK = (skills[0]?.items ?? []).slice(0, 4);
 
 export async function Hero() {
   const [locale, t, tCommon] = await Promise.all([
@@ -16,17 +17,20 @@ export async function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden py-10 sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"
-        className="bg-dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_45%,transparent_100%)]"
+        className="bg-dot-grid hero-dot-parallax pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_45%,transparent_100%)]"
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-14">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-14">
           <div>
-            <div className="inline-flex items-center gap-2.5 rounded-xl border-2 border-border-strong bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-[3px_3px_0_var(--border)] sm:text-sm">
+            <div
+              className="hero-enter inline-flex items-center gap-2.5 rounded-xl border-2 border-border-strong bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-[3px_3px_0_var(--border-strong)] sm:text-sm"
+              style={{ "--stagger": "40ms" } as CSSProperties}
+            >
               <span
                 aria-hidden="true"
                 className="status-dot h-2.5 w-2.5 rounded-full bg-accent"
@@ -36,7 +40,8 @@ export async function Hero() {
 
             <h1
               id="hero-title"
-              className="mt-6 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
+              className="hero-enter mt-6 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
+              style={{ "--stagger": "0ms" } as CSSProperties}
             >
               {profile.name}
               <span aria-hidden="true" className="text-accent">
@@ -44,21 +49,32 @@ export async function Hero() {
               </span>
             </h1>
 
-            <p className="mt-4 font-heading text-xl font-semibold text-accent sm:text-2xl">
+            <p
+              className="hero-enter mt-4 font-heading text-xl font-semibold text-accent sm:text-2xl"
+              style={{ "--stagger": "70ms" } as CSSProperties}
+            >
               {profile.title[locale]}
             </p>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+            <p
+              className="hero-enter mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
+              style={{ "--stagger": "110ms" } as CSSProperties}
+            >
               {profile.tagline[locale]}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div
+              className="hero-enter mt-8 grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
+              style={{ "--stagger": "150ms" } as CSSProperties}
+            >
               <a
                 href="#projects"
-                className="tactile-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
+                className="tactile-btn-primary col-span-full inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
               >
                 <span>{t("viewProjects")}</span>
-                <span aria-hidden="true">↓</span>
+                <span aria-hidden="true" className="arrow-nudge-down">
+                  ↓
+                </span>
               </a>
               <a
                 href="#contact"
@@ -70,10 +86,14 @@ export async function Hero() {
             </div>
           </div>
 
-          <aside
-            aria-label={t("cardLabel")}
-            className="tactile-card rounded-2xl lg:rotate-1 lg:hover:rotate-0"
+          <div
+            className="hero-enter"
+            style={{ "--stagger": "140ms" } as CSSProperties}
           >
+            <aside
+              aria-label={t("cardLabel")}
+              className="tactile-card rounded-2xl lg:rotate-1"
+            >
             <div className="flex items-center justify-between border-b-2 border-border bg-surface-elevated px-5 py-3 rounded-t-[14px]">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-accent" />
@@ -102,7 +122,7 @@ export async function Hero() {
                 </dd>
               </div>
 
-              <div className="py-4">
+              <div className="pt-4">
                 <dt className="text-xs font-semibold text-muted">
                   {t("cardExperience")}
                 </dt>
@@ -110,22 +130,9 @@ export async function Hero() {
                   {t("cardExperienceValue")}
                 </dd>
               </div>
-
-              <div className="pt-4">
-                <dt className="text-xs font-semibold text-muted">
-                  {t("cardLanguages")}
-                </dt>
-                <dd className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground">
-                  {profile.languages.map((language) => (
-                    <span key={language.name.en} className="inline-flex items-baseline gap-1.5">
-                      <span className="font-medium">{language.name[locale]}</span>
-                      <span className="text-xs text-muted">({language.level[locale]})</span>
-                    </span>
-                  ))}
-                </dd>
-              </div>
             </dl>
-          </aside>
+            </aside>
+          </div>
         </div>
       </Container>
     </section>

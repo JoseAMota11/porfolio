@@ -57,7 +57,7 @@ export async function generateMetadata({
       title,
       description,
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -76,7 +76,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${inter.variable} ${sora.variable} h-full antialiased`}
     >
-      <body id="top" className="min-h-full flex flex-col">
+      <body id="top" className="scroll-spy-root min-h-full flex flex-col">
         <NextIntlClientProvider>
           <SkipLink />
           <Navbar />

@@ -18,8 +18,7 @@
     "cardLabel": "Resumen rápido",
     "cardFocus": "Stack principal",
     "cardExperience": "Experiencia",
-    "cardExperienceValue": "3 años en frontend",
-    "cardLanguages": "Idiomas"
+    "cardExperienceValue": "3 años en frontend"
   },
   "about": {
     "title": "Sobre mí",
@@ -49,7 +48,7 @@
     "github": "GitHub",
     "copyEmail": "Copiar correo",
     "copied": "¡Copiado!",
-    "copyEmailAria": "Copiar dirección de correo al portapapeles"
+    "copyFailed": "No se pudo copiar"
   },
   "common": {
     "downloadCv": "Descargar CV"

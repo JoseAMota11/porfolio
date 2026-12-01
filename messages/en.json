@@ -18,8 +18,7 @@
     "cardLabel": "Quick snapshot",
     "cardFocus": "Core stack",
     "cardExperience": "Experience",
-    "cardExperienceValue": "3 years in frontend",
-    "cardLanguages": "Languages"
+    "cardExperienceValue": "3 years in frontend"
   },
   "about": {
     "title": "About",
@@ -49,7 +48,7 @@
     "github": "GitHub",
     "copyEmail": "Copy email",
     "copied": "Copied!",
-    "copyEmailAria": "Copy email address to clipboard"
+    "copyFailed": "Couldn't copy"
   },
   "common": {
     "downloadCv": "Download CV"

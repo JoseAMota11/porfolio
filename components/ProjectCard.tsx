@@ -21,12 +21,19 @@ export async function ProjectCard({ project }: { project: Project }) {
   const hostname = project.websiteUrl ? getHostname(project.websiteUrl) : "";
 
   return (
-    <article className="tactile-card group flex h-full flex-col overflow-hidden rounded-2xl">
+    <article
+      className={[
+        "tactile-card relative flex h-full flex-col overflow-hidden rounded-2xl",
+        project.websiteUrl ? "tactile-card-interactive group" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className="flex items-center justify-between gap-3 border-b-2 border-border bg-surface-elevated px-4 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-          <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-200 group-hover:bg-accent/60" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-200 group-hover:bg-accent/30" />
         </div>
         {hostname && (
           <span className="truncate rounded-md border border-border bg-background px-2.5 py-0.5 text-xs text-muted">
@@ -41,15 +48,24 @@ export async function ProjectCard({ project }: { project: Project }) {
             src={project.image}
             alt={t("previewAlt", { name: title })}
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(min-width: 1152px) 528px, (min-width: 768px) 50vw, 100vw"
             className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </div>
       )}
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-bold tracking-tight text-foreground">
-          {title}
+        <h3 className="text-xl font-bold tracking-tight text-foreground transition-colors duration-200 group-hover:text-accent">
+          {project.websiteUrl ? (
+            <ExternalLink
+              href={project.websiteUrl}
+              className="card-link after:absolute after:inset-0 after:content-['']"
+            >
+              {title}
+            </ExternalLink>
+          ) : (
+            title
+          )}
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
           {project.description[locale] || "TODO: project description"}
@@ -80,19 +96,23 @@ export async function ProjectCard({ project }: { project: Project }) {
           {project.websiteUrl && (
             <ExternalLink
               href={project.websiteUrl}
-              className="tactile-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold"
+              className="tactile-btn-primary relative z-10 inline-flex min-h-11 items-center gap-1.5 lg:min-h-0 rounded-lg px-4 py-2 text-xs font-bold"
             >
               <span>{t("viewDemo")}</span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true" className="arrow-nudge-tr">
+                ↗
+              </span>
             </ExternalLink>
           )}
           {project.repoUrl && (
             <ExternalLink
               href={project.repoUrl}
-              className="tactile-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
+              className="tactile-btn-secondary relative z-10 inline-flex min-h-11 items-center gap-1.5 lg:min-h-0 rounded-lg px-4 py-2 text-xs font-semibold"
             >
               <span>{t("viewRepo")}</span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true" className="arrow-nudge-tr">
+                ↗
+              </span>
             </ExternalLink>
           )}
         </div>
