@@ -48,6 +48,7 @@ export async function ProjectCard({ project }: { project: Project }) {
             src={project.image}
             alt={t("previewAlt", { name: title })}
             fill
+            loading="eager"
             sizes="(min-width: 1152px) 528px, (min-width: 768px) 50vw, 100vw"
             className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
