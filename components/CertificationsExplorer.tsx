@@ -289,7 +289,8 @@ export function CertificationsExplorer({
           aria-label={t("carouselLabel")}
           onKeyDown={onCarouselKeyDown}
         >
-          <div ref={emblaRef} className="overflow-hidden pt-2 pb-3">
+          {/* -mx-2/px-2 keeps cards aligned while leaving room for shadows and focus rings. */}
+          <div ref={emblaRef} className="-mx-2 overflow-hidden px-2 pt-2 pb-3">
             <ul className="-ml-5 flex touch-pan-y">
               {visible.map((cert, index) => (
                 <li
