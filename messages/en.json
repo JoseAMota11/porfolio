@@ -8,6 +8,7 @@
     "projects": "Projects",
     "experience": "Experience",
     "skills": "Skills",
+    "certifications": "Certifications",
     "contact": "Contact",
     "language": "Language"
   },
@@ -39,6 +40,52 @@
   },
   "skills": {
     "title": "Skills"
+  },
+  "certifications": {
+    "title": "Certifications",
+    "summaryLabel": "Certifications summary",
+    "total": "Certificates",
+    "platforms": "Platforms",
+    "years": "Years",
+    "filterByPlatform": "Filter by platform",
+    "filterByArea": "Filter by area",
+    "allPlatforms": "All",
+    "allAreas": "All areas",
+    "platformCount": "{platform}: {count, plural, one {# certificate} other {# certificates}}",
+    "seeAll": "See all {count}",
+    "showFeatured": "Show featured",
+    "featuredStatus": "Showing {count, plural, one {# featured certificate} other {# featured certificates}}",
+    "resultsStatus": "{count, plural, =0 {No certificates} one {# certificate} other {# certificates}}",
+    "empty": "No certificates match these filters.",
+    "carouselLabel": "Certificates",
+    "slideLabel": "{index} of {total}",
+    "previous": "Previous certificates",
+    "next": "Next certificates",
+    "openDetails": "View details: {title}",
+    "imageAlt": "Certificate: {title}",
+    "viewCredential": "View credential",
+    "close": "Close",
+    "platform": "Platform",
+    "area": "Area",
+    "date": "Date",
+    "areas": {
+      "security": "Security, architecture & best practices",
+      "frontend": "Frontend development",
+      "javascript": "JavaScript",
+      "backend": "Backend & databases",
+      "python": "Python",
+      "oop-languages": "Java, .NET & C++",
+      "career": "Professional development"
+    },
+    "areasShort": {
+      "security": "Security",
+      "frontend": "Frontend",
+      "javascript": "JavaScript",
+      "backend": "Backend & DB",
+      "python": "Python",
+      "oop-languages": "Java / .NET / C++",
+      "career": "Career"
+    }
   },
   "contact": {
     "title": "Contact",

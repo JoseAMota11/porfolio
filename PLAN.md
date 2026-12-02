@@ -10,7 +10,7 @@ These override anything else in this plan.
 - Site URL: `NEXT_PUBLIC_SITE_URL`, fallback `http://localhost:3000`. Production domain: TODO (owner).
 - Deploy target: Vercel (`proxy.ts` needs a server runtime; no static export).
 - Content (`data/`, CV PDFs, tagline, links): filled by the owner, never by the agent. Missing → visible `TODO:`.
-- Section order on the page: Hero, About, Projects, Experience, Skills, Contact, even if built in another order.
+- Section order on the page: Hero, About, Projects, Experience, Skills, Certifications, Contact, even if built in another order.
 - Namespace `common` holds strings shared across sections (e.g. `downloadCv`).
 
 ## Owner tasks (not agent steps)
@@ -34,3 +34,10 @@ Each step ends with `pnpm lint` and `pnpm build` passing.
 12. **Metadata, sitemap, robots** — new: `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts`. Edit layout/page: `metadataBase`, localized title/description, canonical, `alternates.languages` (en, es, x-default), Open Graph, Twitter. Sitemap/robots pass locales explicitly (no root-params).
 13. **OG image and icon** — new: `app/[locale]/opengraph-image.tsx` (1200×630, `next/og`, per locale), `app/icon.svg`. Delete default `app/favicon.ico`.
 14. **A11y and motion pass** — no new files. Check one `h1`, heading order, landmarks, focus, AA contrast (report lime-on-background ratio), translated aria-labels. Add CSS scroll fade/slide inside `@supports`, disabled under reduced motion. Remove unused default SVGs in `public/`.
+15. **Certifications section** — new: `components/Certifications.tsx` (server), `components/CertificationsExplorer.tsx` (client), `components/PlatformLogo.tsx`. Edit: `data/types.ts` (`Certification`, `CertificationArea`), `messages/en.json`, `messages/es.json`, `components/Navbar.tsx` (`#certifications` link), `app/[locale]/page.tsx` (section after Skills, before Contact). Dependency: `embla-carousel-react` (owner approval).
+    - Summary strip computed from `data/certifications.json`: total · platforms · year range. No hardcoded numbers.
+    - Platform filter row (Platzi, Udemy, Coursera, Alura Latam, DataCamp) with counts + "All". Monochrome SVG logos inlined from simple-icons; Alura Latam has none there → official SVG from the owner, or text label until provided.
+    - Area chips; labels via i18n (`certifications.areas.*`). Course titles are never translated.
+    - Carousel (Embla): featured by default, "See all N" toggle, newest first. Swipe, arrow keys, aria-labels, no autoplay, reduced motion respected.
+    - Card: `next/image`, lazy, fixed aspect, `object-contain` on neutral background. Click → native `<dialog>` lightbox: large image, title, platform, localized date, "View credential" (`target="_blank" rel="noopener noreferrer"`). Fallback card when no image.
+    - Never render `credentialId` or `linkedinCredentialId`.

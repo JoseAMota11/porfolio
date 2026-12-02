@@ -8,6 +8,7 @@
     "projects": "Proyectos",
     "experience": "Experiencia",
     "skills": "Habilidades",
+    "certifications": "Certificaciones",
     "contact": "Contacto",
     "language": "Idioma"
   },
@@ -39,6 +40,52 @@
   },
   "skills": {
     "title": "Habilidades"
+  },
+  "certifications": {
+    "title": "Certificaciones",
+    "summaryLabel": "Resumen de certificaciones",
+    "total": "Certificados",
+    "platforms": "Plataformas",
+    "years": "Años",
+    "filterByPlatform": "Filtrar por plataforma",
+    "filterByArea": "Filtrar por área",
+    "allPlatforms": "Todas",
+    "allAreas": "Todas las áreas",
+    "platformCount": "{platform}: {count, plural, one {# certificado} other {# certificados}}",
+    "seeAll": "Ver los {count}",
+    "showFeatured": "Ver destacados",
+    "featuredStatus": "Mostrando {count, plural, one {# certificado destacado} other {# certificados destacados}}",
+    "resultsStatus": "{count, plural, =0 {Ningún certificado} one {# certificado} other {# certificados}}",
+    "empty": "Ningún certificado coincide con estos filtros.",
+    "carouselLabel": "Certificados",
+    "slideLabel": "{index} de {total}",
+    "previous": "Certificados anteriores",
+    "next": "Certificados siguientes",
+    "openDetails": "Ver detalles: {title}",
+    "imageAlt": "Certificado: {title}",
+    "viewCredential": "Ver credencial",
+    "close": "Cerrar",
+    "platform": "Plataforma",
+    "area": "Área",
+    "date": "Fecha",
+    "areas": {
+      "security": "Seguridad, arquitectura y buenas prácticas",
+      "frontend": "Desarrollo frontend",
+      "javascript": "JavaScript",
+      "backend": "Backend y bases de datos",
+      "python": "Python",
+      "oop-languages": "Java, .NET y C++",
+      "career": "Desarrollo profesional"
+    },
+    "areasShort": {
+      "security": "Seguridad",
+      "frontend": "Frontend",
+      "javascript": "JavaScript",
+      "backend": "Backend y BD",
+      "python": "Python",
+      "oop-languages": "Java / .NET / C++",
+      "career": "Carrera"
+    }
   },
   "contact": {
     "title": "Contacto",

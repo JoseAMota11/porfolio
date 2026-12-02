@@ -27,3 +27,32 @@ export type SkillGroup = {
   title: Localized;
   items: string[];
 };
+
+export type CertificationArea =
+  | "security"
+  | "frontend"
+  | "javascript"
+  | "backend"
+  | "python"
+  | "oop-languages"
+  | "career";
+
+export type Certification = {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string; // YYYY-MM
+  area: CertificationArea;
+  credentialId: string;
+  credentialUrl: string;
+  image?: string;
+  featured: boolean;
+  urlStatus: string;
+  linkedinCredentialId?: string;
+  note?: string;
+};
+
+export type CertificationsData = {
+  areas: Record<CertificationArea, string>;
+  certifications: Certification[];
+};

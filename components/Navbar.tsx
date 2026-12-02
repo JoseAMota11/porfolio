@@ -13,6 +13,7 @@ export async function Navbar() {
     { href: "#projects", label: t("projects") },
     { href: "#experience", label: t("experience") },
     { href: "#skills", label: t("skills") },
+    { href: "#certifications", label: t("certifications") },
     { href: "#contact", label: t("contact") },
   ];
 
