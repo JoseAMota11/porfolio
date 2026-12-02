@@ -76,6 +76,12 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - Total experience: 3 years as a frontend developer, including the most recent ~9 months at Cevaldom on a JSF/PrimeFaces stack. Mention that stack as a separate note; never present it as years of Java expertise.
 - No filler phrases. Short, concrete text.
 
+## Adding a certificate
+1. Add an entry to `data/certifications.json` → `certifications[]`:
+   - Required: `id` (`cert-NN`, next free number), `title`, `issuer`, `date` (`YYYY-MM`), `area` (a key of `areas`), `credentialId`, `credentialUrl`, `image` (`/certificates/<id>.webp`), `featured` (boolean), `urlStatus` (`"verified"` once the URL is checked).
+   - Optional: `linkedinCredentialId`, `note`.
+2. Add the image as WebP, ~1000 px wide, at `public/certificates/<id>.webp`.
+
 ## Design
 - Dark theme only. No light mode, no theme toggle, no `prefers-color-scheme` logic.
 - Almost-black background, one lime accent (`#C9F24D`), Sora for headings and Inter for body, loaded with `next/font`.
