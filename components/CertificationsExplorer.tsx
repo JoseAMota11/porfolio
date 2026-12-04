@@ -78,6 +78,7 @@ export function CertificationsExplorer({
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     containScroll: "trimSnaps",
+    duration: 32,
   });
 
   const filtersActive = platform !== null || area !== null;
