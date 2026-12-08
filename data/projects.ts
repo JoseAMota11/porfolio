@@ -2,6 +2,32 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    id: "devengo",
+    name: {
+      en: "Devengo — Salary & Financial Intelligence",
+      es: "Devengo — Inteligencia Salarial y Financiera",
+    },
+    description: {
+      en: "Financial intelligence platform for the Dominican Republic, featuring regulation-driven salary calculators, tax and social security deductions, annual income projections, job offer comparisons, and salary raise simulations. Built with high-precision financial arithmetic, privacy-first architecture, accessible interfaces, automated testing, and continuous deployment through Vercel.",
+      es: "Plataforma de inteligencia financiera para la República Dominicana, con calculadoras salariales basadas en normativa, deducciones fiscales y de seguridad social, proyecciones de ingresos anuales, comparación de ofertas laborales y simulación de aumentos salariales. Desarrollada con aritmética financiera de alta precisión, arquitectura centrada en la privacidad, interfaces accesibles, pruebas automatizadas y despliegue continuo mediante Vercel.",
+    },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod",
+      "Decimal.js",
+      "Vitest",
+      "Playwright",
+      "axe-core",
+      "Vercel",
+    ],
+    websiteUrl: "https://devengo-sigma.vercel.app/",
+    repoUrl: "https://github.com/JoseAMota11/devengo",
+    image: "/projects/devengo.png",
+  },
+  {
     id: "personal-library",
     name: {
       en: "ReadStack — Personal Library Manager",
