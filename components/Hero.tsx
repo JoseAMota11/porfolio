@@ -47,7 +47,14 @@ export async function Hero() {
 
       <div className="hero-facts">
         <p>{t("yearsOfExperience", { years: profile.yearsOfExperience })}</p>
-        <p>{t("availability")}</p>
+        {/* An empty place on the table. Hovering or focusing it plays a tile. */}
+        <a href="#contact" className="hero-slot">
+          <span>{t("availability")}</span>
+          <span className="sr-only">. {t("letsTalk")}</span>
+          <div aria-hidden="true" className="hero-slot-tile">
+            <Tile>{t("letsTalk")}</Tile>
+          </div>
+        </a>
       </div>
     </section>
   );

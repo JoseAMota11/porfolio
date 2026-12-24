@@ -76,6 +76,8 @@ From 64rem, the hero fills the first screen with the ring centered under the hea
  6 | 6  4
 ```
 
+Availability is an empty place on the table, with a dashed edge, that links to Contact. On hover, focus or press, a blank tile that says "Let's talk" / "Hablemos" drops into it. It never uses the accent, which belongs to "View projects".
+
 ### Ring entrance
 - On first load the four tiles drop one after another and close the ring, in the order above. It takes about one second.
 - Each tile falls fast, sinks a little and settles. It does not bounce.

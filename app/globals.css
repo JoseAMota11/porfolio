@@ -182,6 +182,7 @@
      exception. */
   .hero-role,
   .hero-actions .tile-face,
+  .hero-slot .tile-face,
   .ring-center,
   .tile-caption,
   .tile-label,
@@ -743,6 +744,71 @@
     font-weight: 500;
   }
 
+  /* The place of a tile that has not been played yet. */
+  .hero-slot {
+    --tile-unit: 5.25rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(var(--tile-unit) * 2);
+    min-height: var(--tile-unit);
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border: 2px dashed var(--color-tile);
+    border-radius: calc(var(--tile-unit) * 0.13);
+    background-color: var(--color-table-shade);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration-line: none;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (hover: hover) {
+      &:hover {
+        --played: 1;
+      }
+    }
+
+    &:is(:focus-visible, :active) {
+      --played: 1;
+    }
+
+    /* Clear of the body of the tile. */
+    &:focus-visible {
+      outline-width: 3px;
+      outline-offset: 8px;
+    }
+  }
+
+  /* Waits unseen above its place, then drops in. */
+  .hero-slot-tile {
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    opacity: var(--played, 0);
+    translate: 0 calc((1 - var(--played, 0)) * -35%);
+    rotate: calc((1 - var(--played, 0)) * -5deg);
+    transition:
+      opacity 120ms ease-out,
+      translate 280ms var(--ease-settle),
+      rotate 280ms var(--ease-settle);
+
+    .tile,
+    .tile-face {
+      height: 100%;
+    }
+
+    .tile-face {
+      font-size: 1.375rem;
+      line-height: 1.1;
+    }
+
+    .hero-slot:active & .tile {
+      --y: calc(var(--tile-depth) * 0.6);
+      --body: calc(var(--tile-depth) * 0.4);
+    }
+  }
+
   /* First name, intro, last name and actions turn clockwise around the ring:
      in the corners above and below it, then beside it when there is room. */
   @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
@@ -869,7 +935,15 @@
 
     .hero-facts {
       grid-area: 2 / 3;
-      padding-bottom: 1rem;
+      padding-bottom: 0;
+    }
+
+    /* Wider, and lower on short screens, so the text column stays close to the
+       height of the ring. */
+    .hero-slot {
+      --tile-unit: clamp(3.5rem, 10.5svh, 5.25rem);
+      width: max(var(--tile-unit) * 2, 12.5rem);
+      padding-block: 0.25rem;
     }
   }
 
@@ -3418,6 +3492,7 @@
   @media (prefers-reduced-motion: reduce) {
     .tile-face,
     .tile-turner,
+    .hero-slot-tile,
     .play-tile,
     .play-win,
     .closing-tile > span,
