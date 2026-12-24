@@ -57,7 +57,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
 - No sound.
-- Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons.
+- Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons. The drawing in About is the one approved illustration.
 
 ## Page order
 Hero, Projects, Experience, Skills, Certificates, About, Contact.
@@ -158,6 +158,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 Summary, languages and education, with no tiles to play: it is the rest after the certificates.
 
 - A score sheet sums up years in frontend, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
+- Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. It is the only illustration on the site. The pencil is left out on phones.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.

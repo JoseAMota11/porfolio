@@ -2347,7 +2347,12 @@
     }
   }
 
-  /* A rest after the certificates: text on the table and the score sheet. */
+  /* A rest after the certificates: text on the table and a still drawing
+     of it. The screen edges cut the sleeves off. */
+  .about-table {
+    overflow-x: clip;
+  }
+
   .about {
     display: grid;
     gap: 2rem;
@@ -2388,9 +2393,6 @@
 
   /* A sheet of paper, not a tile: square corners, ruled lines and no body. */
   .score-sheet {
-    width: 100%;
-    max-width: 23rem;
-    margin-top: 1rem;
     padding: 1.5rem 1.5rem 1rem;
     rotate: -2deg;
     background-color: var(--color-tile);
@@ -2426,6 +2428,114 @@
       font-size: 2.5rem;
       line-height: 1;
     }
+  }
+
+  .table-scene {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 1rem;
+
+    svg {
+      overflow: visible;
+    }
+  }
+
+  .scene-sheet {
+    position: relative;
+    max-width: 23rem;
+    margin-left: 1.75rem;
+  }
+
+  /* Only the fingertips reach the sheet, inside its margin. */
+  .scene-holding-hand {
+    position: absolute;
+    bottom: -1.5rem;
+    right: calc(100% - 3.125rem);
+    width: 9rem;
+    scale: -1 1;
+  }
+
+  .scene-pencil {
+    display: none;
+    position: absolute;
+    top: 2rem;
+    left: calc(100% + 1.5rem);
+    width: 1.625rem;
+    rotate: 9deg;
+  }
+
+  .scene-play {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .scene-coffee {
+    flex: none;
+    width: 5.5rem;
+  }
+
+  .scene-playing-hand {
+    flex: none;
+    width: 14.5rem;
+  }
+
+  .scene-ink,
+  .scene-skin,
+  .scene-glint,
+  .scene-ring,
+  .scene-mark {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .scene-ink {
+    stroke: var(--color-pip);
+  }
+
+  .scene-skin {
+    stroke: var(--color-tile);
+  }
+
+  .scene-sleeve {
+    fill: var(--color-accent);
+    stroke: var(--color-pip);
+    stroke-width: 3.5;
+  }
+
+  .scene-ring,
+  .scene-mark {
+    stroke: var(--color-tile-side);
+    stroke-width: 1.5;
+  }
+
+  .scene-glint {
+    stroke: var(--color-tile);
+    stroke-width: 4;
+  }
+
+  .scene-tile {
+    fill: var(--color-pip);
+  }
+
+  .scene-tile-side {
+    fill: var(--color-tile-side);
+  }
+
+  .scene-paper {
+    fill: var(--color-tile);
+  }
+
+  .scene-accent {
+    fill: var(--color-accent);
+  }
+
+  .scene-accent-side {
+    fill: var(--color-accent-side);
+  }
+
+  .scene-shadow {
+    fill: var(--color-cast-shadow);
   }
 
   .contact {
@@ -2725,6 +2835,35 @@
       padding-block: 7rem;
     }
 
+    /* The sheet and the played tile side by side. */
+    .table-scene {
+      grid-template-columns: 20rem minmax(0, 1fr);
+      align-items: end;
+      gap: 0;
+    }
+
+    .scene-sheet {
+      margin-left: 2.5rem;
+    }
+
+    .scene-pencil {
+      display: block;
+    }
+
+    .scene-play {
+      justify-content: flex-end;
+    }
+
+    .scene-coffee {
+      position: absolute;
+      translate: -11rem -9rem;
+      width: 8rem;
+    }
+
+    .scene-playing-hand {
+      width: 17rem;
+    }
+
     /* Under the place of the tile. */
     .play-status {
       margin-left: 12cqi;
@@ -2764,16 +2903,51 @@
       }
     }
 
-    /* Room for the score sheet under the title. */
+    .about > .table-scene {
+      grid-column: 1 / -1;
+    }
+
+    .scene-coffee {
+      position: static;
+      translate: none;
+      width: 9rem;
+    }
+
+    .scene-play {
+      justify-content: space-between;
+      padding-left: 7rem;
+    }
+
+    .scene-playing-hand {
+      width: 21rem;
+    }
+
+    /* The sheet goes under the title, and the hand under the text. */
     @media (width >= 78rem) {
       .about {
         grid-template-columns: 1fr minmax(0, 44rem);
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto auto 1fr;
       }
 
-      .about > .score-sheet {
-        grid-area: 2 / 1;
+      .about > .table-scene {
+        display: contents;
+      }
+
+      .scene-sheet {
+        grid-area: 2 / 1 / span 2;
         align-self: start;
+        width: 20rem;
+        margin-top: 1rem;
+      }
+
+      .scene-play {
+        grid-area: 3 / 2;
+        align-self: end;
+        padding-left: 0;
+      }
+
+      .scene-playing-hand {
+        width: 25rem;
       }
     }
 
