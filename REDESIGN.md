@@ -131,6 +131,7 @@ From 64rem, the hero fills the first screen with the ring centered under the hea
 - Real rules: the highest double opens, a tile fits where the ends match, and the turn goes around the table. Sides with nothing to play are skipped, and the text says so. The visitor plays the four sides. Nothing moves on its own.
 - With the fixed deal every game ends with the nine tiles in one chain, whatever is played. Changing a tile or the deal means checking that again, and that no arm is longer than the path in `lib/tableLayout.ts`.
 - The table is a drawing for pointers, hidden from screen readers. Beside it, the tiles of the current side are real buttons with their technologies and names. After each move the text says which technology joins the two, with a link to that project or job. The finished game lists the whole chain.
+- The felt has a print about José: the Dominican Republic with the cross of its flag, a palm, a code window, a dumbbell, and the tambora and güira of merengue. It uses only the blues of the table, so the tiles stay the bold element, and accent keeps meaning the turn and the last tile. It has no round dots, which would read as pips. The chain covers the country at most: the four corners stay in sight during the whole game. It is still and hidden from screen readers.
 - It is optional: everything in it is also in Projects, Experience and Skills.
 
 ## Skills
@@ -173,7 +174,7 @@ From 64rem, the hero fills the first screen with the ring centered under the hea
 Summary, languages and education, with no tiles to play: it is the rest after the certificates.
 
 - A score sheet sums up years of experience, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
-- Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. It is the only illustration on the site, apart from the table of the game. The pencil is left out on phones.
+- Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. The only other illustration on the site is the table of the game, with its print. The pencil is left out on phones.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.

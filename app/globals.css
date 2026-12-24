@@ -1645,6 +1645,34 @@
     box-shadow: 0 0 0 calc(var(--u) * 0.08) var(--color-pip);
   }
 
+  /* A print in the blues of the table, quiet enough for the tiles on top. */
+  .felt-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .felt-print {
+    fill: var(--color-table);
+  }
+
+  .felt-print-soft {
+    fill: color-mix(in srgb, var(--color-table) 50%, var(--color-table-shade));
+  }
+
+  .felt-line,
+  .felt-cut {
+    fill: none;
+    stroke: var(--color-table);
+    stroke-linecap: round;
+  }
+
+  .felt-cut {
+    stroke: var(--color-table-shade);
+  }
+
   .board-rack {
     top: 50%;
     left: 50%;

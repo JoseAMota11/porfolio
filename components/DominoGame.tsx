@@ -4,6 +4,7 @@ import { projects } from "../data/projects";
 import { skills } from "../data/skills";
 import { jobTiles, tableTechnologies } from "../data/table";
 import { DominoTable, type GamePiece } from "./DominoTable";
+import { FeltArt } from "./FeltArt";
 
 // A technology that `data/skills.ts` does not back with the job breaks the build.
 function getJobTile(id: string) {
@@ -49,7 +50,7 @@ export async function DominoGame() {
         <h2 id="game-title">{t("title")}</h2>
         <p>{t("intro", { count: pieces.length })}</p>
       </div>
-      <DominoTable pieces={pieces} />
+      <DominoTable pieces={pieces} feltArt={<FeltArt />} />
     </section>
   );
 }

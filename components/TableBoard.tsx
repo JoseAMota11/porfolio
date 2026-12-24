@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { hands } from "../data/table";
 import { canPlay, type Game, type Tiles } from "../lib/domino";
 import { chainSpot, rackSpot } from "../lib/tableLayout";
@@ -7,6 +7,7 @@ import { TilePips } from "./TilePips";
 type TableBoardProps = {
   tiles: Tiles;
   game: Game;
+  feltArt: ReactNode;
   onPlay: (id: string) => void;
 };
 
@@ -17,10 +18,10 @@ const SEATS = ["near", "right", "far", "left"] as const;
  * chain. It is a drawing for pointers: the hand next to it has the same tiles as
  * real buttons, so keyboards and screen readers skip this one.
  */
-export function TableBoard({ tiles, game, onPlay }: TableBoardProps) {
+export function TableBoard({ tiles, game, feltArt, onPlay }: TableBoardProps) {
   return (
     <div aria-hidden="true" className="board">
-      <div className="board-felt" />
+      <div className="board-felt">{feltArt}</div>
       {SEATS.map((seat, index) => (
         <div key={seat} data-seat={seat} data-turn={game.seat === index} className="board-rack" />
       ))}

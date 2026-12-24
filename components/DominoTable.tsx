@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { hands, tableTechnologies } from "../data/table";
 import type { TileEnds } from "../data/types";
@@ -17,11 +17,15 @@ export type GamePiece = {
   ends: TileEnds;
 };
 
-type DominoTableProps = { pieces: GamePiece[] };
+type DominoTableProps = {
+  pieces: GamePiece[];
+  // Drawn on the server, so it stays out of the client bundle.
+  feltArt: ReactNode;
+};
 
 const SIDES = ["bottom", "right", "top", "left"] as const;
 
-export function DominoTable({ pieces }: DominoTableProps) {
+export function DominoTable({ pieces, feltArt }: DominoTableProps) {
   const t = useTranslations("table");
   const format = useFormatter();
   const tiles: Tiles = Object.fromEntries(pieces.map(({ id, ends }) => [id, ends]));
@@ -82,7 +86,7 @@ export function DominoTable({ pieces }: DominoTableProps) {
 
   return (
     <div className="game-layout">
-      <TableBoard tiles={tiles} game={game} onPlay={playTile} />
+      <TableBoard tiles={tiles} game={game} feltArt={feltArt} onPlay={playTile} />
 
       <div ref={panel} className="game-panel">
         <div role="status" className="game-status">
