@@ -144,16 +144,16 @@
   }
 
   /* Lilita One is spaced for display sizes. */
-  .header-name,
-  .hero-role {
+  .header-name {
     letter-spacing: -0.02em;
     text-rendering: geometricPrecision;
   }
 
-  /* Below 24px Lilita One loses the shapes of its i and l on 1x screens, so
+  /* At 24px or below, Lilita One loses the shapes of its i and l on 1x screens, so
      small text is bold Figtree. These are small on every screen, or start small
-     and get Lilita One back where they reach 24px. Only the header name is an
+     and get Lilita One back where they pass 24px. Only the header name is an
      exception. */
+  .hero-role,
   .hero-actions .tile-face,
   .ring-center,
   .tile-caption,
@@ -161,6 +161,7 @@
   .job-head h3,
   .job-years,
   .job-label,
+  .skill-group h3,
   .skill-board-title,
   .evidence-name,
   .certificate-action .tile-face,
@@ -178,8 +179,8 @@
     container-type: inline-size;
   }
 
-  /* A half of 160px. */
-  @container (width >= 480px) {
+  /* Halves of more than 160px. */
+  @container (width > 480px) {
     .ring-loop .tile-caption,
     .ring-technologies {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
@@ -189,7 +190,7 @@
     }
   }
 
-  @container (width >= 320px) {
+  @container (width > 320px) {
     .chain-strip .tile-caption,
     .chain-strip .tile-label {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
@@ -202,8 +203,8 @@
     }
   }
 
-  /* A half of 120px. */
-  @container (width >= 360px) {
+  /* Halves of more than 120px. */
+  @container (width > 360px) {
     .ring-hint {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
@@ -219,6 +220,7 @@
   }
 
   @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
+    .hero-role,
     .hero-actions li:first-child .tile-face {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
@@ -241,15 +243,10 @@
   }
 
   @media (width >= 78rem) {
-    .chain-run :is(.tile-caption, .tile-label),
+    .chain-run .tile-label,
     .certificate-hand .certificate-title {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
-    }
-
-    .chain-run .tile-caption {
-      letter-spacing: -0.02em;
-      text-rendering: geometricPrecision;
     }
 
     .certificate-hand .certificate-title {
@@ -503,7 +500,6 @@
   }
 
   .hero-role {
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.5rem;
     line-height: 1.05;
     text-wrap: balance;
@@ -713,6 +709,11 @@
     h2 {
       font-size: 3.25rem;
       line-height: 0.95;
+
+      /* "Certificaciones" is the longest title, and it does not wrap. */
+      @media (width < 23.4375rem) {
+        font-size: 13.75vw;
+      }
     }
 
     p {
@@ -1239,7 +1240,6 @@
     h3 {
       font-size: 1.5rem;
       line-height: 1.1;
-      letter-spacing: -0.01em;
     }
   }
 

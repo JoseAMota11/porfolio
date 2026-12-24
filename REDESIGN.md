@@ -41,7 +41,7 @@ Approved plan for the redesign on branch `2.0`.
 | Accent | `#FFCB2E` | Primary action, selection, focus on the table |
 
 - Headings: Lilita One. Body: Figtree. Both through `next/font`.
-- Text rendered below 24 px is never Lilita One: its i and l lose their shapes on 1x screens. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it reaches 24 px. Exceptions: the header name stays in Lilita One, and the heading of the Skills evidence board (24 px) is Figtree.
+- Text rendered at 24 px or below is never Lilita One: its i and l lose their shapes on 1x screens. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it passes 24 px. The only exception is the header name.
 - Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
 - Never use accent on a tile (1.49) or pip on the table (1.98).
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
