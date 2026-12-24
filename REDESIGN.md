@@ -5,6 +5,7 @@ Approved plan for the redesign on branch `2.0`. It replaces `PLAN.md`.
 ## Ground rules
 - Work only on `2.0`. Never touch `master` and never merge.
 - The previous version is tagged `v1.0`. No information from it may be lost.
+- Approved exception: the Agency Landing Page project, with its texts and screenshot, was removed on purpose and replaced by VerificaMente. Phase 7 must not report it as missing. React 17 is no longer a featured certificate, but it stays in the full list.
 - Never invent facts, metrics or links.
 - One phase at a time. Stop after each one and wait for approval.
 - The goal is interviews: recruiters reach projects, CV and contact in seconds, without playing.
@@ -56,16 +57,18 @@ Hero, Projects, Experience, Skills, Certificates, About, Contact.
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project.
 
 ```
- 3  5 | 5      Forma      3-5  top
-------+        ReadStack  5-4  right
- 3 |    4      Devengo    4-6  bottom
-   +------     Agency     6-3  left
+ 3  5 | 5      Forma          3-5  top
+------+        ReadStack      5-4  right
+ 3 |    4      Devengo        4-6  bottom
+   +------     VerificaMente  6-3  left
  6 | 6  4
 ```
 
 ## Projects
-- Pips are technologies: 6 = TypeScript, 3 = Motion, 5 = Express, 4 = Zod.
-- Order: Forma (3-5) > ReadStack (5-4) > Devengo (4-6) > Agency (6-3).
+- Pips are technologies: 6 = TypeScript, 3 = React, 5 = Express, 4 = Zod.
+- Order: Forma (3-5) > ReadStack (5-4) > Devengo (4-6) > VerificaMente (6-3).
+- Each number joins two projects that both use it: 5 Forma and ReadStack, 4 ReadStack and Devengo, 6 Devengo and VerificaMente, 3 VerificaMente and Forma.
+- VerificaMente is an academic prototype. Automatic verification is not public, so never present it as available. No medical claims and no implied INTEC endorsement.
 - The technology name is printed on each half of the tile.
 - Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
 
@@ -91,14 +94,24 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
 - Projects and jobs carry more visual weight than certificates.
 - Evidence must be stated in `data/`. 20 of the 30 skills have it:
-  - Projects: React.js, Next.js, TypeScript, Tailwind CSS, Zustand, Ant Design, Node.js (Forma, ReadStack), Express.js, SQL (PostgreSQL in Forma and ReadStack, SQLite in ReadStack).
+  - Projects:
+    - React.js, TypeScript: Forma, ReadStack, Devengo, VerificaMente.
+    - Tailwind CSS: Forma, ReadStack, Devengo. Not VerificaMente, which imports it but is styled almost entirely with its own CSS.
+    - Next.js: ReadStack, Devengo, VerificaMente.
+    - Node.js, Express.js: Forma, ReadStack.
+    - SQL: Forma (PostgreSQL), ReadStack (PostgreSQL, SQLite).
+    - Zustand: Forma.
+    - Ant Design: ReadStack.
   - Jobs: React.js, Next.js, TypeScript, JavaScript, CSS3, Tailwind CSS, SASS, Java, JSF & PrimeFaces.
   - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
 - The other 10 are plain text, not buttons: Bootstrap, Angular, Oracle APEX, GitLab, Figma, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
+- The Google AI certificate is not evidence for any skill, including the AI coding tools.
 
 ## Certificates: the boneyard
 - Certificate tiles have no pips. Face up they show title, platform and year.
-- The 6 featured certificates start face up and the other 32 face down.
+- There are 39 certificates. The 6 featured ones start face up and the other 33 face down.
+- Featured: Google AI Professional Certificate, Secure coding in Java, OWASP API Top 10, Introduction to Front-End Development, Programming with JavaScript, Introduction to SQL.
+- Google AI is one certificate, not eight. It covers applying AI to research, communication, data analysis and app building. Never present it as machine learning or AI engineering.
 - Filters by platform and area, plus "flip all". The empty state is designed.
 - Screen readers always get the title, whichever side is up.
 - Details show the image and the credential link. Never render `credentialId` or `linkedinCredentialId`.

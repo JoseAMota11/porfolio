@@ -35,6 +35,7 @@ export type CertificationArea =
   | "backend"
   | "python"
   | "oop-languages"
+  | "ai"
   | "career";
 
 export type Certification = {

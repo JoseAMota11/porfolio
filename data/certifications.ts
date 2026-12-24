@@ -26,6 +26,10 @@ export const areas: Record<CertificationArea, CertificationAreaLabels> = {
     label: { en: "Java, .NET & C++", es: "Java, .NET y C++" },
     shortLabel: { en: "Java / .NET / C++", es: "Java / .NET / C++" },
   },
+  ai: {
+    label: { en: "Artificial intelligence", es: "Inteligencia artificial" },
+    shortLabel: { en: "AI", es: "IA" },
+  },
   career: {
     label: { en: "Professional development", es: "Desarrollo profesional" },
     shortLabel: { en: "Career", es: "Carrera" },
@@ -104,7 +108,7 @@ export const certifications: Certification[] = [
     linkedinCredentialId: "794fcfa1-603d-410e-8d37-2de9c6af7d7a",
     credentialUrl: "https://platzi.com/p/jose.a.mota11/curso/2444-course/diploma/detalle/",
     image: "/certificates/cert-06.webp",
-    featured: true,
+    featured: false,
     urlStatus: "verified",
   },
   {
@@ -515,6 +519,18 @@ export const certifications: Certification[] = [
     credentialUrl: "https://platzi.com/p/jose.a.mota11/curso/2474-course/diploma/detalle/",
     image: "/certificates/cert-38.webp",
     featured: false,
+    urlStatus: "verified",
+  },
+  {
+    id: "cert-39",
+    title: "Google AI Professional Certificate",
+    issuer: "Coursera",
+    date: "2026-12",
+    area: "ai",
+    credentialId: "VMA7R86AHRNE",
+    credentialUrl: "https://coursera.org/verify/professional-cert/VMA7R86AHRNE",
+    image: "/certificates/cert-39.webp",
+    featured: true,
     urlStatus: "verified",
   },
 ];
