@@ -137,10 +137,11 @@ From 64rem, the hero fills the first screen with the ring centered under the hea
 - Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.
 - Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
 - Projects and jobs carry more visual weight than certificates.
-- Evidence must be stated in `data/`, with two approved additions and nothing else inferred:
+- Evidence must be stated in `data/`, with three approved additions and nothing else inferred:
   - The four projects also back JavaScript, HTML5, CSS3, Git and GitHub: they are web apps, TypeScript builds on JavaScript, and their code is on GitHub. These are not added to the project stack lists.
   - K3D Technology also backs React.js, because it used Next.js.
-- 23 of the 30 skills have evidence:
+  - Each job also backs the technologies listed for it on José's LinkedIn profile. Practices and areas listed there (testing, TDD, OWASP, responsive design, teamwork, front-end and back-end development) are not skills here.
+- 31 of the 37 skills have evidence:
   - Projects:
     - React.js, TypeScript, JavaScript, HTML5, CSS3, Git, GitHub: Forma, ReadStack, Devengo, VerificaMente.
     - Tailwind CSS: Forma, ReadStack, Devengo. Not VerificaMente, which imports it but is styled almost entirely with its own CSS.
@@ -150,13 +151,13 @@ From 64rem, the hero fills the first screen with the ring centered under the hea
     - Zustand: Forma.
     - Ant Design: ReadStack.
   - Jobs:
-    - Cevaldom: CSS3, Java, JSF & PrimeFaces.
-    - Banco Ademi: HTML5, CSS3, JavaScript, Oracle APEX, Figma, Git, GitLab.
-    - K3D Technology: React.js, Next.js.
-    - Applaudo Studios: React.js, TypeScript, JavaScript, Tailwind CSS, SASS.
-    - CyberWarrior: React.js.
+    - Cevaldom: JavaScript, HTML5, CSS3, JSF & PrimeFaces, Angular, Java, Git, GitLab, Figma.
+    - Banco Ademi: JavaScript, HTML5, CSS3, Oracle APEX, Git, GitLab, Figma, Jira.
+    - K3D Technology: React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Ant Design, Node.js, Git, GitHub, ESLint.
+    - Applaudo Studios: React.js, Next.js, Gatsby, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, SASS, Redux.js, GraphQL, Git, GitLab, ESLint.
+    - CyberWarrior: React.js, JavaScript, HTML5, CSS3, SASS, Node.js, Express.js, REST APIs, Firebase, PHP, Git, GitHub.
   - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
-- The other 7 are plain text, not buttons: Bootstrap, Angular, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
+- The other 6 are plain text, not buttons: Bootstrap, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
 - The Google AI certificate is not evidence for any skill, including the AI coding tools.
 
 ## Certificates: the boneyard
