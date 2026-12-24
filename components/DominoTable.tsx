@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { hands, tableTechnologies } from "../data/table";
 import type { TileEnds } from "../data/types";
-import { canPlay, findNeighbor, play, readChain, sharedEnd, startGame, type Tiles } from "../lib/domino";
+import { canPlay, findNeighbor, openEnd, play, readChain, sharedEnd, startGame, type Tiles } from "../lib/domino";
 import { TableBoard } from "./TableBoard";
 import { Tile } from "./Tile";
 
@@ -137,17 +137,25 @@ export function DominoTable({ pieces, feltArt }: DominoTableProps) {
           <ol aria-label={t("chain")} className="game-chain">
             {readChain(moves).map((move, position, chain) => {
               const { id, name, about } = byId[moves[move].id];
-              // Two tiles share the end where the later one was played.
-              const joint = position > 0 && Math.max(move, chain[position - 1]);
+              // Two tiles share the end where the later one was played. The chain
+              // starts and finishes with the ends that are still free.
+              const before =
+                position === 0
+                  ? openEnd(tiles, moves, "left")
+                  : sharedEnd(tiles, moves, Math.max(move, chain[position - 1]));
 
               return (
                 <li key={id}>
-                  {joint !== false && (
-                    <span className="game-joint">
-                      {tableTechnologies[sharedEnd(tiles, moves, joint)]}
-                    </span>
-                  )}{" "}
+                  <span className="game-joint">{tableTechnologies[before]}</span>{" "}
                   <a href={`#${id}`}>{name}</a> <span>{about}</span>
+                  {position === chain.length - 1 && (
+                    <>
+                      {" "}
+                      <span className="game-joint">
+                        {tableTechnologies[openEnd(tiles, moves, "right")]}
+                      </span>
+                    </>
+                  )}
                 </li>
               );
             })}

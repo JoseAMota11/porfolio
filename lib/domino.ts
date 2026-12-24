@@ -96,6 +96,11 @@ export function readChain(moves: readonly Move[]): number[] {
   ];
 }
 
+/** The technology left free at the end of an arm. */
+export function openEnd(tiles: Tiles, moves: readonly Move[], arm: Arm): Pips {
+  return followArm(tiles, moves, arm).end;
+}
+
 /** The technology between a tile and the one it touches. */
 export function sharedEnd(tiles: Tiles, moves: readonly Move[], index: number): Pips {
   return followArm(tiles, moves.slice(0, index), moves[index].arm).end;
