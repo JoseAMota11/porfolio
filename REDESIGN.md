@@ -26,6 +26,7 @@ Approved plan for the redesign on branch `2.0`. It replaces `PLAN.md`.
 - Certificate area labels are duplicated in the JSON and in `messages/`. Keep one source.
 - CV paths and the "3 years" value live outside `data/`. Move them in.
 - ReadStack: add React to its stack (it is built with Next.js).
+- Node.js: confirm in the Forma and ReadStack repos that both Express backends run on Node. If so, add Node.js to both stacks and update the evidence lists under Skills. If it can't be confirmed, change nothing and report it.
 - Cevaldom: keep the existing job text. No separate JSF/PrimeFaces note.
 
 **Delete in phase 3:** the old visual components, most of `globals.css`, `embla-carousel-react`, Sora, Inter, `PLAN.md`, and the lime branding in the icons, Open Graph image and 404 page (each gets a redesigned version). README text and screenshots are updated in phase 7.
@@ -40,7 +41,9 @@ Approved plan for the redesign on branch `2.0`. It replaces `PLAN.md`.
 
 - Headings: Lilita One. Body: Figtree. Both through `next/font`.
 - Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
-- Never use accent on a tile (1.49) or pip on the table (1.98). Focus rings are accent on the table and pip color on tiles.
+- Never use accent on a tile (1.49) or pip on the table (1.98).
+- Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
+- Pips only ever mean technologies (Projects) or years (Experience). No other tile has pips.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - No sound.
@@ -92,8 +95,10 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
   - Jobs: React.js, Next.js, TypeScript, JavaScript, CSS3, Tailwind CSS, SASS, Java, JSF & PrimeFaces.
   - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
 - The other 11 are plain text, not buttons: Bootstrap, Angular, Node.js, Oracle APEX, GitLab, Figma, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
+- If phase 2 confirms Node.js, it moves to the Projects list (Forma, ReadStack), and the counts become 20 with evidence and 10 as plain text.
 
 ## Certificates: the boneyard
+- Certificate tiles have no pips. Face up they show title, platform and year.
 - The 6 featured certificates start face up and the other 32 face down.
 - Filters by platform and area, plus "flip all". The empty state is designed.
 - Screen readers always get the title, whichever side is up.
@@ -103,7 +108,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 Summary, languages and education.
 
 ## Contact: "Your turn" / "Te toca jugar"
-A tile copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.
+A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.
 
 ## Quality bar
 - Mobile is designed on its own terms, not a shrunken desktop.
