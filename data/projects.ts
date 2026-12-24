@@ -38,7 +38,7 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://forma-app.ai.studio",
     repoUrl: "https://github.com/JoseAMota11/forma",
-    image: "/projects/forma.png",
+    image: "/projects/forma.webp",
   },
   {
     id: "readstack",
@@ -96,13 +96,16 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://devengo-sigma.vercel.app/",
     repoUrl: "https://github.com/JoseAMota11/devengo",
-    image: "/projects/devengo.png",
+    image: "/projects/devengo.webp",
   },
   {
     id: "verificamente",
     shortName: "VerificaMente",
     tile: [6, 3],
-    name: { en: "VerificaMente", es: "VerificaMente" },
+    name: {
+      en: "VerificaMente — Evidence Behind Mental Health Claims",
+      es: "VerificaMente — Evidencia sobre Salud Mental en Redes",
+    },
     description: {
       en: "Academic prototype that teaches people to check social media claims about anxiety and depression against scientific sources. Each case breaks a piece of content into claims and shows the conclusion, the reasoning, the source, and its limits. The prototype also includes an experimental AI verification pipeline that is not public yet. I was the sole developer.",
       es: "Prototipo académico que enseña a contrastar con fuentes científicas lo que se dice en redes sobre ansiedad y depresión. Cada caso separa el contenido en afirmaciones y muestra la conclusión, el razonamiento, la fuente y sus límites. El prototipo también incluye un flujo experimental de verificación con IA que todavía no es público. Fui el único desarrollador.",
@@ -119,6 +122,6 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://verificamente.amplify.app/",
     repoUrl: "https://github.com/JoseAMota11/verificamente",
-    image: "/projects/verificamente.png",
+    image: "/projects/verificamente.webp",
   },
 ];

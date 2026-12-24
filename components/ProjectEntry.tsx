@@ -11,6 +11,16 @@ type ProjectEntryProps = {
   place: ChainPlace;
 };
 
+// Rendered width of the screenshot for each layout in globals.css.
+const WIDE_SIZES: Record<ChainPlace, string> = {
+  first: "(min-width: 90rem) 50.5rem, (min-width: 78rem) calc(100vw - 39.5rem)",
+  middle: "(min-width: 90rem) 40.5rem, (min-width: 78rem) calc(74vw - 26rem)",
+  last: "(min-width: 90rem) 59rem, (min-width: 78rem) calc(74vw - 7.5rem)",
+};
+
+// Phones crop the screenshot, so the image is wider than the screen.
+const phoneSize = (id: string) => (id === "devengo" ? "235vw" : "200vw");
+
 export async function ProjectEntry({ project, next, place }: ProjectEntryProps) {
   const [locale, t] = await Promise.all([
     getLocale(),
@@ -46,7 +56,7 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
               alt={t("previewAlt", { name })}
               width={1008}
               height={630}
-              sizes="(min-width: 78rem) 60rem, (min-width: 40rem) 100vw, 240vw"
+              sizes={`${WIDE_SIZES[place]}, (min-width: 40rem) 100vw, ${phoneSize(project.id)}`}
             />
           </div>
         )}
