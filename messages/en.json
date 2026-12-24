@@ -19,7 +19,7 @@
     "viewProjects": "View projects",
     "pickProject": "Pick a project",
     "contactMe": "Contact me",
-    "yearsOfExperience": "{years} years in frontend"
+    "yearsOfExperience": "{years} years of experience"
   },
   "about": {
     "title": "About",
@@ -27,7 +27,7 @@
     "educationTitle": "Education",
     "score": {
       "title": "Points so far",
-      "years": "{count, plural, one {Year} other {Years}} in frontend",
+      "years": "{count, plural, one {Year} other {Years}} of experience",
       "projects": "{count, plural, one {Project} other {Projects}}",
       "jobs": "{count, plural, one {Job} other {Jobs}}",
       "certificates": "{count, plural, one {Certificate} other {Certificates}}"

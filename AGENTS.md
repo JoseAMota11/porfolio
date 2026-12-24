@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # José's Portfolio
 
-Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is job hunting. Goal: a recruiter understands in 30 seconds who I am, what I've built, and how to contact me.
+Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js) who is job hunting. Goal: a recruiter understands in 30 seconds who I am, what I've built, and how to contact me.
 
 ## Communication
 - Reply to me in Spanish. Code, comments, commit messages, and identifiers in English.
@@ -74,7 +74,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 
 ## Content (critical rule)
 - **Do not invent** projects, metrics, technologies, companies, or dates.
-- Total experience: 3 years as a frontend developer, including the most recent ~9 months at Cevaldom on a JSF/PrimeFaces stack. Never present it as years of Java expertise.
+- Total experience: 3 years as a software developer, mostly frontend with some backend, including the most recent ~9 months at Cevaldom on a JSF/PrimeFaces stack. Never present it as years of Java expertise.
 - No filler phrases. Short, concrete text.
 
 ## Adding a certificate

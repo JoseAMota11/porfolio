@@ -7,12 +7,12 @@ export const profile = {
     es: "Desarrollador de software",
   } satisfies Localized,
   tagline: {
-    en: "I build fast, accessible web interfaces with React and Next.js.",
-    es: "Construyo interfaces web rápidas y accesibles con React y Next.js.",
+    en: "I build fast, accessible web applications with React, Next.js, and Node.js.",
+    es: "Construyo aplicaciones web rápidas y accesibles con React, Next.js y Node.js.",
   } satisfies Localized,
   summary: {
-    en: "Frontend developer building web interfaces with React, Next.js, TypeScript, and Tailwind CSS. Focused on accessibility, performance, and clean, maintainable code.",
-    es: "Desarrollador frontend que crea interfaces web con React, Next.js, TypeScript y Tailwind CSS. Enfocado en accesibilidad, rendimiento y código limpio y mantenible.",
+    en: "Software developer building web applications, from the interface with React, Next.js, and TypeScript to the backend with Node.js and Express.js. Focused on accessibility, performance, and clean, maintainable code.",
+    es: "Desarrollador de software que crea aplicaciones web, desde la interfaz con React, Next.js y TypeScript hasta el backend con Node.js y Express.js. Enfocado en accesibilidad, rendimiento y código limpio y mantenible.",
   } satisfies Localized,
   yearsOfExperience: 3,
   cv: {

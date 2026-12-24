@@ -172,7 +172,7 @@ From 64rem, the hero fills the first screen with the ring centered under the hea
 ## About
 Summary, languages and education, with no tiles to play: it is the rest after the certificates.
 
-- A score sheet sums up years in frontend, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
+- A score sheet sums up years of experience, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
 - Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. It is the only illustration on the site, apart from the table of the game. The pencil is left out on phones.
 
 ## Contact: "Your turn" / "Te toca jugar"
