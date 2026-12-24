@@ -58,36 +58,22 @@ export function MobileNav({
         type="button"
         aria-expanded={isOpen}
         aria-controls="mobile-nav"
-        aria-label={isOpen ? closeLabel : openLabel}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex size-12 cursor-pointer items-center justify-center border"
+        className="quiet-link -mr-3 min-h-11 cursor-pointer px-3"
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          className="size-5"
-        >
-          <path d={isOpen ? "M5 5l14 14M19 5L5 19" : "M4 7h16M4 12h16M4 17h16"} />
-        </svg>
+        {isOpen ? closeLabel : openLabel}
       </button>
 
       <nav
         id="mobile-nav"
         aria-label={label}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full z-40 border-y bg-table px-6 py-3"
+        className="menu-tile absolute inset-x-4 top-full"
       >
-        <ul>
+        <ul className="grid grid-flow-col grid-cols-2 grid-rows-3">
           {items.map((item) => (
             <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="block py-3"
-              >
+              <a href={item.href} onClick={() => setIsOpen(false)}>
                 {item.label}
               </a>
             </li>

@@ -81,9 +81,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <SkipLink />
           <Navbar />
-          <main id="main" className="mx-auto max-w-5xl space-y-16 px-6 py-8">
-            {children}
-          </main>
+          <main id="main">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

@@ -10,12 +10,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Projects />
-      <Experience />
-      <Skills />
-      <Certifications />
-      <About />
-      <Contact />
+      <div className="mx-auto max-w-5xl space-y-16 px-5 py-16">
+        <Projects />
+        <Experience />
+        <Skills />
+        <Certifications />
+        <About />
+        <Contact />
+      </div>
     </>
   );
 }

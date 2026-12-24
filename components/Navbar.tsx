@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { profile } from "../data/profile";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileNav, type NavItem } from "./MobileNav";
 
@@ -19,29 +18,27 @@ export async function Navbar() {
   ];
 
   return (
-    <header className="relative mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
-      <a href="#top">{profile.name}</a>
+    <header className="page-width relative z-30 flex items-center justify-between pt-2 lg:pt-5">
+      <nav aria-label={tA11y("mainNavigation")} className="hidden lg:block">
+        <ul className="-ml-3 flex">
+          {items.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="quiet-link flex min-h-11 items-center px-3">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <div className="flex items-center gap-4">
-        <nav aria-label={tA11y("mainNavigation")} className="hidden lg:block">
-          <ul className="flex gap-4">
-            {items.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <LocaleSwitcher label={tA11y("switchLanguage")} />
 
-        <LocaleSwitcher label={tA11y("switchLanguage")} />
-
-        <MobileNav
-          items={items}
-          label={tA11y("mainNavigation")}
-          openLabel={tA11y("openMenu")}
-          closeLabel={tA11y("closeMenu")}
-        />
-      </div>
+      <MobileNav
+        items={items}
+        label={tA11y("mainNavigation")}
+        openLabel={t("menu")}
+        closeLabel={t("closeMenu")}
+      />
     </header>
   );
 }

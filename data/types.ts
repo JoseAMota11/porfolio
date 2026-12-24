@@ -1,5 +1,8 @@
 export type Localized = { en: string; es: string };
 
+export type Pips = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type TileEnds = readonly [Pips, Pips];
+
 export type Experience = {
   id: string;
   company: string;
@@ -14,6 +17,9 @@ export type Experience = {
 
 export type Project = {
   id: string;
+  shortName: string;
+  // 3 = React, 4 = Zod, 5 = Express, 6 = TypeScript
+  tile: TileEnds;
   name: Localized;
   description: Localized;
   stack: string[];

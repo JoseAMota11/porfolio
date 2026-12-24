@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "../i18n/navigation";
 import { routing } from "../i18n/routing";
 
@@ -10,6 +10,7 @@ type LocaleSwitcherProps = {
 
 export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
   const locale = useLocale();
+  const t = useTranslations("languages");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -24,7 +25,7 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
   }
 
   return (
-    <div role="group" aria-label={label} className="flex border">
+    <div role="group" aria-label={label} className="-ml-3 flex lg:-mr-3 lg:ml-0">
       {routing.locales.map((nextLocale) => (
         <button
           key={nextLocale}
@@ -32,9 +33,9 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
           lang={nextLocale}
           aria-pressed={nextLocale === locale}
           onClick={() => switchTo(nextLocale)}
-          className="min-h-11 min-w-11 cursor-pointer uppercase aria-pressed:bg-accent aria-pressed:text-pip"
+          className="quiet-link min-h-11 cursor-pointer px-3"
         >
-          {nextLocale}
+          {t(nextLocale)}
         </button>
       ))}
     </div>

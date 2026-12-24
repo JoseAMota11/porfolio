@@ -9,11 +9,14 @@
     "experience": "Experience",
     "skills": "Skills",
     "certifications": "Certifications",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu",
+    "closeMenu": "Close"
   },
   "hero": {
     "availability": "Open to new opportunities",
     "viewProjects": "View projects",
+    "pickProject": "Pick a project",
     "contactMe": "Contact me",
     "yearsOfExperience": "{years} years in frontend"
   },
@@ -70,6 +73,10 @@
   "common": {
     "downloadCv": "Download CV"
   },
+  "languages": {
+    "en": "English",
+    "es": "Español"
+  },
   "footer": {
     "rights": "© {year} {name}. All rights reserved.",
     "backToTop": "Back to top"
@@ -83,8 +90,6 @@
   "a11y": {
     "skipToContent": "Skip to content",
     "mainNavigation": "Main navigation",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
     "switchLanguage": "Switch language",
     "externalLink": "Opens in a new tab"
   }

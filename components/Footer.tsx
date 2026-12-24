@@ -10,9 +10,11 @@ export async function Footer() {
   const [t, year] = await Promise.all([getTranslations("footer"), getYear()]);
 
   return (
-    <footer className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-8">
+    <footer className="page-width flex flex-wrap items-center justify-between gap-x-6 py-6">
       <p>{t("rights", { year, name: profile.name })}</p>
-      <a href="#top">{t("backToTop")}</a>
+      <a href="#top" className="quiet-link -mx-3 flex min-h-11 items-center px-3">
+        {t("backToTop")}
+      </a>
     </footer>
   );
 }

@@ -1,6 +1,6 @@
 # REDESIGN.md: a domino table
 
-Approved plan for the redesign on branch `2.0`. It replaces `PLAN.md`.
+Approved plan for the redesign on branch `2.0`.
 
 ## Ground rules
 - Work only on `2.0`. Never touch `master` and never merge.
@@ -30,7 +30,7 @@ Approved plan for the redesign on branch `2.0`. It replaces `PLAN.md`.
 - Node.js: confirm in the Forma and ReadStack repos that both Express backends run on Node. If so, add Node.js to both stacks and update the evidence lists under Skills. If it can't be confirmed, change nothing and report it.
 - Cevaldom: keep the existing job text. No separate JSF/PrimeFaces note.
 
-**Delete in phase 3:** the old visual components, most of `globals.css`, `embla-carousel-react`, Sora, Inter, `PLAN.md`, and the lime branding in the icons, Open Graph image and 404 page (each gets a redesigned version). README text and screenshots are updated in phase 7.
+**Delete in phase 3:** the old visual components, most of `globals.css`, `embla-carousel-react`, Sora, Inter, and the lime branding in the icons, Open Graph image and 404 page (each gets a redesigned version). README text and screenshots are updated in phase 7.
 
 ## Visual direction
 | Token | Value | Use |

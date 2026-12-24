@@ -13,7 +13,7 @@ export async function Projects() {
   return (
     <Section id="projects" title={t("title")}>
       {projects.map((project) => (
-        <article key={project.id} className="space-y-3">
+        <article key={project.id} id={project.id} className="space-y-3">
           <h3 className="text-xl">{project.name[locale]}</h3>
           {project.image && (
             <Image
