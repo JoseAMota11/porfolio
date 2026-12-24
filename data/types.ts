@@ -2,6 +2,7 @@ export type Localized = { en: string; es: string };
 
 export type Pips = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type TileEnds = readonly [Pips, Pips];
+export type TechnologyPips = 3 | 4 | 5 | 6;
 
 export type Experience = {
   id: string;
@@ -18,8 +19,8 @@ export type Experience = {
 export type Project = {
   id: string;
   shortName: string;
-  // 3 = React, 4 = Zod, 5 = Express, 6 = TypeScript
-  tile: TileEnds;
+  // Each end is a technology. See `tileTechnologies`.
+  tile: readonly [TechnologyPips, TechnologyPips];
   name: Localized;
   description: Localized;
   stack: string[];

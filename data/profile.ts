@@ -4,7 +4,7 @@ export const profile = {
   name: "José Mota",
   title: {
     en: "Software Developer",
-    es: "Desarrollador de Software",
+    es: "Desarrollador de software",
   } satisfies Localized,
   tagline: {
     en: "I build fast, accessible web interfaces with React and Next.js.",

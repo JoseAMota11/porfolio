@@ -77,11 +77,11 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${figtree.variable} ${lilitaOne.variable}`}
     >
-      <body id="top">
+      <body id="top" className="page-grid">
         <NextIntlClientProvider>
           <SkipLink />
           <Navbar />
-          <main id="main">{children}</main>
+          <main id="main" className="page-main">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

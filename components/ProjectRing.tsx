@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { projects } from "../data/projects";
+import { projects, tileTechnologies } from "../data/projects";
 import type { TileEnds } from "../data/types";
 import { Tile } from "./Tile";
 
@@ -45,19 +45,21 @@ export async function ProjectRing() {
     <div className="ring-loop">
       <p
         id="ring-title"
-        className="col-start-2 row-start-2 self-center px-[8%] text-center font-heading text-[length:calc(var(--tile-unit)*0.2)] leading-[1.05] text-balance"
+        className="ring-center ring-hint"
       >
         {t("pickProject")}
       </p>
       <ul aria-labelledby="ring-title" className="contents">
         {SIDES.map((side, index) => {
           const { id, shortName, tile } = projects[index];
+          const technologiesId = `${id}-technologies`;
           const ends: TileEnds = side.isReversed ? [tile[1], tile[0]] : tile;
 
           return (
             <li key={id} className={side.cell}>
               <Tile
                 href={`#${id}`}
+                aria-describedby={technologiesId}
                 orientation={side.orientation}
                 ends={ends}
                 caption={
@@ -66,6 +68,9 @@ export async function ProjectRing() {
                   </span>
                 }
               />
+              <p id={technologiesId} aria-hidden="true" className="ring-center ring-technologies">
+                {`${tileTechnologies[tile[0]]}\u00a0+ ${tileTechnologies[tile[1]]}`}
+              </p>
             </li>
           );
         })}

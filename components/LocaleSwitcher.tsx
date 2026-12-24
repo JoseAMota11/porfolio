@@ -25,7 +25,7 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
   }
 
   return (
-    <div role="group" aria-label={label} className="-ml-3 flex lg:-mr-3 lg:ml-0">
+    <div role="group" aria-label={label} className="flex lg:-mr-3">
       {routing.locales.map((nextLocale) => (
         <button
           key={nextLocale}
@@ -33,7 +33,7 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
           lang={nextLocale}
           aria-pressed={nextLocale === locale}
           onClick={() => switchTo(nextLocale)}
-          className="quiet-link min-h-11 cursor-pointer px-3"
+          className="quiet-link min-h-11 cursor-pointer px-2 min-[22.5rem]:px-3"
         >
           {t(nextLocale)}
         </button>

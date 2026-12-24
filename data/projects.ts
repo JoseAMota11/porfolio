@@ -1,4 +1,11 @@
-import type { Project } from "./types";
+import type { Project, TechnologyPips } from "./types";
+
+export const tileTechnologies: Record<TechnologyPips, string> = {
+  3: "React",
+  4: "Zod",
+  5: "Express",
+  6: "TypeScript",
+};
 
 // Order matters: each tile's second end matches the next tile's first end,
 // and the last one closes the loop with the first.
