@@ -2,6 +2,7 @@ import type { Ref } from "react";
 import { useTranslations } from "next-intl";
 import type { TileEnds } from "../data/types";
 import { Tile } from "./Tile";
+import { UnbrokenHyphens } from "./UnbrokenHyphens";
 
 export type Evidence =
   | { kind: "project" | "job"; id: string; name: string; ends: TileEnds }
@@ -29,7 +30,9 @@ export function EvidencePiece({ evidence, state, focusRef }: EvidencePieceProps)
       >
         <Tile>
           <span className="evidence-certificate">
-            <span className="evidence-name">{evidence.name}</span>
+            <span className="evidence-name">
+              <UnbrokenHyphens>{evidence.name}</UnbrokenHyphens>
+            </span>
             <span>{t("certificate", { issuer: evidence.issuer })}</span>
           </span>
         </Tile>

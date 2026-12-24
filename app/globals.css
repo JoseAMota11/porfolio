@@ -143,14 +143,118 @@
     }
   }
 
-  /* Lilita One is spaced for display sizes and falls apart in small text. */
+  /* Lilita One is spaced for display sizes. */
   .header-name,
-  .hero-role,
-  .hero-actions .tile-face,
-  .ring-center,
-  .tile-caption {
+  .hero-role {
     letter-spacing: -0.02em;
     text-rendering: geometricPrecision;
+  }
+
+  /* Below 24px Lilita One loses the shapes of its i and l on 1x screens, so
+     small text is bold Figtree. These are small on every screen, or start small
+     and get Lilita One back where they reach 24px. Only the header name is an
+     exception. */
+  .hero-actions .tile-face,
+  .ring-center,
+  .tile-caption,
+  .tile-label,
+  .job-head h3,
+  .job-years,
+  .job-label,
+  .skill-board-title,
+  .evidence-name,
+  .certificate-action .tile-face,
+  .certificate-empty .tile-face,
+  .certificate-title {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* The names on the tiles and the text in the ring grow with the tile, so the
+     width of what holds them says when they are large enough. */
+  .ring-loop,
+  .chain-strip .tile {
+    container-type: inline-size;
+  }
+
+  /* A half of 160px. */
+  @container (width >= 480px) {
+    .ring-loop .tile-caption,
+    .ring-technologies {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      text-rendering: geometricPrecision;
+    }
+  }
+
+  @container (width >= 320px) {
+    .chain-strip .tile-caption,
+    .chain-strip .tile-label {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    .chain-strip .tile-caption {
+      letter-spacing: -0.02em;
+      text-rendering: geometricPrecision;
+    }
+  }
+
+  /* A half of 120px. */
+  @container (width >= 360px) {
+    .ring-hint {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      text-rendering: geometricPrecision;
+    }
+  }
+
+  .certificate[data-lead="true"] .certificate-title {
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
+    .hero-actions li:first-child .tile-face {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      text-rendering: geometricPrecision;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .job-head h3,
+    .job-years {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .job-years {
+      letter-spacing: -0.02em;
+    }
+  }
+
+  @media (width >= 78rem) {
+    .chain-run :is(.tile-caption, .tile-label),
+    .certificate-hand .certificate-title {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    .chain-run .tile-caption {
+      letter-spacing: -0.02em;
+      text-rendering: geometricPrecision;
+    }
+
+    .certificate-hand .certificate-title {
+      letter-spacing: -0.01em;
+    }
   }
 
   .quiet-link {
@@ -268,7 +372,6 @@
 
   .tile-caption {
     color: var(--color-tile);
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: max(1.0625rem, calc(var(--tile-unit) * 0.15));
     line-height: 1;
     white-space: nowrap;
@@ -290,7 +393,7 @@
     --focus-drop: 0px;
     position: relative;
     display: grid;
-    width: max-content;
+    width: calc(var(--tile-unit) * 3);
     grid-template-columns: repeat(3, var(--tile-unit));
     grid-template-rows: repeat(3, var(--tile-unit));
   }
@@ -300,7 +403,6 @@
     inset: calc(var(--tile-unit) + var(--tile-unit) * 0.13) var(--tile-unit) var(--tile-unit);
     display: grid;
     place-content: center;
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: calc(var(--tile-unit) * 0.2);
     line-height: 1.05;
     text-align: center;
@@ -431,7 +533,6 @@
     .tile-face {
       min-height: var(--tile-unit);
       padding-inline: 0.5rem;
-      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-size: 1.1875rem;
       line-height: 1.1;
       text-align: center;
@@ -924,7 +1025,6 @@
     h3 {
       font-size: 1.25rem;
       line-height: 1.1;
-      letter-spacing: -0.01em;
 
       @media (width < 22.5rem) {
         font-size: 1.125rem;
@@ -981,10 +1081,8 @@
     width: var(--tile-unit);
     grid-template-rows: 1fr 1fr;
     place-items: center;
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: calc(var(--tile-unit) * 0.38);
     line-height: 1;
-    letter-spacing: -0.02em;
 
     [data-past-corner="true"] > & {
       right: 100%;
@@ -1010,9 +1108,7 @@
   }
 
   .job-label {
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.0625rem;
-    letter-spacing: -0.01em;
   }
 
   .job-place {
@@ -1290,10 +1386,8 @@
     font-size: 0.875rem;
 
     .evidence-name {
-      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-size: 0.9375rem;
       line-height: 1.1;
-      letter-spacing: -0.02em;
     }
   }
 
@@ -1392,10 +1486,8 @@
 
     .skill-board-title {
       margin-bottom: 1.5rem;
-      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-size: 1.5rem;
       line-height: 1.1;
-      letter-spacing: -0.01em;
     }
   }
 
@@ -1509,10 +1601,7 @@
   .certificate-empty .tile-face {
     min-height: var(--tile-unit);
     padding-inline: 1rem;
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.0625rem;
-    letter-spacing: -0.01em;
-    word-spacing: 0.12em;
   }
 
   .certificate {
@@ -1594,11 +1683,8 @@
     }
 
     .certificate-title {
-      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-size: 1.1875rem;
-      font-weight: 400;
       line-height: 1.05;
-      letter-spacing: -0.01em;
       text-wrap: balance;
     }
 

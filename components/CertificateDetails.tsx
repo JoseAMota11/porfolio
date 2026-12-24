@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { Certificate } from "./CertificateTile";
 import { PlatformLogo } from "./PlatformLogo";
+import { UnbrokenHyphens } from "./UnbrokenHyphens";
 
 type CertificateDetailsProps = {
   certificate: Certificate;
@@ -45,7 +46,9 @@ export function CertificateDetails({ certificate, onClose }: CertificateDetailsP
           />
         </div>
         <div className="details-text">
-          <h3 id="certificate-details-title">{title}</h3>
+          <h3 id="certificate-details-title">
+            <UnbrokenHyphens>{title}</UnbrokenHyphens>
+          </h3>
           <dl>
             <div>
               <dt className="sr-only">{t("platform")}</dt>

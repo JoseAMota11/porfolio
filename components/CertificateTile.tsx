@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { Tile } from "./Tile";
 import { TileBack } from "./TileBack";
+import { UnbrokenHyphens } from "./UnbrokenHyphens";
 
 export type Certificate = {
   id: string;
@@ -61,7 +62,9 @@ export function CertificateTile({
         aria-haspopup={isFaceUp ? "dialog" : undefined}
         onClick={(event) => onPress(certificate, event.currentTarget)}
       >
-        <span className="certificate-title">{title}</span>
+        <span className="certificate-title">
+          <UnbrokenHyphens>{title}</UnbrokenHyphens>
+        </span>
         <span className="certificate-meta">
           <span>{issuer}</span>
           <span className="sr-only">, </span>

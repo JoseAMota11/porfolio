@@ -14,7 +14,7 @@ export async function About() {
       <p>{profile.summary[locale]}</p>
 
       <div className="space-y-2">
-        <h3 id="about-languages-title" className="text-xl">
+        <h3 id="about-languages-title" className="font-sans text-xl font-bold">
           {t("languagesTitle")}
         </h3>
         <ul aria-labelledby="about-languages-title">
@@ -27,7 +27,7 @@ export async function About() {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-xl">{t("educationTitle")}</h3>
+        <h3 className="font-sans text-xl font-bold">{t("educationTitle")}</h3>
         <p>{education.degree[locale]}</p>
         <p>{education.institution}</p>
         <p>
