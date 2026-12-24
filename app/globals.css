@@ -98,6 +98,13 @@
     pointer-events: none;
   }
 
+  /* These stay on screen inside the scroll padding, where Chromium takes them
+     for hidden and moves the page on every focus. This counts them below it. */
+  .skip-link,
+  .page-header :is(a, button) {
+    scroll-margin-block: calc((var(--header-height) + 1rem) * -1) calc(var(--header-height) + 1rem);
+  }
+
   .header-bar {
     position: sticky;
     top: 0;
