@@ -38,6 +38,8 @@ type DominoTableProps = {
 // Long enough for a tile to land before the next side plays. A pass has none.
 const TILE_MS = 650;
 const PASS_MS = 350;
+// The last tile is almost in place by then, so a quick click is not lost.
+const LAST_MS = 300;
 
 const SIDES = ["visitor", "right", "far", "left"] as const;
 
@@ -72,7 +74,12 @@ export function DominoTable({ pieces, frame, feltArt }: DominoTableProps) {
   const hand = tilesLeft(hands, moves, VISITOR);
   const winner = findWinner(hands, moves);
 
-  const wait = round.at(-1)?.id === null ? PASS_MS : TILE_MS;
+  const hasEveryonePlayed = turns >= latest.round.length;
+  const wait = hasEveryonePlayed
+    ? LAST_MS
+    : round.at(-1)?.id === null
+      ? PASS_MS
+      : TILE_MS;
 
   useEffect(() => {
     if (!isAnswering) return;
