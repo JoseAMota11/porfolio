@@ -46,6 +46,7 @@ Approved plan for the redesign on branch `2.0`.
 - Never use accent on a tile (1.49) or pip on the table (1.98).
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
 - Pips only ever mean technologies (Projects) or years (Experience). No other tile has pips.
+- Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - No sound.
@@ -127,10 +128,19 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Details show the image and the credential link. Never render `credentialId` or `linkedinCredentialId`.
 
 ## About
-Summary, languages and education.
+Summary, languages and education. Text only, no tiles: it is the rest after the certificates.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.
+
+- The tile lies crooked next to its empty place on the table. Copying plays it: it drops into place and turns accent. If the copy fails, it stays out, leaning the other way, and the address can be selected below it.
+- The result stays until the tile is pressed again. Nothing moves on a timer.
+- The page closes with "José Mota" whole, from margin to margin, inside the footer. It is decorative and hidden from screen readers.
+
+## 404, icons and Open Graph
+- The 404 follows the locale that `proxy.ts` puts in the request, so it is rendered per request. Its last tile is cut by the right edge of the screen.
+- The browser icon is the ring without pips, drawn on a 16 px grid. The Apple icon and the Open Graph image use the full ring.
+- The Open Graph image reads `assets/LilitaOne-Regular.ttf` (OFL license), because `next/font` does not reach generated images.
 
 ## Quality bar
 - Mobile is designed on its own terms, not a shrunken desktop.

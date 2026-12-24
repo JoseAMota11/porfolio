@@ -82,14 +82,27 @@
     "close": "Cerrar"
   },
   "contact": {
-    "title": "Contacto",
-    "intro": "Abierto a nuevas oportunidades: el correo es la mejor vía.",
-    "email": "Correo",
+    "title": "Te toca jugar",
+    "intro": "Abierto a nuevas oportunidades. El correo es la mejor vía.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "copyEmail": "Copiar correo",
-    "copied": "¡Copiado!",
-    "copyFailed": "No se pudo copiar"
+    "tile": {
+      "idle": {
+        "start": "Copiar",
+        "end": "correo"
+      },
+      "copied": {
+        "start": "Correo",
+        "end": "copiado"
+      },
+      "failed": {
+        "start": "No se",
+        "end": "copió"
+      }
+    },
+    "copied": "Copiado: {email}",
+    "copyFailed": "El navegador no lo copió. Selecciónalo aquí: <email></email>"
   },
   "common": {
     "downloadCv": "Descargar CV"
@@ -103,10 +116,10 @@
     "backToTop": "Volver arriba"
   },
   "notFound": {
-    "code": "404",
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe.",
-    "backHome": "Volver al inicio"
+    "metaTitle": "Página no encontrada (404)",
+    "title": "Esta ficha no encaja",
+    "description": "Error 404: no hay ninguna página en esta dirección.",
+    "backHome": "Ir al inicio"
   },
   "a11y": {
     "skipToContent": "Saltar al contenido",

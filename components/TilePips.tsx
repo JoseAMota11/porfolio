@@ -39,10 +39,13 @@ const PIPS: Record<Pips, Point[]> = {
   6: [...CORNERS, [NEAR, MID], [FAR, MID]],
 };
 
+// Laying a tile down turns its pips with it, as on a real domino.
+export function layPips(pips: Pips, orientation: TilePipsProps["orientation"]): Point[] {
+  return orientation === "vertical" ? PIPS[pips] : PIPS[pips].map(([x, y]) => [y, 100 - x]);
+}
+
 export function TilePips({ ends, labels, orientation }: TilePipsProps) {
   const isVertical = orientation === "vertical";
-  // Laying a tile down turns its pips with it, as on a real domino.
-  const turn = ([x, y]: Point): Point => (isVertical ? [x, y] : [y, 100 - x]);
   // Printed names stay upright, and the pips move up to make room for them.
   const fit = ([x, y]: Point): Point =>
     labels ? [50 + (x - 50) * 0.84, 41 + (y - 50) * 0.84] : [x, y];
@@ -62,8 +65,8 @@ export function TilePips({ ends, labels, orientation }: TilePipsProps) {
         strokeLinecap="round"
       />
       {ends.flatMap((pips, half) =>
-        PIPS[pips].map((point) => {
-          const [cx, cy] = place(fit(turn(point)), half);
+        layPips(pips, orientation).map((point) => {
+          const [cx, cy] = place(fit(point), half);
           return (
             <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={labels ? 9 : 10.5} className="fill-pip" />
           );
