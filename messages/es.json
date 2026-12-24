@@ -27,6 +27,8 @@
   },
   "projects": {
     "title": "Proyectos",
+    "sharedEnds": "Donde dos fichas se tocan, ambos proyectos usan esa tecnología.",
+    "closesLoop": "{technology} cierra la vuelta con {name}",
     "stackLabel": "Tecnologías",
     "viewDemo": "Demo",
     "viewRepo": "Código fuente",

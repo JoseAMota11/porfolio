@@ -1,11 +1,13 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import type { TileEnds } from "../data/types";
-import { TilePips } from "./TilePips";
+import { TilePips, type EndLabels } from "./TilePips";
 
 type TileBaseProps = {
   orientation?: "horizontal" | "vertical";
   // Left and right halves when horizontal, top and bottom when vertical.
   ends?: TileEnds;
+  // Names printed on the halves, in the same order as the ends.
+  endLabels?: EndLabels;
   tone?: "ivory" | "accent";
   // Text on the table next to the tile. It stays put when the tile moves.
   caption?: ReactNode;
@@ -30,6 +32,7 @@ export type TileProps = TileLinkProps | TileButtonProps | TileStaticProps;
 export function Tile({
   orientation = "horizontal",
   ends,
+  endLabels,
   tone = "ivory",
   caption,
   children,
@@ -44,7 +47,7 @@ export function Tile({
   const content = (
     <>
       <span className="tile-face">
-        {ends && <TilePips ends={ends} orientation={orientation} />}
+        {ends && <TilePips ends={ends} labels={endLabels} orientation={orientation} />}
         {children}
       </span>
       {caption}

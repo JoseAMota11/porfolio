@@ -2,8 +2,11 @@ import type { Pips, TileEnds } from "../data/types";
 
 type Point = readonly [x: number, y: number];
 
+export type EndLabels = readonly [string, string];
+
 type TilePipsProps = {
   ends: TileEnds;
+  labels?: EndLabels;
   orientation: "horizontal" | "vertical";
 };
 
@@ -36,15 +39,19 @@ const PIPS: Record<Pips, Point[]> = {
   6: [...CORNERS, [NEAR, MID], [FAR, MID]],
 };
 
-export function TilePips({ ends, orientation }: TilePipsProps) {
+export function TilePips({ ends, labels, orientation }: TilePipsProps) {
   const isVertical = orientation === "vertical";
   // Laying a tile down turns its pips with it, as on a real domino.
+  const turn = ([x, y]: Point): Point => (isVertical ? [x, y] : [y, 100 - x]);
+  // Printed names stay upright, and the pips move up to make room for them.
+  const fit = ([x, y]: Point): Point =>
+    labels ? [50 + (x - 50) * 0.84, 41 + (y - 50) * 0.84] : [x, y];
   const place = ([x, y]: Point, half: number): Point =>
-    isVertical ? [x, y + half * 100] : [y + half * 100, 100 - x];
+    isVertical ? [x, y + half * 100] : [x + half * 100, y];
 
   return (
     <svg
-      aria-hidden="true"
+      {...(labels ? { role: "img", "aria-label": labels.join(", ") } : { "aria-hidden": true })}
       viewBox={isVertical ? "0 0 100 200" : "0 0 200 100"}
       className="block size-full"
     >
@@ -56,12 +63,20 @@ export function TilePips({ ends, orientation }: TilePipsProps) {
       />
       {ends.flatMap((pips, half) =>
         PIPS[pips].map((point) => {
-          const [cx, cy] = place(point, half);
+          const [cx, cy] = place(fit(turn(point)), half);
           return (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={10.5} className="fill-pip" />
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={labels ? 9 : 10.5} className="fill-pip" />
           );
         }),
       )}
+      {labels?.map((label, half) => {
+        const [x, y] = place([50, 91], half);
+        return (
+          <text key={label} x={x} y={y} textAnchor="middle" className="fill-pip font-heading text-[15px]">
+            {label}
+          </text>
+        );
+      })}
     </svg>
   );
 }

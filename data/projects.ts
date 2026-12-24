@@ -41,7 +41,7 @@ export const projects: Project[] = [
     image: "/projects/forma.png",
   },
   {
-    id: "personal-library",
+    id: "readstack",
     shortName: "ReadStack",
     tile: [5, 4],
     name: {

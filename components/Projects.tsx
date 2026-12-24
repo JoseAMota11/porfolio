@@ -1,52 +1,24 @@
-import Image from "next/image";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { projects } from "../data/projects";
-import { ExternalLink } from "./ExternalLink";
-import { Section } from "./Section";
+import { ProjectEntry } from "./ProjectEntry";
 
 export async function Projects() {
-  const [locale, t] = await Promise.all([
-    getLocale(),
-    getTranslations("projects"),
-  ]);
+  const t = await getTranslations("projects");
 
   return (
-    <Section id="projects" title={t("title")}>
-      {projects.map((project) => (
-        <article key={project.id} id={project.id} className="space-y-3">
-          <h3 className="text-xl">{project.name[locale]}</h3>
-          {project.image && (
-            <Image
-              src={project.image}
-              alt={t("previewAlt", { name: project.name[locale] })}
-              width={1008}
-              height={630}
-              sizes="(min-width: 640px) 576px, 100vw"
-              className="h-auto w-full max-w-xl"
-            />
-          )}
-          <p>{project.description[locale]}</p>
-          <ul aria-label={t("stackLabel")} className="flex flex-wrap gap-x-4">
-            {project.stack.map((technology) => (
-              <li key={technology}>{technology}</li>
-            ))}
-          </ul>
-          <ul className="flex flex-wrap gap-4">
-            <li>
-              <ExternalLink href={project.websiteUrl}>
-                {t("viewDemo")}
-                <span className="sr-only">: {project.name[locale]}</span>
-              </ExternalLink>
-            </li>
-            <li>
-              <ExternalLink href={project.repoUrl}>
-                {t("viewRepo")}
-                <span className="sr-only">: {project.name[locale]}</span>
-              </ExternalLink>
-            </li>
-          </ul>
-        </article>
+    <section id="projects" aria-labelledby="projects-title" className="projects page-width">
+      <div className="projects-intro">
+        <h2 id="projects-title">{t("title")}</h2>
+        <p>{t("sharedEnds")}</p>
+      </div>
+      {projects.map((project, index) => (
+        <ProjectEntry
+          key={project.id}
+          project={project}
+          next={projects[(index + 1) % projects.length]}
+          place={index === 0 ? "first" : index === projects.length - 1 ? "last" : "middle"}
+        />
       ))}
-    </Section>
+    </section>
   );
 }

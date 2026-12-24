@@ -592,6 +592,294 @@
     }
   }
 
+  .projects {
+    --margin: 1.25rem;
+    padding-block: 4rem 5rem;
+
+    @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
+      --margin: 2.5rem;
+    }
+  }
+
+  .projects-intro {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+
+    h2 {
+      font-size: 3.25rem;
+      line-height: 0.95;
+    }
+
+    p {
+      max-width: 34ch;
+      font-weight: 500;
+    }
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+
+    & + & {
+      margin-top: 5rem;
+    }
+  }
+
+  .project-title {
+    font-size: 2.25rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .project-subtitle {
+    display: block;
+    margin-top: 0.3em;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  /* The chain runs off the right edge of the screen: the game goes on. */
+  .chain-strip {
+    --tile-unit: 27vw;
+    display: grid;
+    grid-template-columns: repeat(2, calc(var(--tile-unit) * 2));
+    margin-right: calc(var(--margin) * -1);
+    padding-block: 1.75rem calc(var(--tile-unit) * 0.2);
+    overflow-x: clip;
+
+    .tile-caption {
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      padding-bottom: 0.5em;
+    }
+  }
+
+  /* On phones the whole screenshot would be unreadable, so it is cropped to its
+     most telling part and shown edge to edge. */
+  .project-shot {
+    aspect-ratio: 4 / 5;
+    margin-inline: calc(var(--margin) * -1);
+    overflow: clip;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 0 0;
+    }
+
+    /* Zooms in on the result card. */
+    #devengo & {
+      aspect-ratio: 1;
+
+      img {
+        object-position: 71.4% 0;
+        transform: scale(1.465);
+        transform-origin: 100% 100%;
+      }
+    }
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1rem;
+    margin-top: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .project-text {
+    max-width: 65ch;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-demo,
+  .project-repo {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 700;
+    text-underline-offset: 0.3em;
+  }
+
+  /* Flat on purpose: only dominoes have a body. */
+  .project-demo {
+    padding-inline: 1.25rem;
+    border-radius: 0.375rem;
+    background-color: var(--color-accent);
+    color: var(--color-pip);
+    text-decoration-line: none;
+
+    &:active {
+      background-color: var(--color-accent-side);
+    }
+  }
+
+  @media (hover: hover) {
+    .project-demo:hover {
+      text-decoration-line: underline;
+    }
+
+    .project-repo:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  @media (width >= 40rem) {
+    .project-shot,
+    #devengo .project-shot {
+      aspect-ratio: 1008 / 630;
+      margin-inline: 0;
+      border-radius: 0.5rem;
+
+      img {
+        transform: none;
+      }
+    }
+
+    .project {
+      --unit: 17vw;
+      grid-template-columns: minmax(0, 1fr) calc(var(--unit) * 3.4 - var(--margin));
+      gap: 1.5rem 2.5rem;
+    }
+
+    .project-title {
+      align-self: center;
+    }
+
+    .chain-strip {
+      --tile-unit: var(--unit);
+    }
+
+    .project-evidence {
+      grid-column: 1 / -1;
+    }
+
+    .project-text {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .chain-run {
+    display: none;
+  }
+
+  /* The four tiles touch, so they form one chain down the right side. A middle
+     project is exactly as tall as its standing tile. */
+  @media (width >= 78rem) {
+    .projects-intro {
+      margin-bottom: 4rem;
+
+      h2 {
+        font-size: 5.5rem;
+      }
+    }
+
+    .project {
+      --unit: 16rem;
+      --text-width: clamp(21rem, 26vw, 23.5rem);
+      column-gap: 2.5rem;
+      row-gap: 1.25rem;
+
+      & + & {
+        margin-top: 0;
+      }
+
+      &[data-place="first"] {
+        grid-template: "evidence title" auto "evidence text" 1fr "evidence chain" auto / minmax(0, 1fr) calc(var(--unit) * 2);
+      }
+
+      &[data-place="middle"] {
+        min-height: calc(var(--unit) * 2);
+        grid-template: "evidence title chain" auto "evidence text chain" 1fr / minmax(0, 1fr) var(--text-width) var(--unit);
+      }
+
+      /* The second one down swaps sides. */
+      &[data-place="middle"] + &[data-place="middle"] {
+        grid-template: "title evidence chain" auto "text evidence chain" 1fr / var(--text-width) minmax(0, 1fr) var(--unit);
+      }
+
+      &[data-place="last"] {
+        grid-template: "chain chain" auto "evidence title" auto "evidence text" 1fr / minmax(0, 1fr) var(--text-width);
+      }
+    }
+
+    .project-title {
+      grid-area: title;
+      align-self: start;
+      font-size: 2.75rem;
+
+      [data-place="middle"] > & {
+        padding-top: 2.75rem;
+      }
+    }
+
+    .project-evidence {
+      grid-area: evidence;
+    }
+
+    .project-text {
+      grid-area: text;
+    }
+
+    .chain-strip {
+      display: none;
+    }
+
+    .chain-run {
+      --tile-unit: var(--unit);
+      display: flex;
+      grid-area: chain;
+      align-self: start;
+      justify-content: end;
+
+      .tile {
+        --tile-depth: calc(var(--tile-unit) * 0.08);
+        width: calc(var(--tile-unit) * 2);
+
+        &[data-orientation="vertical"] {
+          width: var(--tile-unit);
+        }
+      }
+
+      [data-place="first"] > & {
+        margin-top: 1.5rem;
+      }
+
+      [data-place="last"] > & {
+        margin-bottom: 3rem;
+      }
+
+      /* In the space left between the closing tile and the page margin. */
+      .tile-caption {
+        position: absolute;
+        right: 100%;
+        bottom: 0;
+        width: min-content;
+        min-width: 8rem;
+        padding-right: 1.5rem;
+        font-size: 1.5rem;
+        line-height: 1.1;
+        text-align: right;
+        white-space: normal;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tile-face,
     .menu-tile {

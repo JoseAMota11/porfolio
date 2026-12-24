@@ -27,6 +27,8 @@
   },
   "projects": {
     "title": "Projects",
+    "sharedEnds": "Where two tiles touch, both projects use that technology.",
+    "closesLoop": "{technology} closes the loop with {name}",
     "stackLabel": "Stack",
     "viewDemo": "Live demo",
     "viewRepo": "Source code",
