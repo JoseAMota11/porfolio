@@ -96,3 +96,16 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - SEO: per-page metadata, Open Graph, `sitemap` and `robots` covering both locales.
 - Use `next/image` and `next/font`.
 - Target: Lighthouse 95+ in all categories.
+
+## Skills
+REDESIGN.md overrides every skill. If a skill conflicts with it, follow
+REDESIGN.md and mention the conflict in one line.
+- frontend-design: use for execution and critique in phases 4-6. Do not
+  change the approved concept, palette, fonts or layout because of it.
+- emil-design-eng: use only for tile motion and interaction in phases 4-6.
+  CSS only, no new dependencies, motion only on user action.
+- vercel-react-best-practices: use for code and performance.
+- web-design-guidelines: use only for the phase 7 audit. Report findings
+  that would change the visual direction instead of applying them.
+- systematic-debugging: use only when something is broken.
+- Do not use brainstorming or find-skills.
