@@ -12,6 +12,7 @@ export async function Navbar() {
   const items: NavItem[] = [
     { href: "#projects", label: t("projects") },
     { href: "#experience", label: t("experience") },
+    { href: "#game", label: t("game") },
     { href: "#skills", label: t("skills") },
     { href: "#certifications", label: t("certifications") },
     { href: "#about", label: t("about") },

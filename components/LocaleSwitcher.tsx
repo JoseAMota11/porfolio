@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "../i18n/navigation";
 import { routing } from "../i18n/routing";
+import { Tile } from "./Tile";
 
 type LocaleSwitcherProps = {
   label: string;
@@ -48,20 +49,23 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
   }
 
   return (
-    <div role="group" aria-label={label} className="flex lg:-mr-3">
-      {routing.locales.map((nextLocale) => (
-        <button
-          key={nextLocale}
-          ref={nextLocale === locale ? current : undefined}
-          type="button"
-          lang={nextLocale}
-          aria-pressed={nextLocale === locale}
-          onClick={() => switchTo(nextLocale)}
-          className="quiet-link min-h-11 cursor-pointer px-2 min-[22.5rem]:px-3"
-        >
-          {t(nextLocale)}
-        </button>
-      ))}
+    <div role="group" aria-label={label} className="locale-switcher">
+      <Tile>
+        {routing.locales.map((nextLocale) => (
+          <button
+            key={nextLocale}
+            ref={nextLocale === locale ? current : undefined}
+            type="button"
+            lang={nextLocale}
+            aria-pressed={nextLocale === locale}
+            onClick={() => switchTo(nextLocale)}
+            className="locale-half"
+          >
+            {nextLocale.toUpperCase()}
+            <span className="sr-only"> {t(nextLocale)}</span>
+          </button>
+        ))}
+      </Tile>
     </div>
   );
 }

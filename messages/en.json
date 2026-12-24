@@ -7,6 +7,7 @@
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
+    "game": "The game",
     "skills": "Skills",
     "certifications": "Certifications",
     "contact": "Contact",
@@ -44,7 +45,34 @@
   "experience": {
     "title": "Experience",
     "present": "Present",
+    "stackLabel": "Technologies",
     "pipsAreYears": "Each half of a tile is a year, from six pips (2026) to two (2022)."
+  },
+  "table": {
+    "title": "The game",
+    "intro": "{count} tiles: my projects and jobs. They fit where they share a technology, and the turn goes around the table.",
+    "opens": "The highest double goes first: {name}.",
+    "opened": "{name} opens with the {technology} double.",
+    "joined": "{technology} joins {first} and {second}.",
+    "passed": "{count, plural, one {The {sides} side passes.} other {The {sides} sides pass.}}",
+    "turn": "The {side} side plays",
+    "sides": {
+      "bottom": "near",
+      "right": "right",
+      "top": "far",
+      "left": "left"
+    },
+    "finished": "Domino!",
+    "allPlayed": "All {count} tiles fit in a single chain.",
+    "hand": "Tiles on this side",
+    "chain": "The whole chain",
+    "noFit": "Does not fit yet",
+    "project": "Project",
+    "job": "Job",
+    "seeProject": "See the project",
+    "seeJob": "See the job",
+    "undo": "Undo",
+    "restart": "Start over"
   },
   "skills": {
     "title": "Skills",

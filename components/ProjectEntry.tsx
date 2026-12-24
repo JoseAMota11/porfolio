@@ -11,11 +11,11 @@ type ProjectEntryProps = {
   place: ChainPlace;
 };
 
-// Rendered width of the screenshot for each layout in globals.css.
+// Rendered width of the screenshot, inside its tile, for each layout in globals.css.
 const WIDE_SIZES: Record<ChainPlace, string> = {
-  first: "(min-width: 90rem) 50.5rem, (min-width: 78rem) calc(100vw - 39.5rem)",
-  middle: "(min-width: 90rem) 40.5rem, (min-width: 78rem) calc(74vw - 26rem)",
-  last: "(min-width: 90rem) 59rem, (min-width: 78rem) calc(74vw - 7.5rem)",
+  first: "(min-width: 90rem) 49rem, (min-width: 78rem) calc(100vw - 41rem)",
+  middle: "(min-width: 90rem) 39rem, (min-width: 78rem) calc(74vw - 27.5rem)",
+  last: "(min-width: 90rem) 57.5rem, (min-width: 78rem) calc(74vw - 9rem)",
 };
 
 export async function ProjectEntry({ project, next, place }: ProjectEntryProps) {
@@ -45,20 +45,24 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
 
       <ProjectChain project={project} next={next} place={place} />
 
-      <div className="project-evidence">
-        {project.image && (
-          <ProjectShot
-            image={project.image}
-            phoneImage={project.phoneImage}
-            alt={t("previewAlt", { name })}
-            wideSizes={`${WIDE_SIZES[place]}, (min-width: 40rem) 100vw`}
-          />
-        )}
-        <ul aria-label={t("stackLabel")} className="project-stack">
-          {project.stack.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
+      {/* A tile with the screenshot on it and the stack printed below. */}
+      <div className="project-evidence tile">
+        <div className="tile-face">
+          {project.image && (
+            <ProjectShot
+              image={project.image}
+              phoneImage={project.phoneImage}
+              alt={t("previewAlt", { name })}
+              wideSizes={`${WIDE_SIZES[place]}, (min-width: 40rem) 100vw`}
+              href={project.websiteUrl}
+            />
+          )}
+          <ul aria-label={t("stackLabel")} className="project-stack">
+            {project.stack.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="project-text">

@@ -61,13 +61,15 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 ## Structure
 - `app/[locale]/`: root layout and the home page.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`.
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`, `table.ts` (tiles and deal of the game).
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
+- `lib/domino.ts` and `lib/tableLayout.ts`: rules of the game and places of its tiles.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
 - `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es).
-- Home page: one page per locale with sections in this order: Hero, Projects, Experience, Skills, Certifications, About, Contact. Navbar links scroll to the section anchors.
+- Home page: one page per locale with sections in this order: Hero, Projects, Experience, The game, Skills, Certifications, About, Contact. Navbar links scroll to the section anchors.
 - Projects: domino tiles, each with its screenshot, description, stack, and links (demo, repo) visible without interaction. No detail pages.
+- The game: an optional domino table with the projects and jobs as tiles. Rules and limits in `REDESIGN.md`; read them before changing a tile or the deal.
 - Contact: a tile that copies the email, links (email, LinkedIn, GitHub) and a CV download button per locale. No form, no backend.
 
 ## Content (critical rule)
@@ -92,7 +94,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 
 ## Quality
 - No `any` in TypeScript.
-- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, `ClosingName`, and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
+- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, `ClosingName`, `DominoTable` (the game), and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
 - Accessibility: skip link, semantic landmarks, one `h1`, ordered headings, `alt` on images, keyboard navigation, visible focus, WCAG AA contrast, translated `aria-label`s.
 - SEO: per-page metadata, Open Graph, `sitemap` and `robots` covering both locales.
 - Use `next/image` and `next/font`.

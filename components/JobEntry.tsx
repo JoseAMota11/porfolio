@@ -1,23 +1,25 @@
-import type { CSSProperties } from "react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { skills } from "../data/skills";
 import type { Experience } from "../data/types";
+import { KeyPhrase } from "./KeyPhrase";
 import { Tile } from "./Tile";
 import { UnbrokenHyphens } from "./UnbrokenHyphens";
 
 type JobEntryProps = {
   job: Experience;
-  // Position in the chain, from 1.
-  row: number;
   // The chain has already turned its corner before this tile.
   isPastCorner: boolean;
 };
 
-export async function JobEntry({ job, row, isPastCorner }: JobEntryProps) {
+export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
   const [locale, format, t] = await Promise.all([
     getLocale(),
     getFormatter(),
     getTranslations("experience"),
   ]);
+  const stack = skills
+    .flatMap(({ items }) => items)
+    .filter(({ evidence }) => evidence?.jobs?.includes(job.id));
   const isDouble = job.tile[0] === job.tile[1];
   const formatMonth = (value: string) =>
     format.dateTime(new Date(`${value}-01T00:00:00Z`), {
@@ -27,7 +29,7 @@ export async function JobEntry({ job, row, isPastCorner }: JobEntryProps) {
     });
 
   return (
-    <li className="job" style={{ "--row": row } as CSSProperties}>
+    <li id={job.id} className="job">
       <div className="job-head">
         <h3>{job.company}</h3>
         <p className="job-role">
@@ -55,17 +57,23 @@ export async function JobEntry({ job, row, isPastCorner }: JobEntryProps) {
       </div>
 
       <div className="job-details">
-        <p aria-hidden="true" className="job-label">
-          {job.company}
-        </p>
         <p className="job-place">
           {job.location}. {job.mode[locale]}
         </p>
-        <ul>
-          {job.highlights.map((highlight) => (
-            <li key={highlight.en}>{highlight[locale]}</li>
-          ))}
-        </ul>
+        <div className="job-work">
+          <ul className="job-highlights">
+            {job.highlights.map((highlight) => (
+              <li key={highlight.en}>
+                <KeyPhrase text={highlight[locale]} phrase={highlight.keyPhrase?.[locale]} />
+              </li>
+            ))}
+          </ul>
+          <ul aria-label={t("stackLabel")} className="job-stack">
+            {stack.map(({ name }) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </li>
   );

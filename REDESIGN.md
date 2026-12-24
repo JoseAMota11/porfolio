@@ -50,20 +50,23 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
 - Never use accent on a tile (1.49) or pip on the table (1.98).
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
-- Pips only ever mean technologies (Projects) or years (Experience). No other tile has pips.
+- Pips only ever mean technologies (Projects and the game) or years (Experience). No other tile has pips.
 - Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
 - The shadow a tile casts is a translucent dark color (`--color-cast-shadow`), never an opaque one: pips and text under it stay visible. On the empty table it gives `#103385`. The cream edge and the dark base of a tile are opaque. Two shadows never add up to a darker patch.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
+- The language switcher is one small tile, EN | ES, with no pips. A dark mark (`#14213D`, cream text) is on the current language, never accent. Screen readers get "EN English" and "ES Español".
 - No sound.
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons. The drawing in About is the one approved illustration.
 
 ## Page order
-Hero, Projects, Experience, Skills, Certificates, About, Contact.
+Hero, Projects, Experience, The game, Skills, Certificates, About, Contact.
 
 ## Hero: the ring
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project.
+
+From 64rem, the hero fills the first screen with the ring centered under the header, so the projects title never peeks in below it.
 
 ```
  3  5 | 5      Forma          3-5  top
@@ -89,6 +92,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - José developed VerificaMente for a group of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
 - The technology name is printed on each half of the tile.
 - Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
+- Each screenshot is on the face of a large tile with no pips, with the stack printed below it. The screenshot opens the demo. Pointing at it or at the demo button lifts the tile, and pressing either pushes it down. For keyboards and screen readers there is one link, the demo button.
 - Screenshots are always whole, inside the margins and with the same corner radius. Phones (below 640 px) get their own capture of the demo, taken at 390x488, 3x, in light mode, and download only that one. A project without a phone capture shows its wide one, whole.
 
 ### Playing the chain
@@ -117,7 +121,17 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Doubles are laid crosswise, as on a real table.
 - Between Banco Ademi (from January 2025) and K3D (until December 2024) the numbers do not match, but the jobs were back to back. The chain turns a corner there: no gap, no break, no label.
 - Full dates, role, company, location, mode and highlights are always visible.
-- On phones (below 768 px) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place, with the highlights below. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
+- The key phrase of a highlight is in bold. It is an exact piece of its text in `data/`, never new wording.
+- Each job ends with its technologies as small flat labels, not buttons. They come from the evidence in `data/skills.ts`, never typed by hand.
+- On phones and tablets (below 78rem) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place. The highlights go below on phones and beside the tile, under those details, from 768 px. The description is never apart from its job. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
+
+## The game
+- A square domino table seen from above, the same from its four sides: a light rim (`--color-tile-side`) with a dark rack on each side and a cup hole on each corner, around a felt in the table shade. The rack that plays turns accent.
+- The nine tiles are the four projects and the five jobs. Each half is a technology used there: 0 Next.js, 1 CSS3, 2 JavaScript, 3 React, 4 Zod, 5 Express, 6 TypeScript. Projects keep their tile. Jobs get another one, only here, in `data/table.ts`, and the build fails if `data/skills.ts` does not back it.
+- Real rules: the highest double opens, a tile fits where the ends match, and the turn goes around the table. Sides with nothing to play are skipped, and the text says so. The visitor plays the four sides. Nothing moves on its own.
+- With the fixed deal every game ends with the nine tiles in one chain, whatever is played. Changing a tile or the deal means checking that again, and that no arm is longer than the path in `lib/tableLayout.ts`.
+- The table is a drawing for pointers, hidden from screen readers. Beside it, the tiles of the current side are real buttons with their technologies and names. After each move the text says which technology joins the two, with a link to that project or job. The finished game lists the whole chain.
+- It is optional: everything in it is also in Projects, Experience and Skills.
 
 ## Skills
 - Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.
@@ -158,7 +172,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 Summary, languages and education, with no tiles to play: it is the rest after the certificates.
 
 - A score sheet sums up years in frontend, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
-- Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. It is the only illustration on the site. The pencil is left out on phones.
+- Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. It is the only illustration on the site, apart from the table of the game. The pencil is left out on phones.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.

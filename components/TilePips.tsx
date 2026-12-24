@@ -75,7 +75,7 @@ export function TilePips({ ends, labels, orientation }: TilePipsProps) {
       {labels?.map((label, half) => {
         const [x, y] = place([50, 91], half);
         return (
-          <text key={label} x={x} y={y} textAnchor="middle" className="tile-label fill-pip text-[15px]">
+          <text key={x + y} x={x} y={y} textAnchor="middle" className="tile-label fill-pip text-[15px]">
             {label}
           </text>
         );

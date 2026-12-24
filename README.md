@@ -6,9 +6,9 @@ My portfolio, laid out as a domino table: each project is a tile, and tiles touc
 
 ![Home page: the four projects close a ring of dominoes](docs/screenshots/desktop-hero.png)
 
-| Projects | Certificates | Mobile, in Spanish |
-| --- | --- | --- |
-| ![Projects section](docs/screenshots/desktop-projects.png) | ![Certificates section](docs/screenshots/desktop-certifications.png) | ![Home page on a phone](docs/screenshots/mobile-es.png) |
+| Projects | The game | Certificates | Mobile, in Spanish |
+| --- | --- | --- | --- |
+| ![Projects section](docs/screenshots/desktop-projects.png) | ![Domino table where the projects and jobs are played](docs/screenshots/desktop-game.png) | ![Certificates section](docs/screenshots/desktop-certifications.png) | ![Home page on a phone](docs/screenshots/mobile-es.png) |
 
 ## Stack
 
@@ -16,6 +16,7 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 
 ## Highlights
 
+- **A playable domino table.** Projects and jobs are the tiles, and they fit where they share a technology. Every game ends with all of them in one chain.
 - **Two languages.** `/` redirects by browser language. The switcher keeps the path and section, and missing translation keys fail the type check.
 - **Content apart from UI.** Everything about me lives in typed files under `data/`.
 - **CSS-only motion.** It responds to user actions, except for the ring that closes on the first load, and it respects `prefers-reduced-motion`.
@@ -43,8 +44,9 @@ pnpm dev
 ```text
 app/[locale]/   Root layout, home page and Open Graph image
 components/     One component per file
-data/           Profile, projects, experience, skills and certificates
+data/           Profile, projects, experience, skills, certificates and game tiles
 i18n/           Locale routing
+lib/            Site URL and rules of the game
 messages/       Interface text in both languages
 public/         CVs, project screenshots and certificate images
 proxy.ts        Language redirect

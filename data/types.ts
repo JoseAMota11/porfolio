@@ -4,6 +4,11 @@ export type Pips = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type TileEnds = readonly [Pips, Pips];
 export type TechnologyPips = 3 | 4 | 5 | 6;
 
+type Highlight = Localized & {
+  // An exact piece of the text in each language, shown in bold.
+  keyPhrase?: Localized;
+};
+
 export type Experience = {
   id: string;
   company: string;
@@ -14,7 +19,7 @@ export type Experience = {
   tile: TileEnds;
   location: string;
   mode: Localized;
-  highlights: Localized[];
+  highlights: Highlight[];
 };
 
 export type Project = {

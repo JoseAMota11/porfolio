@@ -70,7 +70,7 @@ export function MobileNav({
         hidden={!isOpen}
         className="menu-tile absolute inset-x-4 top-full"
       >
-        <ul className="grid grid-flow-col grid-cols-2 grid-rows-3">
+        <ul className="grid grid-flow-col grid-cols-2 grid-rows-4">
           {items.map((item) => (
             <li key={item.href}>
               <a href={item.href} onClick={() => setIsOpen(false)}>

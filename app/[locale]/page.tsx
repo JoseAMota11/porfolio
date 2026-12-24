@@ -1,6 +1,7 @@
 import { About } from "../../components/About";
 import { Certifications } from "../../components/Certifications";
 import { Contact } from "../../components/Contact";
+import { DominoGame } from "../../components/DominoGame";
 import { Experience } from "../../components/Experience";
 import { Hero } from "../../components/Hero";
 import { Projects } from "../../components/Projects";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <div>
         <Projects />
         <Experience />
+        <DominoGame />
         <Skills />
         <Certifications />
         <About />

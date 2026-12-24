@@ -24,7 +24,6 @@ export async function Experience() {
           <JobEntry
             key={job.id}
             job={job}
-            row={index + 1}
             isPastCorner={corner !== -1 && index >= corner}
           />
         ))}
