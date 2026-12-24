@@ -75,6 +75,7 @@ export const projects: Project[] = [
       "Zod",
       "Node.js",
       "Express",
+      "PostgreSQL",
       "SQLite",
       "JWT",
     ],

@@ -61,7 +61,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 ## Structure
 - `app/[locale]/`: root layout and the home page.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts` (`certifications.json` until phase 2 converts it).
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`.
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
 - `lib/site.ts`: resolves the site URL from `NEXT_PUBLIC_SITE_URL`, falling back to `http://localhost:3000`.
@@ -76,7 +76,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - No filler phrases. Short, concrete text.
 
 ## Adding a certificate
-1. Add an entry to `data/certifications.ts` (`data/certifications.json` until phase 2 converts it) → `certifications[]`:
+1. Add an entry to `data/certifications.ts` → `certifications[]`:
    - Required: `id` (`cert-NN`, next free number), `title`, `issuer`, `date` (`YYYY-MM`), `area` (a key of `areas`), `credentialId`, `credentialUrl`, `image` (`/certificates/<id>.webp`), `featured` (boolean), `urlStatus` (`"verified"` once the URL is checked).
    - Optional: `linkedinCredentialId`, `note`.
 2. Add the image as WebP, ~1000 px wide, at `public/certificates/<id>.webp`.

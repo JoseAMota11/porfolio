@@ -13,9 +13,9 @@ Approved plan for the redesign on branch `2.0`. It replaces `PLAN.md`.
 1. Audit and design plan. **Done.**
 2. Extract all content into typed data files. Commit.
 3. Remove the old UI and unused dependencies. Commit.
-4. Build the Tile component, hero and projects. Commit.
+4. Build the Tile component, header, mobile menu, footer, hero and projects. Commit.
 5. Experience and skills. Commit.
-6. Certificates and contact. Commit.
+6. Certificates, About, contact, the 404 page, icons and the Open Graph image. Commit.
 7. Compare against `v1.0` to confirm nothing is missing. Run build, lint, accessibility and Lighthouse checks. Fix what fails, then report.
 
 ## Keep, fix, delete
@@ -91,7 +91,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
 - Projects and jobs carry more visual weight than certificates.
 - Evidence must be stated in `data/`. 20 of the 30 skills have it:
-  - Projects: React.js, Next.js, TypeScript, Tailwind CSS, Zustand, Ant Design, Node.js (Forma, ReadStack), Express.js, SQL (PostgreSQL, SQLite).
+  - Projects: React.js, Next.js, TypeScript, Tailwind CSS, Zustand, Ant Design, Node.js (Forma, ReadStack), Express.js, SQL (PostgreSQL in Forma and ReadStack, SQLite in ReadStack).
   - Jobs: React.js, Next.js, TypeScript, JavaScript, CSS3, Tailwind CSS, SASS, Java, JSF & PrimeFaces.
   - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
 - The other 10 are plain text, not buttons: Bootstrap, Angular, Oracle APEX, GitLab, Figma, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
