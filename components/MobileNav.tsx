@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Tile } from "./Tile";
 
 export type NavItem = {
   href: string;
@@ -10,16 +11,21 @@ export type NavItem = {
 type MobileNavProps = {
   items: NavItem[];
   label: string;
-  openLabel: string;
-  closeLabel: string;
+  toggleLabel: string;
 };
 
-export function MobileNav({
-  items,
-  label,
-  openLabel,
-  closeLabel,
-}: MobileNavProps) {
+// Three tiles lying one above the other. Open, two of them make a cross.
+function MenuIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="menu-icon">
+      {[4, 12, 20].map((y) => (
+        <path key={y} d={`M2 ${y}h9M13 ${y}h9`} />
+      ))}
+    </svg>
+  );
+}
+
+export function MobileNav({ items, label, toggleLabel }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -53,29 +59,29 @@ export function MobileNav({
 
   return (
     <div ref={rootRef} className="lg:hidden">
-      <button
+      <Tile
         ref={toggleRef}
-        type="button"
+        aria-label={toggleLabel}
         aria-expanded={isOpen}
         aria-controls="mobile-nav"
         onClick={() => setIsOpen((open) => !open)}
-        className="quiet-link -mr-3 min-h-11 cursor-pointer px-3"
+        className="menu-toggle"
       >
-        {isOpen ? closeLabel : openLabel}
-      </button>
+        <MenuIcon />
+      </Tile>
 
       <nav
         id="mobile-nav"
         aria-label={label}
         hidden={!isOpen}
-        className="menu-tile absolute inset-x-4 top-full"
+        className="menu-hand absolute inset-x-4 top-full"
       >
-        <ul className="grid grid-flow-col grid-cols-2 grid-rows-4">
-          {items.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} onClick={() => setIsOpen(false)}>
+        <ul>
+          {items.map((item, index) => (
+            <li key={item.href} style={{ "--dealt": index } as CSSProperties}>
+              <Tile href={item.href} onClick={() => setIsOpen(false)}>
                 {item.label}
-              </a>
+              </Tile>
             </li>
           ))}
         </ul>

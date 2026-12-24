@@ -57,6 +57,9 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
 - The language switcher is one small tile, EN | ES, with no pips. A dark mark (`#14213D`, cream text) is on the current language, never accent. Screen readers get "EN English" and "ES Español".
+- The bar is part of the table at the top of the page. Once the page scrolls, it is a strip of felt (`--color-table-shade`) with a pip-colored edge, solid and without blur. It fills with the scroll itself, without scripts.
+- The menu button of small screens is a tile of the same height, with an icon of three lying tiles that turn into a cross. It has no pips. Neither the switcher nor the menu button moves when pressed.
+- The menu is a hand: its seven sections are seven blank tiles on felt, dealt one after another when it opens.
 - No sound.
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons. The drawing in About is the one approved illustration.
 

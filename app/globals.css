@@ -116,7 +116,6 @@
     grid-area: 1 / 1 / -1 / -1;
     align-self: start;
     height: var(--header-height);
-    background-color: var(--color-table);
     pointer-events: auto;
 
     /* Off screen: zoomed or fractional phone screens never show a line of
@@ -124,6 +123,30 @@
     @media (width < 48rem) {
       box-shadow: 0 -1rem 0 var(--color-table);
     }
+  }
+
+  /* The bar has no color at the top of the page. As the page starts to scroll, a
+     strip of felt fills it from its lower edge, at the pace of the content that
+     would go under it. It works like the name below, without scripts. */
+  .header-felt-track {
+    grid-area: 2 / 1 / -1 / -1;
+  }
+
+  .header-felt-window {
+    position: sticky;
+    top: 0;
+    display: flow-root;
+    height: var(--header-height);
+    overflow: clip;
+  }
+
+  .header-felt {
+    position: sticky;
+    top: 0;
+    height: var(--header-height);
+    margin-top: calc(var(--header-height) * -1);
+    border-bottom: 2px solid var(--color-pip);
+    background-color: var(--color-table-shade);
   }
 
   /* Shows the name once the hero name has left the screen, without scripts.
@@ -409,7 +432,7 @@
   }
 
   /* One small tile with a language on each half. The dark mark is on the current
-     one. Pressing either half pushes the whole tile down. */
+     one. It stays still when pressed. */
   .locale-switcher {
     --tile-unit: 2.5rem;
 
@@ -426,16 +449,6 @@
       width: 1.5px;
       border-radius: 1px;
       background-color: var(--color-pip);
-    }
-
-    .tile:has(:active) {
-      --y: calc(var(--tile-depth) * 0.6);
-      --body: calc(var(--tile-depth) * 0.4);
-    }
-
-    .tile:has(:active) > .tile-face {
-      transition-duration: 60ms;
-      transition-timing-function: var(--ease-snap);
     }
   }
 
@@ -636,50 +649,106 @@
     }
   }
 
-  .menu-tile {
-    border-radius: 0.875rem;
-    background-color: var(--color-tile);
-    color: var(--color-pip);
-    box-shadow:
-      0 0.375rem 0 var(--color-tile-side),
-      0 0.625rem 0 var(--color-pip),
-      0 1rem 0 var(--color-cast-shadow);
-    transition:
-      transform 200ms var(--ease-snap),
-      opacity 200ms var(--ease-snap);
+  /* As tall as the language switcher. Neither of them moves when pressed. */
+  .menu-toggle.tile {
+    --tile-unit: 2.5rem;
+    width: var(--tile-unit);
+    margin-left: 0.75rem;
 
-    @starting-style {
-      opacity: 0;
-      transform: translateY(-0.75rem);
+    &:is(:hover, :active) {
+      --y: 0px;
+      --body: var(--tile-depth);
     }
 
+    > .tile-face {
+      width: var(--tile-unit);
+      height: var(--tile-unit);
+    }
+
+    /* A finger gets at least 44px. */
     &::before {
       content: "";
       position: absolute;
-      inset-block: 0.875rem;
-      left: calc(50% - 1px);
-      width: 2px;
-      border-radius: 1px;
-      background-color: var(--color-pip);
+      z-index: 1;
+      inset: -0.25rem -0.375rem;
+    }
+  }
+
+  .menu-icon {
+    width: 1.375rem;
+    height: 1.375rem;
+    overflow: visible;
+    stroke: var(--color-pip);
+    stroke-width: 4;
+
+    path {
+      transform-origin: center;
+      transition:
+        transform 200ms var(--ease-snap),
+        opacity 120ms;
     }
 
-    a {
-      display: flex;
-      min-height: 3.75rem;
-      align-items: center;
-      justify-content: center;
+    [aria-expanded="true"] & {
+      :first-child {
+        transform: rotate(45deg) translateY(8px);
+      }
+
+      :nth-child(2) {
+        opacity: 0;
+      }
+
+      :last-child {
+        transform: rotate(-45deg) translateY(-8px);
+      }
+    }
+  }
+
+  /* The seven sections are a hand of seven tiles, on a piece of felt. */
+  .menu-hand {
+    max-height: calc(100svh - var(--header-height) - 1.5rem);
+    margin-top: 0.5rem;
+    overflow-y: auto;
+    padding: 0.75rem 0.75rem 1.125rem;
+    border: 2px solid var(--color-pip);
+    border-radius: 0.875rem;
+    background-color: var(--color-table-shade);
+    box-shadow: 0 0.5rem 0 var(--color-cast-shadow);
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.875rem 0.625rem;
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* They are dealt one after another when the menu opens. */
+    li {
+      transition:
+        translate 240ms var(--ease-snap),
+        opacity 160ms;
+      transition-delay: calc(var(--dealt, 0) * 25ms);
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.75rem;
+      }
+
+      &:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    .tile {
+      --tile-unit: 3rem;
+    }
+
+    .tile-face {
+      min-height: 3.25rem;
+      font-size: 0.9375rem;
       font-weight: 700;
-      text-decoration-line: none;
-    }
-
-    a:focus-visible {
-      outline-color: var(--color-pip);
-      outline-offset: -8px;
-      border-radius: 0.875rem;
-    }
-
-    a:active {
-      text-decoration-line: underline;
     }
   }
 
@@ -3610,7 +3679,8 @@
     .piece-face::after,
     .board-tray,
     .certificate-details,
-    .menu-tile {
+    .menu-icon path,
+    .menu-hand li {
       transition: none !important;
       animation: none !important;
     }

@@ -21,6 +21,12 @@ export async function Navbar() {
 
   return (
     <header className="page-header">
+      <div aria-hidden="true" className="header-felt-track">
+        <div className="header-felt-window">
+          <div className="header-felt" />
+        </div>
+      </div>
+
       <div className="header-name-track page-width">
         <div className="header-name-window">
           <a href="#top" className="header-name">
@@ -48,8 +54,7 @@ export async function Navbar() {
           <MobileNav
             items={items}
             label={tA11y("mainNavigation")}
-            openLabel={t("menu")}
-            closeLabel={t("closeMenu")}
+            toggleLabel={t("menu")}
           />
         </div>
       </div>
