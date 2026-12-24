@@ -16,7 +16,7 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 
 ## Highlights
 
-- **A playable domino table.** Projects and jobs are the tiles, and they fit where they share a technology. Every game ends with all of them in one chain.
+- **A playable domino table.** A full set of 28 tiles, each one two technologies I used together in a project or job. You play one side and the table answers with the other three.
 - **Two languages.** `/` redirects by browser language. The switcher keeps the path and section, and missing translation keys fail the type check.
 - **Content apart from UI.** Everything about me lives in typed files under `data/`.
 - **CSS-only motion.** It responds to user actions, except for the ring that closes on the first load, and it respects `prefers-reduced-motion`.
