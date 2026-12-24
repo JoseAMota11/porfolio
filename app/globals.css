@@ -2349,6 +2349,8 @@
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     line-height: 1;
     white-space: nowrap;
+    /* Its line box is taller than its letters and covers the link above. */
+    pointer-events: none;
 
     @media (width >= 48rem) {
       padding: 1.5rem 2.5rem 2.5rem;
