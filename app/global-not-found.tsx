@@ -1,54 +1,72 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
-import Link from "next/link";
-import { Container } from "../components/Container";
-import messages from "../messages/en.json";
+import { hasLocale } from "next-intl";
+import { Figtree, Lilita_One } from "next/font/google";
+import { headers } from "next/headers";
+import { Suspense } from "react";
+import { Tile } from "../components/Tile";
+import { routing } from "../i18n/routing";
+import en from "../messages/en.json";
+import es from "../messages/es.json";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const lilitaOne = Lilita_One({
+  variable: "--font-lilita-one",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
-// TODO: localize once the 404 page can resolve a locale.
-const t = messages.notFound;
+const messages = { en: en.notFound, es: es.notFound };
 
-export const metadata: Metadata = {
-  title: `${t.code} — ${t.title}`,
-};
+// This page has no route params. `proxy.ts` sends every path to a locale and
+// names it in a header, except paths that look like files.
+async function getVisitorLocale() {
+  const list = await headers();
+  const locale = list.get("x-next-intl-locale");
 
-export default function GlobalNotFound() {
+  if (hasLocale(routing.locales, locale)) return locale;
+  return list.get("accept-language")?.toLowerCase().startsWith("es") ? "es" : routing.defaultLocale;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: messages[await getVisitorLocale()].metaTitle };
+}
+
+async function NotFoundPage() {
+  const locale = await getVisitorLocale();
+  const t = messages[locale];
+
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${sora.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <main className="flex flex-1 items-center py-24">
-          <Container>
-            <p className="font-heading text-6xl font-bold text-accent sm:text-7xl">
-              {t.code}
-            </p>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              {t.title}
-            </h1>
-            <p className="mt-4 text-lg text-muted">{t.description}</p>
-            <Link
-              href="/en"
-              className="tactile-btn-primary mt-8 inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-bold"
-            >
-              {t.backHome}
-            </Link>
-          </Container>
+    <html lang={locale} className={`${figtree.variable} ${lilitaOne.variable}`}>
+      <body>
+        <main className="not-found">
+          {/* Reads 4, 0, 4. The one place where pips are not data. */}
+          <div className="not-found-tiles">
+            <Tile ends={[4, 0]} />
+            <Tile ends={[4, 4]} className="not-found-misfit" />
+          </div>
+          <h1>{t.title}</h1>
+          <p>{t.description}</p>
+          <Tile href={`/${locale}`} tone="accent" className="not-found-home">
+            {t.backHome}
+          </Tile>
         </main>
       </body>
     </html>
+  );
+}
+
+export default function GlobalNotFound() {
+  // The locale is only known per request, so nothing can be prerendered.
+  return (
+    <Suspense>
+      <NotFoundPage />
+    </Suspense>
   );
 }

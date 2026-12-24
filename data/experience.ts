@@ -10,6 +10,7 @@ export const experience: Experience[] = [
     },
     start: "2025-10",
     end: "2026-06",
+    tile: [6, 5],
     location: "Santo Domingo, DR",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
@@ -29,12 +30,17 @@ export const experience: Experience[] = [
     role: { en: "Front-End Developer", es: "Desarrollador Front-End" },
     start: "2025-01",
     end: "2025-04",
+    tile: [5, 5],
     location: "Santo Domingo, DR",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
       {
         en: "Took part in the redesign and development of an internal bank module that lets staff quickly find key information about branches and business officers.",
         es: "Participación en el rediseño y desarrollo de un módulo interno del banco que permite al personal acceder rápidamente a información clave sobre sucursales y oficiales de negocio.",
+      },
+      {
+        en: "Worked with Oracle APEX, HTML, CSS, and JavaScript, using Figma, Git, and GitLab.",
+        es: "Trabajo con Oracle APEX, HTML, CSS y JavaScript, usando Figma, Git y GitLab.",
       },
     ],
   },
@@ -44,12 +50,13 @@ export const experience: Experience[] = [
     role: { en: "Front-End Developer", es: "Desarrollador Front-End" },
     start: "2023-10",
     end: "2024-12",
+    tile: [4, 3],
     location: "Santo Domingo, DR",
     mode: { en: "Hybrid", es: "Híbrido" },
     highlights: [
       {
         en: "Built the complete interface of an Integrated Operational Data System with Next.js: a highly responsive, optimized platform.",
-        es: "Desarrollo de la interfaz completa de un Sistema Integrado de Datos Operativos con Next.js: una plataforma muy responsiva y optimizada.",
+        es: "Desarrollo de la interfaz completa de un Sistema Integrado de Datos Operativos con Next.js: una plataforma muy responsive y optimizada.",
       },
       {
         en: "Reached 100% adoption among internal users and improved operational efficiency by applying UI/UX best practices.",
@@ -63,6 +70,7 @@ export const experience: Experience[] = [
     role: { en: "React.js Developer (Trainee)", es: "Desarrollador React.js (Trainee)" },
     start: "2023-02",
     end: "2023-04",
+    tile: [3, 3],
     location: "San Salvador, El Salvador",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
@@ -86,6 +94,7 @@ export const experience: Experience[] = [
     role: { en: "Software Developer (Intern)", es: "Desarrollador de Software (Pasante)" },
     start: "2022-08",
     end: "2023-02",
+    tile: [3, 2],
     location: "Boston, MA, USA",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [

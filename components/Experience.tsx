@@ -1,26 +1,34 @@
 import { getTranslations } from "next-intl/server";
 import { experience } from "../data/experience";
-import { ExperienceItem } from "./ExperienceItem";
-import { Section } from "./Section";
+import { JobEntry } from "./JobEntry";
 
 export async function Experience() {
   const t = await getTranslations("experience");
+  // The chain turns where two tiles in a row show different years.
+  const corner = experience.findIndex(
+    (job, index) => index > 0 && job.tile[0] !== experience[index - 1].tile[1],
+  );
 
   return (
-    <Section id="experience" title={t("title")}>
-      {experience.length > 0 ? (
-        <ol className="experience-timeline relative space-y-12 border-l-2 border-border pl-6 sm:pl-9">
-          {experience.map((item, index) => (
-            <ExperienceItem
-              key={item.id}
-              experience={item}
-              isLatest={index === 0}
-            />
-          ))}
-        </ol>
-      ) : (
-        <p>TODO: experience</p>
-      )}
-    </Section>
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="experience page-width"
+    >
+      <div className="section-intro">
+        <h2 id="experience-title">{t("title")}</h2>
+        <p>{t("pipsAreYears")}</p>
+      </div>
+      <ol className="jobs">
+        {experience.map((job, index) => (
+          <JobEntry
+            key={job.id}
+            job={job}
+            row={index + 1}
+            isPastCorner={corner !== -1 && index >= corner}
+          />
+        ))}
+      </ol>
+    </section>
   );
 }

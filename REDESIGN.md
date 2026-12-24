@@ -1,0 +1,177 @@
+# REDESIGN.md: a domino table
+
+Approved plan for the redesign on branch `2.0`.
+
+## Ground rules
+- Work only on `2.0`. Never touch `master` and never merge.
+- The previous version is tagged `v1.0`. No information from it may be lost.
+- Approved exception: the Agency Landing Page project, with its texts and screenshot, was removed on purpose and replaced by VerificaMente. Phase 7 must not report it as missing. React 17 is no longer a featured certificate, but it stays in the full list.
+- Never invent facts, metrics or links.
+- Confirmed by José, do not report again: the references in the Spanish CV are intentional, and the Banco Ademi line is correct.
+- Spanish text says "responsive", not "responsivo". The role stays "Ingeniero de Desarrollo de Software".
+- One phase at a time. Stop after each one and wait for approval.
+- The goal is interviews: recruiters reach projects, CV and contact in seconds, without playing.
+
+## Phases
+1. Audit and design plan. **Done.**
+2. Extract all content into typed data files. Commit.
+3. Remove the old UI and unused dependencies. Commit.
+4. Build the Tile component, header, mobile menu, footer, hero and projects. Commit.
+5. Experience and skills. Commit.
+6. Certificates, About, contact, the 404 page, icons and the Open Graph image. Commit.
+7. Split in two:
+   - 7A. Ring entrance, production URL, small fixes and README. **Done.**
+   - 7B. Compare against `v1.0` to confirm nothing is missing. Run build, lint, accessibility and Lighthouse checks. Fix what fails, then report. **Done.**
+
+## Keep, fix, delete
+**Keep:** all content, both CVs, `i18n/`, `proxy.ts`, `lib/site.ts`, sitemap, robots, metadata and `messages/parity.ts`. Keep the behavior, with new visuals, of the locale switcher (path and hash), copy email (with its error state), mobile menu, skip link, external links and platform logos.
+
+**Fix in phase 2**
+- Certificates are JSON with a type cast. Make them typed data.
+- Certificate area labels are duplicated in the JSON and in `messages/`. Keep one source.
+- CV paths and the "3 years" value live outside `data/`. Move them in.
+- ReadStack: add React to its stack (it is built with Next.js).
+- Node.js: confirm in the Forma and ReadStack repos that both Express backends run on Node. If so, add Node.js to both stacks and update the evidence lists under Skills. If it can't be confirmed, change nothing and report it.
+- Cevaldom: keep the existing job text. No separate JSF/PrimeFaces note.
+
+**Delete in phase 3:** the old visual components, most of `globals.css`, `embla-carousel-react`, Sora, Inter, and the lime branding in the icons, Open Graph image and 404 page (each gets a redesigned version). README text and screenshots are updated in phase 7.
+
+## Visual direction
+| Token | Value | Use |
+| --- | --- | --- |
+| Table | `#1747B5` | Page background |
+| Tile | `#FFFDF7` | Tiles, text on the table |
+| Pip | `#14213D` | Pips, text on tiles and on the accent |
+| Accent | `#FFCB2E` | Primary action, selection, focus on the table |
+
+- Headings: Lilita One. Body: Figtree. Both through `next/font`.
+- Text rendered at 24 px or below is never Lilita One: its i and l lose their shapes on 1x screens. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it passes 24 px. The only exception is the header name.
+- Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
+- Never use accent on a tile (1.49) or pip on the table (1.98).
+- Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
+- Pips only ever mean technologies (Projects) or years (Experience). No other tile has pips.
+- Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
+- The dominoes are the one bold element. Everything around them stays quiet.
+- Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
+- Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
+- No sound.
+- Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons.
+
+## Page order
+Hero, Projects, Experience, Skills, Certificates, About, Contact.
+
+## Hero: the ring
+Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project.
+
+```
+ 3  5 | 5      Forma          3-5  top
+------+        ReadStack      5-4  right
+ 3 |    4      Devengo        4-6  bottom
+   +------     VerificaMente  6-3  left
+ 6 | 6  4
+```
+
+### Ring entrance
+- On first load the four tiles drop one after another and close the ring, in the order above. It takes about one second.
+- Each tile falls fast, sinks a little and settles. It does not bounce.
+- Once per visit (`sessionStorage`). Never when scrolling back up, switching language or reloading.
+- Name, role and buttons are visible and usable from the first frame, and no falling tile covers them. The links are in place from the start, so tiles are clickable while they move.
+- The finished ring is shown with `prefers-reduced-motion`, without JavaScript, or if the page was painted before the script ran (very slow connections).
+- The animation is CSS. A short inline script at the end of the body only marks the ring. Further up it would delay the LCP and shift the layout.
+
+## Projects
+- Pips are technologies: 6 = TypeScript, 3 = React, 5 = Express, 4 = Zod.
+- Order: Forma (3-5) > ReadStack (5-4) > Devengo (4-6) > VerificaMente (6-3).
+- Each number joins two projects that both use it: 5 Forma and ReadStack, 4 ReadStack and Devengo, 6 Devengo and VerificaMente, 3 VerificaMente and Forma.
+- VerificaMente is an academic prototype. Automatic verification is not public, so never present it as available. No medical claims and no implied INTEC endorsement.
+- José developed VerificaMente for a group of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
+- The technology name is printed on each half of the tile.
+- Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
+
+### Playing the chain
+- As the place of each tile enters the screen, the tile is played: it comes from a short distance, lands touching the previous one and settles. Same weight as the ring entrance, 400 ms, no bouncing.
+- Order: Forma, ReadStack, Devengo, VerificaMente, and the repeated Forma tile closes the chain. That last one hits a little harder: it pushes the tile it touches, and both settle together.
+- On mobile and tablet, the next tile slides in from the edge of the screen and joins the tile of the current project.
+- Only tiles move. Titles, text, screenshots and buttons are always visible, and no moving tile covers them.
+- It is not tied to the scroll position: once started, a tile finishes on its own.
+- Once per visit (`sessionStorage`), and never when scrolling back up. Tiles already passed by a fast scroll, an anchor link, a reload or a language switch are simply in place.
+- The finished chain is shown with `prefers-reduced-motion`, without JavaScript, or if the page was painted before the script ran. A tile that was already painted is never hidden.
+- The animation is CSS. A short inline script marks the tiles, with one small `IntersectionObserver`, the only one allowed on the site.
+
+## Experience
+- Pips are years: the last digit of the end year and of the start year. Most recent job first:
+
+| Job | Tile | Years |
+| --- | --- | --- |
+| Cevaldom | 6-5 | 2026, 2025 |
+| Banco Ademi | 5-5 | 2025, 2025 |
+| K3D Technology | 4-3 | 2024, 2023 |
+| Applaudo Studios | 3-3 | 2023, 2023 |
+| CyberWarrior | 3-2 | 2023, 2022 |
+
+- One short line explains that pips mean years in this section.
+- The printed years are more prominent than the pips.
+- Doubles are laid crosswise, as on a real table.
+- Between Banco Ademi (from January 2025) and K3D (until December 2024) the numbers do not match, but the jobs were back to back. The chain turns a corner there: no gap, no break, no label.
+- Full dates, role, company, location, mode and highlights are always visible.
+
+## Skills
+- Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.
+- Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
+- Projects and jobs carry more visual weight than certificates.
+- Evidence must be stated in `data/`, with two approved additions and nothing else inferred:
+  - The four projects also back JavaScript, HTML5, CSS3, Git and GitHub: they are web apps, TypeScript builds on JavaScript, and their code is on GitHub. These are not added to the project stack lists.
+  - K3D Technology also backs React.js, because it used Next.js.
+- 23 of the 30 skills have evidence:
+  - Projects:
+    - React.js, TypeScript, JavaScript, HTML5, CSS3, Git, GitHub: Forma, ReadStack, Devengo, VerificaMente.
+    - Tailwind CSS: Forma, ReadStack, Devengo. Not VerificaMente, which imports it but is styled almost entirely with its own CSS.
+    - Next.js: ReadStack, Devengo, VerificaMente.
+    - Node.js, Express.js: Forma, ReadStack.
+    - SQL: Forma (PostgreSQL), ReadStack (PostgreSQL, SQLite).
+    - Zustand: Forma.
+    - Ant Design: ReadStack.
+  - Jobs:
+    - Cevaldom: CSS3, Java, JSF & PrimeFaces.
+    - Banco Ademi: HTML5, CSS3, JavaScript, Oracle APEX, Figma, Git, GitLab.
+    - K3D Technology: React.js, Next.js.
+    - Applaudo Studios: React.js, TypeScript, JavaScript, Tailwind CSS, SASS.
+    - CyberWarrior: React.js.
+  - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
+- The other 7 are plain text, not buttons: Bootstrap, Angular, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
+- The Google AI certificate is not evidence for any skill, including the AI coding tools.
+
+## Certificates: the boneyard
+- Certificate tiles have no pips. Face up they show title, platform and year.
+- There are 39 certificates. The 6 featured ones start face up and the other 33 face down.
+- Featured: Google AI Professional Certificate, Secure coding in Java, OWASP API Top 10, Introduction to Front-End Development, Programming with JavaScript, Introduction to SQL.
+- Google AI is one certificate, not eight. It covers applying AI to research, communication, data analysis and app building. Never present it as machine learning or AI engineering.
+- Filters by platform and area, plus "flip all". The empty state is designed.
+- Screen readers always get the title, whichever side is up.
+- Details show the image and the credential link. The two Alura Latam certificates have no link, only the image. Never render `credentialId` or `linkedinCredentialId`.
+
+## About
+Summary, languages and education. Text only, no tiles: it is the rest after the certificates.
+
+## Contact: "Your turn" / "Te toca jugar"
+A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.
+
+- The tile lies crooked next to its empty place on the table. Copying plays it: it drops into place and turns accent. If the copy fails, it stays out, leaning the other way, and the address can be selected below it.
+- The result stays until the tile is pressed again. Nothing moves on a timer.
+- The page closes with "José Mota" whole, from margin to margin, inside the footer. It is decorative and hidden from screen readers.
+
+## 404, icons and Open Graph
+- The 404 follows the locale that `proxy.ts` puts in the request, so it is rendered per request. Its last tile is cut by the right edge of the screen.
+- The browser icon is the ring without pips, drawn on a 16 px grid. The Apple icon and the Open Graph image use the full ring.
+- The Open Graph image reads `assets/LilitaOne-Regular.ttf` (OFL license), because `next/font` does not reach generated images.
+
+## Quality bar
+- Mobile is designed on its own terms, not a shrunken desktop.
+- Every state is designed: hover, focus, active, empty, error, copied.
+- Full keyboard and screen reader support, WCAG AA contrast.
+- English and Spanish both read naturally and fit the layout.
+- Lighthouse 95+ in all categories on a production build.
+- Strict TypeScript, small components, content separate from UI.
+- Before finishing a UI phase, view it at 375, 768 and 1440 px, critique it and fix the weakest parts.
+- Never claim a check passed unless it ran.
+- Playwright, axe and Lighthouse run through `pnpm dlx`. They are not project dependencies.

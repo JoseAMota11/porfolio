@@ -1,12 +1,18 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
+import { RingArt } from "../../components/RingArt";
 import { profile } from "../../data/profile";
 import { routing } from "../../i18n/routing";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// next/font only serves pages, so the image reads its own copy of Lilita One.
+const lilitaOne = readFile(join(process.cwd(), "assets/LilitaOne-Regular.ttf"));
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -39,77 +45,18 @@ export default async function Image({ params }: Props) {
         justifyContent: "space-between",
         width: "100%",
         height: "100%",
-        padding: "64px",
-        background: "#0a0a0a",
-        color: "#f4f4f0",
+        padding: "40px 40px 0",
+        background: "#1747b5",
+        color: "#fffdf7",
+        fontFamily: "Lilita One",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          height: "100%",
-          padding: "56px",
-          background: "#131313",
-          border: "4px solid #c9f24d",
-          borderRadius: "28px",
-          boxShadow: "12px 12px 0 #c9f24d",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: "60px",
-              height: "60px",
-              borderRadius: "14px",
-              background: "#c9f24d",
-              color: "#0a0a0a",
-              fontSize: 28,
-              fontWeight: 800,
-            }}
-          >
-            JM
-          </div>
-          <div
-            style={{
-              display: "flex",
-              padding: "10px 20px",
-              borderRadius: "12px",
-              border: "2px solid #3f3f3c",
-              background: "#1c1c1a",
-              color: "#c9f24d",
-              fontSize: 24,
-              fontWeight: 600,
-            }}
-          >
-            {profile.title[locale]}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 78, fontWeight: 700 }}>
-            {profile.name}
-            <span style={{ color: "#c9f24d" }}>.</span>
-          </div>
-          <div
-            style={{
-              color: "#a8a8a3",
-              fontSize: 32,
-              lineHeight: 1.4,
-              marginTop: 20,
-              maxWidth: 920,
-            }}
-          >
-            {profile.tagline[locale]}
-          </div>
-        </div>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <div style={{ width: 700, fontSize: 100, lineHeight: 1 }}>{profile.title[locale]}</div>
+        <RingArt width={300} />
       </div>
+      <div style={{ marginLeft: -2, fontSize: 255, lineHeight: 1, whiteSpace: "nowrap" }}>{profile.name}</div>
     </div>,
-    size,
+    { ...size, fonts: [{ name: "Lilita One", data: await lilitaOne, weight: 400 }] },
   );
 }

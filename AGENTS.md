@@ -24,9 +24,8 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - When `pnpm lint` or `pnpm build` fails, report only the relevant error lines.
 
 ## Plan and workflow
-- The implementation plan is in `PLAN.md`. Its "Decisions" section overrides anything else in the plan.
-- Work on one plan step at a time, only the step I name.
-- Maximum 3 new files per step. If more are needed, stop and propose splitting the step.
+- The approved plan is in `REDESIGN.md`.
+- Work on one phase at a time, only the one I name, then stop and wait for my approval.
 - Do not touch files outside the scope of the step. If another file needs changes, tell me instead of editing it.
 - Do not change the stack, structure, or conventions in this file.
 - If something is ambiguous, ask before implementing.
@@ -39,7 +38,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - Package manager: **pnpm** (never npm or yarn).
 - Commands: `pnpm lint`, `pnpm build` (and `pnpm dev`, which I run).
 - Environment: WSL (Ubuntu), Node LTS via fnm.
-- Never install dependencies without my explicit approval. Show me the exact command and wait.
+- Never install dependencies without my explicit approval. Show me the exact command and wait. Exception: Playwright, axe and Lighthouse may run through `pnpm dlx` for checks, without being added to the project.
 - Use `proxy.ts`, not `middleware.ts` (deprecated in Next 16).
 - `cacheComponents` is enabled. `dynamicParams = false` does not work with it: validate the locale with `hasLocale()` and `notFound()`.
 - `app/[locale]/layout.tsx` is the root layout (no `app/layout.tsx`). It exports `generateStaticParams` returning both locales so pages prerender.
@@ -62,37 +61,53 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 ## Structure
 - `app/[locale]/`: root layout and the home page.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`.
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`.
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
-- `lib/site.ts`: resolves the site URL from `NEXT_PUBLIC_SITE_URL`, falling back to `http://localhost:3000`.
+- `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
 - `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es).
-- Home page: one page per locale with sections in this order: Hero, About, Projects, Experience, Skills, Certifications, Contact. Navbar links scroll to the section anchors.
-- Projects: cards with description, stack, and links (demo, repo). No detail pages.
-- Contact: links only (email, LinkedIn, GitHub) and a CV download button per locale. No form, no backend.
+- Home page: one page per locale with sections in this order: Hero, Projects, Experience, Skills, Certifications, About, Contact. Navbar links scroll to the section anchors.
+- Projects: domino tiles, each with its screenshot, description, stack, and links (demo, repo) visible without interaction. No detail pages.
+- Contact: a tile that copies the email, links (email, LinkedIn, GitHub) and a CV download button per locale. No form, no backend.
 
 ## Content (critical rule)
 - **Do not invent** projects, metrics, technologies, companies, or dates.
-- Total experience: 3 years as a frontend developer, including the most recent ~9 months at Cevaldom on a JSF/PrimeFaces stack. Mention that stack as a separate note; never present it as years of Java expertise.
+- Total experience: 3 years as a frontend developer, including the most recent ~9 months at Cevaldom on a JSF/PrimeFaces stack. Never present it as years of Java expertise.
 - No filler phrases. Short, concrete text.
 
 ## Adding a certificate
-1. Add an entry to `data/certifications.json` → `certifications[]`:
-   - Required: `id` (`cert-NN`, next free number), `title`, `issuer`, `date` (`YYYY-MM`), `area` (a key of `areas`), `credentialId`, `credentialUrl`, `image` (`/certificates/<id>.webp`), `featured` (boolean), `urlStatus` (`"verified"` once the URL is checked).
+1. Add an entry to `data/certifications.ts` → `certifications[]`:
+   - Required: `id` (`cert-NN`, next free number), `title`, `issuer`, `date` (`YYYY-MM`), `area` (a key of `areas`), `credentialId`, `image` (`/certificates/<id>.webp`), `featured` (boolean).
+   - With a public link: `credentialUrl` and `urlStatus` (`"verified"` once the URL is checked).
    - Optional: `linkedinCredentialId`, `note`.
 2. Add the image as WebP, ~1000 px wide, at `public/certificates/<id>.webp`.
 
 ## Design
-- Dark theme only. No light mode, no theme toggle, no `prefers-color-scheme` logic.
-- Almost-black background, one lime accent (`#C9F24D`), Sora for headings and Inter for body, loaded with `next/font`.
+- Concept: a domino table. Details in `REDESIGN.md`.
+- One theme only. No theme toggle, no `prefers-color-scheme` logic.
+- Table `#1747B5`, tiles `#FFFDF7`, pips `#14213D`, one accent `#FFCB2E`. Lilita One for headings and Figtree for body, loaded with `next/font`.
 - Modern and simple, with personality. Show only relevant information. No decorative filler.
 - Mobile-first and responsive. Layout must tolerate longer Spanish text without breaking.
-- Animations: subtle, CSS only (hover states; fade/slide on scroll via CSS scroll-driven animations inside `@supports`). Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers.
+- Animations: CSS only, and only in response to user actions. There are two approved exceptions (see `REDESIGN.md`): the ring entrance in the hero, and the projects chain, played as the visitor scrolls. No other section animates on scroll. Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers, except the small one in `ChainEntrance`.
 
 ## Quality
 - No `any` in TypeScript.
-- Server Components by default; `"use client"` only for `MobileNav` and `LocaleSwitcher` unless I approve more.
+- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
 - Accessibility: skip link, semantic landmarks, one `h1`, ordered headings, `alt` on images, keyboard navigation, visible focus, WCAG AA contrast, translated `aria-label`s.
 - SEO: per-page metadata, Open Graph, `sitemap` and `robots` covering both locales.
 - Use `next/image` and `next/font`.
-- Target: Lighthouse > 90 in all categories.
+- Target: Lighthouse 95+ in all categories.
+
+## Skills
+REDESIGN.md overrides every skill. If a skill conflicts with it, follow
+REDESIGN.md and mention the conflict in one line.
+- frontend-design: use for execution and critique in phases 4-6. Do not
+  change the approved concept, palette, fonts or layout because of it.
+- emil-design-eng: use only for tile motion and interaction in phases 4-6.
+  CSS only, no new dependencies, motion only on user action, with the
+  two exceptions listed under Design.
+- vercel-react-best-practices: use for code and performance.
+- web-design-guidelines: use only for the phase 7 audit. Report findings
+  that would change the visual direction instead of applying them.
+- systematic-debugging: use only when something is broken.
+- Do not use brainstorming or find-skills.

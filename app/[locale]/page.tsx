@@ -10,12 +10,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Skills />
-      <Certifications />
-      <Contact />
+      <div>
+        <Projects />
+        <Experience />
+        <Skills />
+        <Certifications />
+        <About />
+        <Contact />
+      </div>
     </>
   );
 }

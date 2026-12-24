@@ -1,81 +1,71 @@
-import { getFormatter, getTranslations } from "next-intl/server";
-import certificationsJson from "../data/certifications.json";
-import type { CertificationsData } from "../data/types";
-import {
-  CertificationsExplorer,
-  type CertificationItem,
-  type PlatformSummary,
-} from "./CertificationsExplorer";
-import { Section } from "./Section";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { areas, certifications } from "../data/certifications";
+import type { CertificationArea } from "../data/types";
+import { CertificateTable } from "./CertificateTable";
+import type { Certificate } from "./CertificateTile";
 
-const data = certificationsJson as CertificationsData;
+// Newest first.
+const sorted = [...certifications].sort(
+  (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
+);
+
+const countBy = (issuer: string) => sorted.filter((cert) => cert.issuer === issuer).length;
+
+const platforms = [...new Set(sorted.map(({ issuer }) => issuer))].sort(
+  (a, b) => countBy(b) - countBy(a),
+);
+
+const areaIds = Object.keys(areas) as CertificationArea[];
 
 export async function Certifications() {
-  const [t, format] = await Promise.all([
+  const [locale, t, format] = await Promise.all([
+    getLocale(),
     getTranslations("certifications"),
     getFormatter(),
   ]);
 
-  // Newest first; credential IDs are intentionally left out.
-  const items: CertificationItem[] = [...data.certifications]
-    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
-    .map((cert) => ({
-      id: cert.id,
-      title: cert.title,
-      issuer: cert.issuer,
-      area: cert.area,
-      dateLabel: format.dateTime(new Date(`${cert.date}-01T00:00:00Z`), {
+  // Credential ids stay on the server: they are never rendered.
+  const certificates = sorted.map(
+    ({ id, title, issuer, date, area, credentialUrl, image, featured }): Certificate => ({
+      id,
+      title,
+      issuer,
+      date,
+      dateLabel: format.dateTime(new Date(`${date}-01T00:00:00Z`), {
         month: "long",
         year: "numeric",
         timeZone: "UTC",
       }),
-      credentialUrl: cert.credentialUrl,
-      image: cert.image,
-      featured: cert.featured,
-    }));
-
-  const platformCounts = new Map<string, number>();
-  for (const cert of items) {
-    platformCounts.set(cert.issuer, (platformCounts.get(cert.issuer) ?? 0) + 1);
-  }
-  const platforms: PlatformSummary[] = [...platformCounts]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
-  const yearValues = data.certifications.map((cert) => Number(cert.date.slice(0, 4)));
-  const minYear = Math.min(...yearValues);
-  const maxYear = Math.max(...yearValues);
-  const yearRange = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
-
-  const stats = [
-    { label: t("total"), value: String(items.length) },
-    { label: t("platforms"), value: String(platforms.length) },
-    { label: t("years"), value: yearRange },
-  ];
+      area,
+      credentialUrl,
+      image,
+      featured,
+    }),
+  );
 
   return (
-    <Section id="certifications" title={t("title")}>
-      <dl
-        aria-label={t("summaryLabel")}
-        className="reveal-up tactile-card grid grid-cols-3 divide-x-2 divide-border rounded-2xl"
-      >
-        {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse gap-1 p-4 sm:p-6">
-            <dt className="text-xs font-medium tracking-wide text-muted uppercase sm:text-sm">
-              {stat.label}
-            </dt>
-            <dd className="font-heading text-2xl font-bold text-accent sm:text-4xl">
-              {stat.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <CertificationsExplorer
-        items={items}
-        platforms={platforms}
-        areas={Object.keys(data.areas) as CertificationItem["area"][]}
+    <section
+      id="certifications"
+      aria-labelledby="certifications-title"
+      className="certifications page-width"
+    >
+      <div className="section-intro">
+        <h2 id="certifications-title">{t("title")}</h2>
+        <p>
+          {t("summary", {
+            count: sorted.length,
+            platforms: platforms.length,
+            from: sorted[sorted.length - 1].date.slice(0, 4),
+            to: sorted[0].date.slice(0, 4),
+          })}{" "}
+          {t("hint")}
+        </p>
+      </div>
+      <CertificateTable
+        certificates={certificates}
+        platforms={platforms.map((name) => ({ value: name, label: name }))}
+        areas={areaIds.map((area) => ({ value: area, label: areas[area].shortLabel[locale] }))}
       />
-    </Section>
+    </section>
   );
 }

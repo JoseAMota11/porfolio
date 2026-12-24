@@ -4,7 +4,7 @@ export const profile = {
   name: "José Mota",
   title: {
     en: "Software Developer",
-    es: "Desarrollador de Software",
+    es: "Desarrollador de software",
   } satisfies Localized,
   tagline: {
     en: "I build fast, accessible web interfaces with React and Next.js.",
@@ -13,6 +13,11 @@ export const profile = {
   summary: {
     en: "Frontend developer building web interfaces with React, Next.js, TypeScript, and Tailwind CSS. Focused on accessibility, performance, and clean, maintainable code.",
     es: "Desarrollador frontend que crea interfaces web con React, Next.js, TypeScript y Tailwind CSS. Enfocado en accesibilidad, rendimiento y código limpio y mantenible.",
+  } satisfies Localized,
+  yearsOfExperience: 3,
+  cv: {
+    en: "/CV_JoseMota_Developer.pdf",
+    es: "/CV_JoseMota_Desarrollador.pdf",
   } satisfies Localized,
   email: "jose.a.mota11@gmail.com",
   github: "https://github.com/JoseAMota11",

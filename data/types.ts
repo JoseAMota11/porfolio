@@ -1,19 +1,27 @@
 export type Localized = { en: string; es: string };
 
+export type Pips = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type TileEnds = readonly [Pips, Pips];
+export type TechnologyPips = 3 | 4 | 5 | 6;
+
 export type Experience = {
   id: string;
   company: string;
   role: Localized;
   start: string; // YYYY-MM
   end: string | null; // null = current
+  // Last digit of the end year and of the start year.
+  tile: TileEnds;
   location: string;
   mode: Localized;
   highlights: Localized[];
-  note?: Localized;
 };
 
 export type Project = {
   id: string;
+  shortName: string;
+  // Each end is a technology. See `tileTechnologies`.
+  tile: readonly [TechnologyPips, TechnologyPips];
   name: Localized;
   description: Localized;
   stack: string[];
@@ -22,10 +30,22 @@ export type Project = {
   image?: string;
 };
 
+// Ids of the projects, jobs and certificates that use the skill in `data/`.
+export type SkillEvidence = {
+  projects?: string[];
+  jobs?: string[];
+  certificates?: string[];
+};
+
+type Skill = {
+  name: string;
+  evidence?: SkillEvidence;
+};
+
 export type SkillGroup = {
   id: string;
   title: Localized;
-  items: string[];
+  items: Skill[];
 };
 
 export type CertificationArea =
@@ -35,6 +55,7 @@ export type CertificationArea =
   | "backend"
   | "python"
   | "oop-languages"
+  | "ai"
   | "career";
 
 export type Certification = {
@@ -44,15 +65,16 @@ export type Certification = {
   date: string; // YYYY-MM
   area: CertificationArea;
   credentialId: string;
-  credentialUrl: string;
-  image?: string;
+  image: string;
   featured: boolean;
-  urlStatus: string;
+  // Both are left out when the certificate has no public link.
+  credentialUrl?: string;
+  urlStatus?: "verified";
   linkedinCredentialId?: string;
   note?: string;
 };
 
-export type CertificationsData = {
-  areas: Record<CertificationArea, string>;
-  certifications: Certification[];
+export type CertificationAreaLabels = {
+  label: Localized;
+  shortLabel: Localized;
 };

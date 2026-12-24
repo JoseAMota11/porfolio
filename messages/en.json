@@ -10,16 +10,15 @@
     "skills": "Skills",
     "certifications": "Certifications",
     "contact": "Contact",
-    "language": "Language"
+    "menu": "Menu",
+    "closeMenu": "Close"
   },
   "hero": {
     "availability": "Open to new opportunities",
     "viewProjects": "View projects",
+    "pickProject": "Pick a project",
     "contactMe": "Contact me",
-    "cardLabel": "Quick snapshot",
-    "cardFocus": "Core stack",
-    "cardExperience": "Experience",
-    "cardExperienceValue": "3 years in frontend"
+    "yearsOfExperience": "{years} years in frontend"
   },
   "about": {
     "title": "About",
@@ -28,6 +27,8 @@
   },
   "projects": {
     "title": "Projects",
+    "sharedEnds": "Where two tiles touch, both projects use that technology.",
+    "closesLoop": "{technology} closes the loop with {name}",
     "stackLabel": "Stack",
     "viewDemo": "Live demo",
     "viewRepo": "Source code",
@@ -35,86 +36,94 @@
   },
   "experience": {
     "title": "Experience",
-    "current": "Current",
-    "present": "Present"
+    "present": "Present",
+    "pipsAreYears": "Each half of a tile is a year, from six pips (2026) to two (2022)."
   },
   "skills": {
-    "title": "Skills"
+    "title": "Skills",
+    "hint": "Pick a skill to see what backs it up.",
+    "also": "Also {skills}",
+    "projectCount": "{count, plural, one {# project} other {# projects}}",
+    "jobCount": "{count, plural, one {# job} other {# jobs}}",
+    "certificateCount": "{count, plural, one {# certificate} other {# certificates}}",
+    "project": "Project",
+    "job": "Job",
+    "certificate": "Certificate, {issuer}",
+    "result": "{skill}: {evidence}",
+    "namedCount": "{count} ({names})",
+    "showAll": "Show all {count}",
+    "showFewer": "Show fewer",
+    "certificates": "certificates"
   },
   "certifications": {
     "title": "Certifications",
-    "summaryLabel": "Certifications summary",
-    "total": "Certificates",
-    "platforms": "Platforms",
-    "years": "Years",
-    "filterByPlatform": "Filter by platform",
-    "filterByArea": "Filter by area",
-    "allPlatforms": "All",
-    "allAreas": "All areas",
-    "platformCount": "{platform}: {count, plural, one {# certificate} other {# certificates}}",
-    "seeAll": "See all {count}",
-    "showFeatured": "Show featured",
-    "featuredStatus": "Showing {count, plural, one {# featured certificate} other {# featured certificates}}",
-    "resultsStatus": "{count, plural, =0 {No certificates} one {# certificate} other {# certificates}}",
-    "empty": "No certificates match these filters.",
-    "carouselLabel": "Certificates",
-    "slideLabel": "{index} of {total}",
-    "previous": "Previous certificates",
-    "next": "Next certificates",
-    "openDetails": "View details: {title}",
-    "imageAlt": "Certificate: {title}",
-    "viewCredential": "View credential",
-    "close": "Close",
+    "summary": "{count} certificates from {platforms} platforms, {from} to {to}.",
+    "hint": "Turn a tile over to read it. Open a face-up one to see the certificate.",
+    "featured": "Featured certificates",
+    "more": "More certificates",
     "platform": "Platform",
     "area": "Area",
     "date": "Date",
-    "areas": {
-      "security": "Security, architecture & best practices",
-      "frontend": "Frontend development",
-      "javascript": "JavaScript",
-      "backend": "Backend & databases",
-      "python": "Python",
-      "oop-languages": "Java, .NET & C++",
-      "career": "Professional development"
-    },
-    "areasShort": {
-      "security": "Security",
-      "frontend": "Frontend",
-      "javascript": "JavaScript",
-      "backend": "Backend & DB",
-      "python": "Python",
-      "oop-languages": "Java / .NET / C++",
-      "career": "Career"
-    }
+    "all": "All",
+    "optionCount": "{label} ({count})",
+    "flipAll": "Flip all",
+    "flipBack": "Flip back",
+    "clearFilters": "Clear filters",
+    "faceUpCount": "{up} of {total} face up",
+    "results": "{count, plural, =0 {No certificates} one {# certificate} other {# certificates}}",
+    "filteredResults": "{results}: {filters}",
+    "turnedUp": "{title}, face up",
+    "turnOver": "Face down, turn over",
+    "openDetails": "View details",
+    "emptyTitle": "No tile fits here",
+    "empty": "There are no {platform} certificates in {area}.",
+    "imageAlt": "Certificate: {title}",
+    "viewCredential": "View credential",
+    "close": "Close"
   },
   "contact": {
-    "title": "Contact",
-    "intro": "Open to new opportunities — email works best.",
-    "email": "Email",
+    "title": "Your turn",
+    "intro": "Open to new opportunities. Email works best.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "copyEmail": "Copy email",
-    "copied": "Copied!",
-    "copyFailed": "Couldn't copy"
+    "tile": {
+      "idle": {
+        "start": "Copy",
+        "end": "email"
+      },
+      "copied": {
+        "start": "Email",
+        "end": "copied"
+      },
+      "failed": {
+        "start": "Not",
+        "end": "copied"
+      }
+    },
+    "copied": "Copied: {email}",
+    "copyFailed": "Your browser didn’t copy it. Select it here: <email></email>"
   },
   "common": {
     "downloadCv": "Download CV"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español"
   },
   "footer": {
     "rights": "© {year} {name}. All rights reserved.",
     "backToTop": "Back to top"
   },
   "notFound": {
-    "code": "404",
-    "title": "Page not found",
-    "description": "The page you are looking for does not exist.",
+    "metaTitle": "Page not found (404)",
+    "title": "This tile doesn’t fit",
+    "description": "Error 404: there is no page at this address.",
     "backHome": "Go to the homepage"
   },
   "a11y": {
     "skipToContent": "Skip to content",
     "mainNavigation": "Main navigation",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
     "switchLanguage": "Switch language",
     "externalLink": "Opens in a new tab"
   }

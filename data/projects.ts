@@ -1,8 +1,19 @@
-import type { Project } from "./types";
+import type { Project, TechnologyPips } from "./types";
 
+export const tileTechnologies: Record<TechnologyPips, string> = {
+  3: "React",
+  4: "Zod",
+  5: "Express",
+  6: "TypeScript",
+};
+
+// Order matters: each tile's second end matches the next tile's first end,
+// and the last one closes the loop with the first.
 export const projects: Project[] = [
   {
     id: "forma",
+    shortName: "Forma",
+    tile: [3, 5],
     name: {
       en: "Forma — Strength Training Atlas",
       es: "Forma — Atlas de Entrenamiento de Fuerza",
@@ -18,6 +29,7 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Zustand",
       "Motion",
+      "Node.js",
       "Express",
       "PostgreSQL",
       "Drizzle ORM",
@@ -26,10 +38,42 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://forma-app.ai.studio",
     repoUrl: "https://github.com/JoseAMota11/forma",
-    image: "/projects/forma.png",
+    image: "/projects/forma.webp",
+  },
+  {
+    id: "readstack",
+    shortName: "ReadStack",
+    tile: [5, 4],
+    name: {
+      en: "ReadStack — Personal Library Manager",
+      es: "ReadStack — Gestor de Biblioteca Personal",
+    },
+    description: {
+      en: "Full-stack web application for organizing personal book collections, reviews, ratings, and favorites. Features JWT authentication, multi-user data isolation, search, filtering, pagination, CSV export, and responsive light/dark UI. Built with a REST API and automated tests.",
+      es: "Aplicación web full-stack para organizar bibliotecas personales, reseñas, valoraciones y favoritos. Incluye autenticación JWT, aislamiento de datos entre usuarios, búsqueda, filtros, paginación, exportación CSV e interfaz responsive con modo claro y oscuro. Desarrollada con una API REST y pruebas automatizadas.",
+    },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Ant Design",
+      "Tailwind CSS",
+      "React Hook Form",
+      "Zod",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "SQLite",
+      "JWT",
+    ],
+    websiteUrl: "https://read-group-challenge.vercel.app",
+    repoUrl: "https://github.com/JoseAMota11/readstack",
+    image: "/projects/readstack.png",
   },
   {
     id: "devengo",
+    shortName: "Devengo",
+    tile: [4, 6],
     name: {
       en: "Devengo — Salary & Financial Intelligence",
       es: "Devengo — Inteligencia Salarial y Financiera",
@@ -52,43 +96,32 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://devengo-sigma.vercel.app/",
     repoUrl: "https://github.com/JoseAMota11/devengo",
-    image: "/projects/devengo.png",
+    image: "/projects/devengo.webp",
   },
   {
-    id: "personal-library",
+    id: "verificamente",
+    shortName: "VerificaMente",
+    tile: [6, 3],
     name: {
-      en: "ReadStack — Personal Library Manager",
-      es: "ReadStack — Gestor de Biblioteca Personal",
+      en: "VerificaMente — Evidence Behind Mental Health Claims",
+      es: "VerificaMente — Evidencia sobre Salud Mental en Redes",
     },
     description: {
-      en: "Full-stack web application for organizing personal book collections, reviews, ratings, and favorites. Features JWT authentication, multi-user data isolation, search, filtering, pagination, CSV export, and responsive light/dark UI. Built with a REST API and automated tests.",
-      es: "Aplicación web full-stack para organizar bibliotecas personales, reseñas, valoraciones y favoritos. Incluye autenticación JWT, aislamiento de datos entre usuarios, búsqueda, filtros, paginación, exportación CSV e interfaz responsive con modo claro y oscuro. Desarrollada con una API REST y pruebas automatizadas.",
+      en: "Academic prototype that teaches people to check social media claims about anxiety and depression against scientific sources. Each case breaks a piece of content into claims and shows the conclusion, the reasoning, the source, and its limits. The prototype also includes an experimental AI verification pipeline that is not public yet. I developed it on my own for a group of INTEC students.",
+      es: "Prototipo académico que enseña a contrastar con fuentes científicas lo que se dice en redes sobre ansiedad y depresión. Cada caso separa el contenido en afirmaciones y muestra la conclusión, el razonamiento, la fuente y sus límites. El prototipo también incluye un flujo experimental de verificación con IA que todavía no es público. Lo desarrollé yo solo para un grupo de estudiantes del INTEC.",
     },
     stack: [
       "Next.js",
+      "React",
       "TypeScript",
-      "Ant Design",
-      "Tailwind CSS",
-      "React Hook Form",
       "Zod",
-      "Express",
-      "SQLite",
-      "JWT",
+      "Vitest",
+      "Playwright",
+      "axe-core",
+      "AWS Amplify",
     ],
-    websiteUrl: "https://read-group-challenge.vercel.app",
-    repoUrl: "https://github.com/JoseAMota11/readstack",
-    image: "/projects/readstack.png",
-  },
-  {
-    id: "agency-landing",
-    name: { en: "Agency Landing Page", es: "Landing Page de Agencia" },
-    description: {
-      en: "Landing page for EpixeLab, a fictional startup, with animations built with Motion.",
-      es: "Landing page de EpixeLab, una startup ficticia, con animaciones hechas con Motion.",
-    },
-    stack: ["React", "TypeScript", "Vite", "Motion"],
-    websiteUrl: "https://agency-landing-page-sable-ten.vercel.app",
-    repoUrl: "https://github.com/JoseAMota11/agency-landing-page",
-    image: "/projects/agency-landing.png",
+    websiteUrl: "https://verificamente.amplify.app/",
+    repoUrl: "https://github.com/JoseAMota11/verificamente",
+    image: "/projects/verificamente.webp",
   },
 ];
