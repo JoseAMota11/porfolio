@@ -36,10 +36,21 @@
   },
   "experience": {
     "title": "Experience",
-    "present": "Present"
+    "present": "Present",
+    "pipsAreYears": "Each half of a tile is a year, from six pips (2026) to two (2022)."
   },
   "skills": {
-    "title": "Skills"
+    "title": "Skills",
+    "hint": "Pick a skill to see what backs it up.",
+    "also": "Also {skills}",
+    "projectCount": "{count, plural, one {# project} other {# projects}}",
+    "jobCount": "{count, plural, one {# job} other {# jobs}}",
+    "certificateCount": "{count, plural, one {# certificate} other {# certificates}}",
+    "project": "Project",
+    "job": "Job",
+    "certificate": "Certificate, {issuer}",
+    "result": "{skill}: {evidence}",
+    "namedCount": "{count} ({names})"
   },
   "certifications": {
     "title": "Certifications",

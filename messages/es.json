@@ -36,10 +36,21 @@
   },
   "experience": {
     "title": "Experiencia",
-    "present": "Presente"
+    "present": "Presente",
+    "pipsAreYears": "Cada mitad de ficha es un año: de seis puntos (2026) a dos (2022)."
   },
   "skills": {
-    "title": "Habilidades"
+    "title": "Habilidades",
+    "hint": "Elige una habilidad para ver qué la respalda.",
+    "also": "También {skills}",
+    "projectCount": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "jobCount": "{count, plural, one {# empleo} other {# empleos}}",
+    "certificateCount": "{count, plural, one {# certificado} other {# certificados}}",
+    "project": "Proyecto",
+    "job": "Empleo",
+    "certificate": "Certificado, {issuer}",
+    "result": "{skill}: {evidence}",
+    "namedCount": "{count} ({names})"
   },
   "certifications": {
     "title": "Certificaciones",

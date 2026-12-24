@@ -10,6 +10,7 @@ export const experience: Experience[] = [
     },
     start: "2025-10",
     end: "2026-06",
+    tile: [6, 5],
     location: "Santo Domingo, DR",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
@@ -29,6 +30,7 @@ export const experience: Experience[] = [
     role: { en: "Front-End Developer", es: "Desarrollador Front-End" },
     start: "2025-01",
     end: "2025-04",
+    tile: [5, 5],
     location: "Santo Domingo, DR",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
@@ -44,6 +46,7 @@ export const experience: Experience[] = [
     role: { en: "Front-End Developer", es: "Desarrollador Front-End" },
     start: "2023-10",
     end: "2024-12",
+    tile: [4, 3],
     location: "Santo Domingo, DR",
     mode: { en: "Hybrid", es: "Híbrido" },
     highlights: [
@@ -63,6 +66,7 @@ export const experience: Experience[] = [
     role: { en: "React.js Developer (Trainee)", es: "Desarrollador React.js (Trainee)" },
     start: "2023-02",
     end: "2023-04",
+    tile: [3, 3],
     location: "San Salvador, El Salvador",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
@@ -86,6 +90,7 @@ export const experience: Experience[] = [
     role: { en: "Software Developer (Intern)", es: "Desarrollador de Software (Pasante)" },
     start: "2022-08",
     end: "2023-02",
+    tile: [3, 2],
     location: "Boston, MA, USA",
     mode: { en: "Remote", es: "Remoto" },
     highlights: [

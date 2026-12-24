@@ -601,7 +601,8 @@
     }
   }
 
-  .projects-intro {
+  .projects-intro,
+  .section-intro {
     display: grid;
     gap: 0.5rem;
     margin-bottom: 3rem;
@@ -615,6 +616,11 @@
       max-width: 34ch;
       font-weight: 500;
     }
+  }
+
+  .section-intro p {
+    max-width: 65ch;
+    text-wrap: balance;
   }
 
   .project {
@@ -781,7 +787,8 @@
   /* The four tiles touch, so they form one chain down the right side. A middle
      project is exactly as tall as its standing tile. */
   @media (width >= 78rem) {
-    .projects-intro {
+    .projects-intro,
+    .section-intro {
       margin-bottom: 4rem;
 
       h2 {
@@ -877,6 +884,480 @@
         text-align: right;
         white-space: normal;
       }
+    }
+  }
+
+  /* A tile stands for each job. Standing tiles are two units tall and doubles
+     lie across, one unit tall, so in this chain the centers are always 1.5
+     units apart: with rows of that height the tiles touch by themselves. */
+  .experience {
+    --tile-unit: 3.75rem;
+    padding-block: 4rem 5rem;
+
+    @media (width < 23.4375rem) {
+      --tile-unit: 3.5rem;
+    }
+
+    @media (width < 22.5rem) {
+      --tile-unit: 3rem;
+    }
+  }
+
+  .jobs {
+    display: grid;
+    grid-template-columns: calc(var(--tile-unit) * 2.5) minmax(0, 1fr);
+    grid-template-rows: repeat(5, minmax(calc(var(--tile-unit) * 1.5), auto));
+    column-gap: 0.75rem;
+    padding-block: calc(var(--tile-unit) * 0.25);
+  }
+
+  .job {
+    display: contents;
+  }
+
+  .job-head {
+    grid-area: var(--row) / 2;
+    align-self: center;
+
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+
+      @media (width < 22.5rem) {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  .job-role,
+  .job-dates {
+    font-size: 0.875rem;
+    line-height: 1.25;
+
+    @media (width < 23.4375rem) {
+      font-size: 0.8125rem;
+      line-height: 1.2;
+    }
+  }
+
+  .job-dates {
+    font-weight: 700;
+  }
+
+  /* The chain comes down into the first double, runs along it and goes down
+     again from its other end. That is the corner. */
+  .job-tile {
+    position: relative;
+    display: flex;
+    grid-area: var(--row) / 1;
+    align-items: center;
+    align-self: center;
+    width: var(--tile-unit);
+    /* Standing tiles run over the rows above and below. */
+    height: calc(var(--tile-unit) * 1.5);
+
+    &[data-past-corner="true"] {
+      margin-left: var(--tile-unit);
+    }
+
+    &[data-double="true"] {
+      width: calc(var(--tile-unit) * 2);
+
+      &[data-past-corner="true"] {
+        margin-left: calc(var(--tile-unit) * 0.5);
+      }
+    }
+  }
+
+  /* The years fill the space the chain leaves free beside each half. */
+  .job-years {
+    position: absolute;
+    inset-block: calc(var(--tile-unit) * -0.25);
+    left: 100%;
+    display: grid;
+    width: var(--tile-unit);
+    grid-template-rows: 1fr 1fr;
+    place-items: center;
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: calc(var(--tile-unit) * 0.38);
+    line-height: 1;
+    letter-spacing: -0.02em;
+
+    [data-past-corner="true"] > & {
+      right: 100%;
+      left: auto;
+    }
+  }
+
+  .job-details {
+    grid-column: 1 / -1;
+    grid-row: calc(var(--row) + 5);
+    margin-top: 1.75rem;
+
+    /* A clear pause between the chain and what was done in each job. */
+    .job:first-child > & {
+      margin-top: 4rem;
+    }
+
+    ul {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+  }
+
+  .job-label {
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .job-place {
+    font-size: 0.9375rem;
+  }
+
+  @media (width >= 48rem) {
+    .experience {
+      --tile-unit: 5.5rem;
+    }
+
+    .jobs {
+      column-gap: 2.5rem;
+    }
+
+    .job-head h3 {
+      font-size: 2rem;
+    }
+
+    .job-role,
+    .job-dates {
+      font-size: 1.125rem;
+    }
+
+    .job-details {
+      display: grid;
+      grid-template-columns: subgrid;
+      margin-top: 2.5rem;
+
+      ul,
+      > p:last-child {
+        grid-column: 2;
+      }
+
+      .job-label {
+        grid-area: 1 / 1;
+      }
+
+      .job-place {
+        grid-area: 1 / 2;
+      }
+    }
+  }
+
+  /* One row per job. The name is the largest thing in it. */
+  @media (width >= 78rem) {
+    .experience {
+      --tile-unit: 7rem;
+    }
+
+    .jobs {
+      grid-template-columns: calc(var(--tile-unit) * 2.5) minmax(0, 20rem) minmax(0, 1fr);
+      column-gap: 2.5rem;
+
+      @media (width >= 90rem) {
+        grid-template-columns: calc(var(--tile-unit) * 2.5) minmax(0, 23rem) minmax(0, 1fr);
+        column-gap: 2.75rem;
+      }
+    }
+
+    .job {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template: 1fr auto auto 1fr / subgrid;
+    }
+
+    .job-head {
+      grid-area: 2 / 2;
+      align-self: start;
+
+      h3 {
+        font-size: 2.625rem;
+        line-height: 1;
+
+        @media (width >= 90rem) {
+          font-size: 3rem;
+        }
+      }
+    }
+
+    .job-role {
+      margin-top: 0.375rem;
+    }
+
+    .job-tile {
+      grid-area: 1 / 1 / -1;
+    }
+
+    .job-details {
+      display: contents;
+
+      .job-place {
+        grid-area: 3 / 2;
+        font-size: 1rem;
+      }
+
+      /* Starts level with the company name. */
+      ul {
+        grid-area: 2 / 3 / -1;
+        align-content: start;
+        gap: 0.375rem;
+        /* A long list may use the space between rows, but never stretch its
+           row: that would pull the tiles apart. */
+        margin-block: 0.5rem -1rem;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+      }
+    }
+
+    .job-label {
+      display: none;
+    }
+  }
+
+  .skills {
+    padding-block: 4rem 5rem;
+  }
+
+  .skill-groups {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .skill-group {
+    display: grid;
+    gap: 0.875rem;
+
+    h3 {
+      font-size: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  /* The result takes a whole row right after the selected skill, and "dense"
+     lets the next skills fill the row it left. */
+  .skill-list {
+    display: grid;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+
+    > li {
+      display: grid;
+    }
+  }
+
+  /* Flat, like every button that is not a domino. */
+  .skill {
+    display: grid;
+    min-height: 3.5rem;
+    align-content: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    background-color: var(--color-table-shade);
+    text-align: left;
+    line-height: 1.25;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active {
+      background-color: var(--color-pip);
+    }
+
+    &[aria-pressed="true"] {
+      background-color: var(--color-accent);
+      color: var(--color-pip);
+    }
+
+    @media (hover: hover) {
+      &:hover .skill-name {
+        text-decoration-line: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+
+  .skill-name {
+    font-weight: 700;
+  }
+
+  .skill-proof {
+    font-size: 0.875rem;
+    text-wrap: balance;
+  }
+
+  .skill-others {
+    font-weight: 500;
+  }
+
+  .skill-list > .skill-result {
+    grid-column: 1 / -1;
+    padding-block: 1rem 1.25rem;
+    scroll-margin-block: 5rem 1rem;
+  }
+
+  .skill-board {
+    display: none;
+  }
+
+  /* Projects and jobs are full dominoes. Certificates are small blank tiles. */
+  .evidence-lists {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .evidence-certificates {
+    --tile-unit: 1.75rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .evidence-tiles {
+    --tile-unit: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+  }
+
+  .evidence {
+    line-height: 1.2;
+
+    .tile-face {
+      transition-property: transform, box-shadow, background-color;
+    }
+
+    /* Raised off the table: the shadow stays behind. */
+    &[data-state="lifted"]:not([data-kind="certificate"]) .tile {
+      --y: calc(var(--tile-unit) * -0.13);
+    }
+
+    /* Pressed flat into the table. The text next to it stays readable. */
+    &[data-state="lowered"] {
+      .tile {
+        --y: var(--tile-depth);
+        --body: 0px;
+        --tile-side: var(--color-table-shade);
+        --color-pip: var(--color-table);
+      }
+
+      .tile-face {
+        background-color: var(--color-table-shade);
+      }
+
+      /* 5:1 against the table. */
+      .evidence-text {
+        opacity: 0.75;
+      }
+    }
+  }
+
+  .evidence-text {
+    display: grid;
+    margin-top: calc(var(--tile-depth) * 1.5 + 0.375rem);
+    color: var(--color-tile);
+    font-size: 0.875rem;
+
+    .evidence-name {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.9375rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .evidence-certificate {
+    display: grid;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+
+    .evidence-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .skill-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .evidence-certificates {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+
+    .evidence-tiles {
+      --tile-unit: 4.5rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem 1rem;
+    }
+
+    .evidence-text {
+      font-size: 1rem;
+
+      .evidence-name {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  @media (width >= 78rem) {
+    .skills-hint,
+    .skill-list > .skill-result {
+      display: none;
+    }
+
+    .skill-picker {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: start;
+      column-gap: 4rem;
+    }
+
+    /* The two short groups share a row, so the skills end near the board. */
+    .skill-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+
+    .skill-group {
+      align-content: start;
+
+      &:nth-child(-n + 2) {
+        grid-column: 1 / -1;
+      }
+
+      &:nth-child(n + 3) .skill-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .skill-board {
+      position: sticky;
+      top: calc(var(--header-height) + 1rem);
+      display: block;
+      scroll-margin-bottom: 1.5rem;
+    }
+
+    .skill-board-title {
+      margin-bottom: 1.5rem;
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
     }
   }
 

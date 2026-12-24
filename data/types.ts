@@ -10,6 +10,8 @@ export type Experience = {
   role: Localized;
   start: string; // YYYY-MM
   end: string | null; // null = current
+  // Last digit of the end year and of the start year.
+  tile: TileEnds;
   location: string;
   mode: Localized;
   highlights: Localized[];
@@ -29,10 +31,22 @@ export type Project = {
   image?: string;
 };
 
+// Ids of the projects, jobs and certificates that use the skill in `data/`.
+export type SkillEvidence = {
+  projects?: string[];
+  jobs?: string[];
+  certificates?: string[];
+};
+
+export type Skill = {
+  name: string;
+  evidence?: SkillEvidence;
+};
+
 export type SkillGroup = {
   id: string;
   title: Localized;
-  items: string[];
+  items: Skill[];
 };
 
 export type CertificationArea =
