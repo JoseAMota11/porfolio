@@ -23,7 +23,14 @@
   "about": {
     "title": "Sobre mí",
     "languagesTitle": "Idiomas",
-    "educationTitle": "Educación"
+    "educationTitle": "Educación",
+    "score": {
+      "title": "Puntos a favor",
+      "years": "{count, plural, one {Año} other {Años}} en frontend",
+      "projects": "{count, plural, one {Proyecto} other {Proyectos}}",
+      "jobs": "{count, plural, one {Empleo} other {Empleos}}",
+      "certificates": "{count, plural, one {Certificado} other {Certificados}}"
+    }
   },
   "projects": {
     "title": "Proyectos",

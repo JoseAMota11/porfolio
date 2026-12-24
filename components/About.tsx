@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
+import { ScoreSheet } from "./ScoreSheet";
 
 export async function About() {
   const [locale, t] = await Promise.all([
@@ -33,6 +34,8 @@ export async function About() {
           </dd>
         </div>
       </dl>
+
+      <ScoreSheet />
     </section>
   );
 }

@@ -155,7 +155,9 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Details show the image and the credential link. The two Alura Latam certificates have no link, only the image. Never render `credentialId` or `linkedinCredentialId`.
 
 ## About
-Summary, languages and education. Text only, no tiles: it is the rest after the certificates.
+Summary, languages and education, with no tiles to play: it is the rest after the certificates.
+
+- A score sheet sums up years in frontend, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.

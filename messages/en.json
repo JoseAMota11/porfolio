@@ -23,7 +23,14 @@
   "about": {
     "title": "About",
     "languagesTitle": "Languages",
-    "educationTitle": "Education"
+    "educationTitle": "Education",
+    "score": {
+      "title": "Points so far",
+      "years": "{count, plural, one {Year} other {Years}} in frontend",
+      "projects": "{count, plural, one {Project} other {Projects}}",
+      "jobs": "{count, plural, one {Job} other {Jobs}}",
+      "certificates": "{count, plural, one {Certificate} other {Certificates}}"
+    }
   },
   "projects": {
     "title": "Projects",
