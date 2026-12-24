@@ -68,10 +68,8 @@ export const certifications: Certification[] = [
     date: "2022-12",
     area: "security",
     credentialId: "6a65c6a4-b761-45c6-bfbc-b588b721f28e",
-    credentialUrl: "https://app.aluracursos.com/certificate/6a65c6a4-b761-45c6-bfbc-b588b721f28e",
     image: "/certificates/cert-03.webp",
     featured: false,
-    urlStatus: "verified",
   },
   {
     id: "cert-04",
@@ -480,10 +478,8 @@ export const certifications: Certification[] = [
     date: "2022-12",
     area: "career",
     credentialId: "7716222a-80cf-4fe4-b9c7-cabb8ce7efaf",
-    credentialUrl: "https://app.aluracursos.com/certificate/7716222a-80cf-4fe4-b9c7-cabb8ce7efaf",
     image: "/certificates/cert-35.webp",
     featured: false,
-    urlStatus: "verified",
   },
   {
     id: "cert-36",

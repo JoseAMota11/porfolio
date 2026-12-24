@@ -65,10 +65,11 @@ export type Certification = {
   date: string; // YYYY-MM
   area: CertificationArea;
   credentialId: string;
-  credentialUrl: string;
   image: string;
   featured: boolean;
-  urlStatus: "verified";
+  // Both are left out when the certificate has no public link.
+  credentialUrl?: string;
+  urlStatus?: "verified";
   linkedinCredentialId?: string;
   note?: string;
 };

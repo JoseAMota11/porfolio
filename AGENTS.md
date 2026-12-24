@@ -77,7 +77,8 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 
 ## Adding a certificate
 1. Add an entry to `data/certifications.ts` → `certifications[]`:
-   - Required: `id` (`cert-NN`, next free number), `title`, `issuer`, `date` (`YYYY-MM`), `area` (a key of `areas`), `credentialId`, `credentialUrl`, `image` (`/certificates/<id>.webp`), `featured` (boolean), `urlStatus` (`"verified"` once the URL is checked).
+   - Required: `id` (`cert-NN`, next free number), `title`, `issuer`, `date` (`YYYY-MM`), `area` (a key of `areas`), `credentialId`, `image` (`/certificates/<id>.webp`), `featured` (boolean).
+   - With a public link: `credentialUrl` and `urlStatus` (`"verified"` once the URL is checked).
    - Optional: `linkedinCredentialId`, `note`.
 2. Add the image as WebP, ~1000 px wide, at `public/certificates/<id>.webp`.
 

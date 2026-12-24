@@ -56,7 +56,7 @@ export const experience: Experience[] = [
     highlights: [
       {
         en: "Built the complete interface of an Integrated Operational Data System with Next.js: a highly responsive, optimized platform.",
-        es: "Desarrollo de la interfaz completa de un Sistema Integrado de Datos Operativos con Next.js: una plataforma muy responsiva y optimizada.",
+        es: "Desarrollo de la interfaz completa de un Sistema Integrado de Datos Operativos con Next.js: una plataforma muy responsive y optimizada.",
       },
       {
         en: "Reached 100% adoption among internal users and improved operational efficiency by applying UI/UX best practices.",

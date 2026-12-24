@@ -7,6 +7,8 @@ Approved plan for the redesign on branch `2.0`.
 - The previous version is tagged `v1.0`. No information from it may be lost.
 - Approved exception: the Agency Landing Page project, with its texts and screenshot, was removed on purpose and replaced by VerificaMente. Phase 7 must not report it as missing. React 17 is no longer a featured certificate, but it stays in the full list.
 - Never invent facts, metrics or links.
+- Confirmed by José, do not report again: the references in the Spanish CV are intentional, and the Banco Ademi line is correct.
+- Spanish text says "responsive", not "responsivo". The role stays "Ingeniero de Desarrollo de Software".
 - One phase at a time. Stop after each one and wait for approval.
 - The goal is interviews: recruiters reach projects, CV and contact in seconds, without playing.
 
@@ -19,7 +21,7 @@ Approved plan for the redesign on branch `2.0`.
 6. Certificates, About, contact, the 404 page, icons and the Open Graph image. Commit.
 7. Split in two:
    - 7A. Ring entrance, production URL, small fixes and README. **Done.**
-   - 7B. Compare against `v1.0` to confirm nothing is missing. Run build, lint, accessibility and Lighthouse checks. Fix what fails, then report.
+   - 7B. Compare against `v1.0` to confirm nothing is missing. Run build, lint, accessibility and Lighthouse checks. Fix what fails, then report. **Done.**
 
 ## Keep, fix, delete
 **Keep:** all content, both CVs, `i18n/`, `proxy.ts`, `lib/site.ts`, sitemap, robots, metadata and `messages/parity.ts`. Keep the behavior, with new visuals, of the locale switcher (path and hash), copy email (with its error state), mobile menu, skip link, external links and platform logos.
@@ -136,7 +138,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Google AI is one certificate, not eight. It covers applying AI to research, communication, data analysis and app building. Never present it as machine learning or AI engineering.
 - Filters by platform and area, plus "flip all". The empty state is designed.
 - Screen readers always get the title, whichever side is up.
-- Details show the image and the credential link. Never render `credentialId` or `linkedinCredentialId`.
+- Details show the image and the credential link. The two Alura Latam certificates have no link, only the image. Never render `credentialId` or `linkedinCredentialId`.
 
 ## About
 Summary, languages and education. Text only, no tiles: it is the rest after the certificates.

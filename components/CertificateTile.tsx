@@ -11,7 +11,7 @@ export type Certificate = {
   date: string; // YYYY-MM
   dateLabel: string;
   area: string;
-  credentialUrl: string;
+  credentialUrl?: string;
   image: string;
   featured: boolean;
 };
