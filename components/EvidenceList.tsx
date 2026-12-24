@@ -1,3 +1,4 @@
+import { CertificateList } from "./CertificateList";
 import { EvidencePiece, type Evidence } from "./EvidencePiece";
 
 type EvidenceListProps = {
@@ -31,11 +32,12 @@ export function EvidenceList({
         </ul>
       )}
       {certificates.length > 0 && (
-        <ul aria-label={certificatesLabel} className="evidence-certificates">
-          {certificates.map((piece) => (
-            <EvidencePiece key={piece.id} evidence={piece} state="lifted" />
-          ))}
-        </ul>
+        // The key folds the list again when another skill is selected.
+        <CertificateList
+          key={certificates.map(({ id }) => id).join()}
+          certificates={certificates}
+          label={certificatesLabel}
+        />
       )}
     </div>
   );

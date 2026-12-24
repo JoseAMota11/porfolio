@@ -1151,7 +1151,7 @@
     display: grid;
     grid-auto-flow: dense;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.625rem;
+    gap: 0.5rem;
 
     > li {
       display: grid;
@@ -1163,7 +1163,7 @@
     display: grid;
     min-height: 3.5rem;
     align-content: center;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.625rem;
     border-radius: 0.375rem;
     background-color: var(--color-table-shade);
     text-align: left;
@@ -1194,7 +1194,7 @@
   }
 
   .skill-proof {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     text-wrap: balance;
   }
 
@@ -1221,7 +1221,25 @@
   .evidence-certificates {
     --tile-unit: 1.75rem;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.625rem 0.75rem;
+  }
+
+  .certificate-list {
+    scroll-margin-bottom: 1rem;
+  }
+
+  .show-all {
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
   }
 
   .evidence-tiles {
@@ -1292,17 +1310,43 @@
   @media (width >= 48rem) {
     .skill-list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+
+    .skill {
+      padding-inline: 0.75rem;
+    }
+
+    .skill-proof {
+      font-size: 0.875rem;
     }
 
     .evidence-certificates {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    /* Four projects or five jobs fill a row each, so both rows end together
+       and the projects are the larger tiles. */
     .evidence-tiles {
       --tile-unit: 4.5rem;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.5rem 1rem;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+
+      > .evidence[data-kind="project"] {
+        grid-column-end: span 5;
+      }
+
+      > .evidence[data-kind="job"] {
+        --tile-unit: 3.625rem;
+        grid-column-end: span 4;
+
+        .evidence-name {
+          font-size: 1rem;
+        }
+      }
+
+      > [data-kind="project"] + [data-kind="job"] {
+        grid-column-start: 1;
+      }
     }
 
     .evidence-text {
@@ -1327,22 +1371,14 @@
       column-gap: 4rem;
     }
 
-    /* The two short groups share a row, so the skills end near the board. */
-    .skill-groups {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1.5rem;
+    /* The space below the section belongs to the skills, so the board can stay
+       in place until the last of them. */
+    .skills {
+      padding-bottom: 0;
     }
 
-    .skill-group {
-      align-content: start;
-
-      &:nth-child(-n + 2) {
-        grid-column: 1 / -1;
-      }
-
-      &:nth-child(n + 3) .skill-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .skill-groups {
+      padding-bottom: 5rem;
     }
 
     .skill-board {

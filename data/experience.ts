@@ -38,6 +38,10 @@ export const experience: Experience[] = [
         en: "Took part in the redesign and development of an internal bank module that lets staff quickly find key information about branches and business officers.",
         es: "Participación en el rediseño y desarrollo de un módulo interno del banco que permite al personal acceder rápidamente a información clave sobre sucursales y oficiales de negocio.",
       },
+      {
+        en: "Worked with Oracle APEX, HTML, CSS, and JavaScript, using Figma, Git, and GitLab.",
+        es: "Trabajo con Oracle APEX, HTML, CSS y JavaScript, usando Figma, Git y GitLab.",
+      },
     ],
   },
   {

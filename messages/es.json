@@ -50,7 +50,10 @@
     "job": "Empleo",
     "certificate": "Certificado, {issuer}",
     "result": "{skill}: {evidence}",
-    "namedCount": "{count} ({names})"
+    "namedCount": "{count} ({names})",
+    "showAll": "Ver los {count}",
+    "showFewer": "Ver menos",
+    "certificates": "certificados"
   },
   "certifications": {
     "title": "Certificaciones",

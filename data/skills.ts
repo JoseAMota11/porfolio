@@ -1,7 +1,8 @@
 import type { SkillGroup } from "./types";
 
-// Evidence is only what `data/` says: a project's stack, a job's highlights or
-// a certificate's title and area. The same map is explained in REDESIGN.md.
+// Evidence is what `data/` says: a project's stack, a job's highlights or a
+// certificate's title and area. The only additions are the ones approved in
+// REDESIGN.md. Do not infer anything else.
 export const skills: SkillGroup[] = [
   {
     id: "frontend",
@@ -11,7 +12,7 @@ export const skills: SkillGroup[] = [
         name: "React.js",
         evidence: {
           projects: ["forma", "readstack", "devengo", "verificamente"],
-          jobs: ["applaudo", "cyberwarrior"],
+          jobs: ["k3d", "applaudo", "cyberwarrior"],
           certificates: ["cert-06"],
         },
       },
@@ -29,7 +30,8 @@ export const skills: SkillGroup[] = [
       {
         name: "JavaScript",
         evidence: {
-          jobs: ["applaudo"],
+          projects: ["forma", "readstack", "devengo", "verificamente"],
+          jobs: ["banco-ademi", "applaudo"],
           certificates: [
             "cert-12",
             "cert-13",
@@ -43,11 +45,19 @@ export const skills: SkillGroup[] = [
           ],
         },
       },
-      { name: "HTML5", evidence: { certificates: ["cert-10", "cert-22", "cert-37"] } },
+      {
+        name: "HTML5",
+        evidence: {
+          projects: ["forma", "readstack", "devengo", "verificamente"],
+          jobs: ["banco-ademi"],
+          certificates: ["cert-10", "cert-22", "cert-37"],
+        },
+      },
       {
         name: "CSS3",
         evidence: {
-          jobs: ["cevaldom"],
+          projects: ["forma", "readstack", "devengo", "verificamente"],
+          jobs: ["cevaldom", "banco-ademi"],
           certificates: ["cert-07", "cert-08", "cert-09", "cert-10", "cert-37", "cert-38"],
         },
       },
@@ -87,17 +97,30 @@ export const skills: SkillGroup[] = [
         name: "SQL",
         evidence: { projects: ["forma", "readstack"], certificates: ["cert-20"] },
       },
-      { name: "Oracle APEX" },
+      { name: "Oracle APEX", evidence: { jobs: ["banco-ademi"] } },
     ],
   },
   {
     id: "tools",
     title: { en: "Tools", es: "Herramientas" },
     items: [
-      { name: "Git", evidence: { certificates: ["cert-03"] } },
-      { name: "GitHub", evidence: { certificates: ["cert-03"] } },
-      { name: "GitLab" },
-      { name: "Figma" },
+      {
+        name: "Git",
+        evidence: {
+          projects: ["forma", "readstack", "devengo", "verificamente"],
+          jobs: ["banco-ademi"],
+          certificates: ["cert-03"],
+        },
+      },
+      {
+        name: "GitHub",
+        evidence: {
+          projects: ["forma", "readstack", "devengo", "verificamente"],
+          certificates: ["cert-03"],
+        },
+      },
+      { name: "GitLab", evidence: { jobs: ["banco-ademi"] } },
+      { name: "Figma", evidence: { jobs: ["banco-ademi"] } },
     ],
   },
   {

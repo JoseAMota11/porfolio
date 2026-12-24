@@ -67,21 +67,16 @@ export function SkillPicker({ groups, board }: SkillPickerProps) {
     return evidence.filter((piece) => piece.kind === kind).length;
   }
 
+  // The button and the result use the same words.
   function describe(evidence: Evidence[], withNames = false) {
-    return format.list(
-      KINDS.filter((kind) => count(evidence, kind) > 0).map((kind) => {
+    return KINDS.filter((kind) => count(evidence, kind) > 0)
+      .map((kind) => {
         const total = t(`${kind}Count`, { count: count(evidence, kind) });
         if (!withNames || kind === "certificate") return total;
         const names = evidence.filter((piece) => piece.kind === kind).map(({ name }) => name);
         return t("namedCount", { count: total, names: names.join(", ") });
-      }),
-    );
-  }
-
-  // The two strongest kinds fit on the button. The result shows the rest.
-  function summarize(evidence: Evidence[]) {
-    const kinds = KINDS.filter((kind) => count(evidence, kind) > 0).slice(0, 2);
-    return describe(evidence.filter(({ kind }) => kinds.includes(kind)));
+      })
+      .join(", ");
   }
 
   const resultTitle = selected
@@ -111,7 +106,7 @@ export function SkillPicker({ groups, board }: SkillPickerProps) {
                         className="skill"
                       >
                         <span className="skill-name">{name}</span>{" "}
-                        <span className="skill-proof">{summarize(evidence)}</span>
+                        <span className="skill-proof">{describe(evidence)}</span>
                       </button>
                     </li>
                     {/* Small screens: the result opens in the next row. */}

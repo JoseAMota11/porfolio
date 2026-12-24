@@ -93,18 +93,26 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.
 - Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
 - Projects and jobs carry more visual weight than certificates.
-- Evidence must be stated in `data/`. 20 of the 30 skills have it:
+- Evidence must be stated in `data/`, with two approved additions and nothing else inferred:
+  - The four projects also back JavaScript, HTML5, CSS3, Git and GitHub: they are web apps, TypeScript builds on JavaScript, and their code is on GitHub. These are not added to the project stack lists.
+  - K3D Technology also backs React.js, because it used Next.js.
+- 23 of the 30 skills have evidence:
   - Projects:
-    - React.js, TypeScript: Forma, ReadStack, Devengo, VerificaMente.
+    - React.js, TypeScript, JavaScript, HTML5, CSS3, Git, GitHub: Forma, ReadStack, Devengo, VerificaMente.
     - Tailwind CSS: Forma, ReadStack, Devengo. Not VerificaMente, which imports it but is styled almost entirely with its own CSS.
     - Next.js: ReadStack, Devengo, VerificaMente.
     - Node.js, Express.js: Forma, ReadStack.
     - SQL: Forma (PostgreSQL), ReadStack (PostgreSQL, SQLite).
     - Zustand: Forma.
     - Ant Design: ReadStack.
-  - Jobs: React.js, Next.js, TypeScript, JavaScript, CSS3, Tailwind CSS, SASS, Java, JSF & PrimeFaces.
+  - Jobs:
+    - Cevaldom: CSS3, Java, JSF & PrimeFaces.
+    - Banco Ademi: HTML5, CSS3, JavaScript, Oracle APEX, Figma, Git, GitLab.
+    - K3D Technology: React.js, Next.js.
+    - Applaudo Studios: React.js, TypeScript, JavaScript, Tailwind CSS, SASS.
+    - CyberWarrior: React.js.
   - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
-- The other 10 are plain text, not buttons: Bootstrap, Angular, Oracle APEX, GitLab, Figma, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
+- The other 7 are plain text, not buttons: Bootstrap, Angular, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
 - The Google AI certificate is not evidence for any skill, including the AI coding tools.
 
 ## Certificates: the boneyard
