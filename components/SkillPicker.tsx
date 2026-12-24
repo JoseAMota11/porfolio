@@ -5,13 +5,13 @@ import { useFormatter, useTranslations } from "next-intl";
 import { EvidenceList } from "./EvidenceList";
 import type { Evidence } from "./EvidencePiece";
 
-export type PickableSkill = {
+type PickableSkill = {
   name: string;
   // Projects first, then jobs, then certificates.
   evidence: Evidence[];
 };
 
-export type PickerGroup = {
+type PickerGroup = {
   id: string;
   title: string;
   skills: PickableSkill[];

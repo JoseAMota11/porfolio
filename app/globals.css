@@ -1218,8 +1218,7 @@
       grid-template-columns: subgrid;
       margin-top: 2.5rem;
 
-      ul,
-      > p:last-child {
+      ul {
         grid-column: 2;
       }
 

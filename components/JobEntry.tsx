@@ -65,7 +65,6 @@ export async function JobEntry({ job, row, isPastCorner }: JobEntryProps) {
             <li key={highlight.en}>{highlight[locale]}</li>
           ))}
         </ul>
-        {job.note && <p>{job.note[locale]}</p>}
       </div>
     </li>
   );

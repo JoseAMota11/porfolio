@@ -15,7 +15,6 @@ export type Experience = {
   location: string;
   mode: Localized;
   highlights: Localized[];
-  note?: Localized;
 };
 
 export type Project = {
@@ -38,7 +37,7 @@ export type SkillEvidence = {
   certificates?: string[];
 };
 
-export type Skill = {
+type Skill = {
   name: string;
   evidence?: SkillEvidence;
 };

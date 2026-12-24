@@ -30,7 +30,7 @@ type TileButtonProps = TileBaseProps &
 
 type TileStaticProps = TileBaseProps & { href?: undefined; onClick?: undefined };
 
-export type TileProps = TileLinkProps | TileButtonProps | TileStaticProps;
+type TileProps = TileLinkProps | TileButtonProps | TileStaticProps;
 
 export function Tile({
   orientation = "horizontal",
