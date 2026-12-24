@@ -45,14 +45,14 @@ export type Certification = {
   area: CertificationArea;
   credentialId: string;
   credentialUrl: string;
-  image?: string;
+  image: string;
   featured: boolean;
-  urlStatus: string;
+  urlStatus: "verified";
   linkedinCredentialId?: string;
   note?: string;
 };
 
-export type CertificationsData = {
-  areas: Record<CertificationArea, string>;
-  certifications: Certification[];
+export type CertificationAreaLabels = {
+  label: Localized;
+  shortLabel: Localized;
 };

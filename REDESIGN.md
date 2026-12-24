@@ -90,12 +90,11 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.
 - Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
 - Projects and jobs carry more visual weight than certificates.
-- Evidence must be stated in `data/`. 19 of the 30 skills have it:
-  - Projects: React.js, Next.js, TypeScript, Tailwind CSS, Zustand, Ant Design, Express.js, SQL (PostgreSQL, SQLite).
+- Evidence must be stated in `data/`. 20 of the 30 skills have it:
+  - Projects: React.js, Next.js, TypeScript, Tailwind CSS, Zustand, Ant Design, Node.js (Forma, ReadStack), Express.js, SQL (PostgreSQL, SQLite).
   - Jobs: React.js, Next.js, TypeScript, JavaScript, CSS3, Tailwind CSS, SASS, Java, JSF & PrimeFaces.
   - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
-- The other 11 are plain text, not buttons: Bootstrap, Angular, Node.js, Oracle APEX, GitLab, Figma, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
-- If phase 2 confirms Node.js, it moves to the Projects list (Forma, ReadStack), and the counts become 20 with evidence and 10 as plain text.
+- The other 10 are plain text, not buttons: Bootstrap, Angular, Oracle APEX, GitLab, Figma, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
 
 ## Certificates: the boneyard
 - Certificate tiles have no pips. Face up they show title, platform and year.

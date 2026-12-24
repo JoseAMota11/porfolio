@@ -19,7 +19,7 @@
     "cardLabel": "Quick snapshot",
     "cardFocus": "Core stack",
     "cardExperience": "Experience",
-    "cardExperienceValue": "3 years in frontend"
+    "cardExperienceValue": "{years} years in frontend"
   },
   "about": {
     "title": "About",
@@ -67,25 +67,7 @@
     "close": "Close",
     "platform": "Platform",
     "area": "Area",
-    "date": "Date",
-    "areas": {
-      "security": "Security, architecture & best practices",
-      "frontend": "Frontend development",
-      "javascript": "JavaScript",
-      "backend": "Backend & databases",
-      "python": "Python",
-      "oop-languages": "Java, .NET & C++",
-      "career": "Professional development"
-    },
-    "areasShort": {
-      "security": "Security",
-      "frontend": "Frontend",
-      "javascript": "JavaScript",
-      "backend": "Backend & DB",
-      "python": "Python",
-      "oop-languages": "Java / .NET / C++",
-      "career": "Career"
-    }
+    "date": "Date"
   },
   "contact": {
     "title": "Contact",

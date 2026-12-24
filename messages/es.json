@@ -19,7 +19,7 @@
     "cardLabel": "Resumen rápido",
     "cardFocus": "Stack principal",
     "cardExperience": "Experiencia",
-    "cardExperienceValue": "3 años en frontend"
+    "cardExperienceValue": "{years} años en frontend"
   },
   "about": {
     "title": "Sobre mí",
@@ -67,25 +67,7 @@
     "close": "Cerrar",
     "platform": "Plataforma",
     "area": "Área",
-    "date": "Fecha",
-    "areas": {
-      "security": "Seguridad, arquitectura y buenas prácticas",
-      "frontend": "Desarrollo frontend",
-      "javascript": "JavaScript",
-      "backend": "Backend y bases de datos",
-      "python": "Python",
-      "oop-languages": "Java, .NET y C++",
-      "career": "Desarrollo profesional"
-    },
-    "areasShort": {
-      "security": "Seguridad",
-      "frontend": "Frontend",
-      "javascript": "JavaScript",
-      "backend": "Backend y BD",
-      "python": "Python",
-      "oop-languages": "Java / .NET / C++",
-      "career": "Carrera"
-    }
+    "date": "Fecha"
   },
   "contact": {
     "title": "Contacto",

@@ -22,7 +22,7 @@ export type CertificationItem = {
   area: CertificationArea;
   dateLabel: string;
   credentialUrl: string;
-  image?: string;
+  image: string;
   featured: boolean;
 };
 
@@ -31,10 +31,16 @@ export type PlatformSummary = {
   count: number;
 };
 
+export type AreaItem = {
+  id: CertificationArea;
+  label: string;
+  shortLabel: string;
+};
+
 type CertificationsExplorerProps = {
   items: CertificationItem[];
   platforms: PlatformSummary[];
-  areas: CertificationArea[];
+  areas: AreaItem[];
 };
 
 const prefersReducedMotion = () =>
@@ -226,16 +232,16 @@ export function CertificationsExplorer({
               >
                 {t("allAreas")}
               </button>
-              {areas.map((key) => (
+              {areas.map((entry) => (
                 <button
-                  key={key}
+                  key={entry.id}
                   type="button"
-                  aria-pressed={area === key}
-                  title={t(`areas.${key}`)}
-                  onClick={(event) => selectArea(key, event)}
-                  className={chipClass(area === key)}
+                  aria-pressed={area === entry.id}
+                  title={entry.label}
+                  onClick={(event) => selectArea(entry.id, event)}
+                  className={chipClass(area === entry.id)}
                 >
-                  {t(`areasShort.${key}`)}
+                  {entry.shortLabel}
                 </button>
               ))}
             </div>
@@ -389,7 +395,9 @@ export function CertificationsExplorer({
                   </div>
                   <div className="flex gap-2">
                     <dt className="text-muted">{t("area")}</dt>
-                    <dd className="font-medium">{t(`areas.${active.area}`)}</dd>
+                    <dd className="font-medium">
+                      {areas.find((entry) => entry.id === active.area)?.label}
+                    </dd>
                   </div>
                 </dl>
               </div>

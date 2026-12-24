@@ -1,4 +1,5 @@
-import { routing } from "../i18n/routing";
+import { profile } from "../data/profile";
+import type { routing } from "../i18n/routing";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -6,11 +7,6 @@ type CvLinkProps = {
   locale: Locale;
   label: string;
   variant?: "secondary" | "dark";
-};
-
-const cvFiles: Record<Locale, string> = {
-  en: "/CV_JoseMota_Developer.pdf",
-  es: "/CV_JoseMota_Desarrollador.pdf",
 };
 
 export function CvLink({ locale, label, variant = "secondary" }: CvLinkProps) {
@@ -21,7 +17,7 @@ export function CvLink({ locale, label, variant = "secondary" }: CvLinkProps) {
 
   return (
     <a
-      href={cvFiles[locale]}
+      href={profile.cv[locale]}
       download
       className={[
         variantClasses,

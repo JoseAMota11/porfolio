@@ -127,7 +127,7 @@ export async function Hero() {
                   {t("cardExperience")}
                 </dt>
                 <dd className="mt-1 font-heading text-base font-semibold text-foreground">
-                  {t("cardExperienceValue")}
+                  {t("cardExperienceValue", { years: profile.yearsOfExperience })}
                 </dd>
               </div>
             </dl>

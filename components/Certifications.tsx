@@ -1,23 +1,23 @@
-import { getFormatter, getTranslations } from "next-intl/server";
-import certificationsJson from "../data/certifications.json";
-import type { CertificationsData } from "../data/types";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { areas, certifications } from "../data/certifications";
+import type { CertificationArea } from "../data/types";
 import {
   CertificationsExplorer,
+  type AreaItem,
   type CertificationItem,
   type PlatformSummary,
 } from "./CertificationsExplorer";
 import { Section } from "./Section";
 
-const data = certificationsJson as CertificationsData;
-
 export async function Certifications() {
-  const [t, format] = await Promise.all([
+  const [locale, t, format] = await Promise.all([
+    getLocale(),
     getTranslations("certifications"),
     getFormatter(),
   ]);
 
   // Newest first; credential IDs are intentionally left out.
-  const items: CertificationItem[] = [...data.certifications]
+  const items: CertificationItem[] = [...certifications]
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
     .map((cert) => ({
       id: cert.id,
@@ -42,10 +42,18 @@ export async function Certifications() {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
-  const yearValues = data.certifications.map((cert) => Number(cert.date.slice(0, 4)));
+  const yearValues = certifications.map((cert) => Number(cert.date.slice(0, 4)));
   const minYear = Math.min(...yearValues);
   const maxYear = Math.max(...yearValues);
   const yearRange = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
+
+  const areaItems: AreaItem[] = (Object.keys(areas) as CertificationArea[]).map(
+    (id) => ({
+      id,
+      label: areas[id].label[locale],
+      shortLabel: areas[id].shortLabel[locale],
+    }),
+  );
 
   const stats = [
     { label: t("total"), value: String(items.length) },
@@ -74,7 +82,7 @@ export async function Certifications() {
       <CertificationsExplorer
         items={items}
         platforms={platforms}
-        areas={Object.keys(data.areas) as CertificationItem["area"][]}
+        areas={areaItems}
       />
     </Section>
   );
