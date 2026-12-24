@@ -393,6 +393,78 @@
     width: calc(var(--tile-unit) * 3);
     grid-template-columns: repeat(3, var(--tile-unit));
     grid-template-rows: repeat(3, var(--tile-unit));
+
+    /* The shadow is its own layer here, so it can stay on the table while a
+       tile falls. It lies where the face would cast it. */
+    .tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateY(calc(var(--tile-depth) * 1.5));
+      border-radius: calc(var(--tile-unit) * 0.13);
+      background-color: var(--color-table-shade);
+    }
+
+    .tile-face {
+      --color-table-shade: transparent;
+    }
+  }
+
+  /* The only motion on the site that nobody asked for: on the first load of a
+     visit the tiles drop one after another and close the ring, in about a
+     second. Only the faces move, so the links are in place from the start. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ring-loop[data-entrance] {
+      .tile-face,
+      .tile::before {
+        animation: tile-drop 400ms calc(var(--order) * 200ms) backwards;
+      }
+
+      .tile::before {
+        animation-name: shadow-land;
+      }
+
+      /* A tile in the air never takes the click meant for the one below. */
+      .tile-face {
+        pointer-events: none;
+      }
+    }
+  }
+
+  /* Gains speed until it hits the table, sinks a little and settles. It starts
+     as high as it can without covering the header or the name. */
+  @keyframes tile-drop {
+    0% {
+      opacity: 0;
+      translate: 0 calc(var(--tile-unit) * -0.2);
+      rotate: -2.5deg;
+      scale: 1.14;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55);
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    55% {
+      translate: 0 calc(var(--tile-unit) * 0.035);
+      rotate: 0deg;
+      scale: 0.985;
+      animation-timing-function: var(--ease-snap);
+    }
+  }
+
+  @keyframes shadow-land {
+    0% {
+      opacity: 0;
+      scale: 0.9;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55);
+    }
+
+    55% {
+      opacity: 1;
+      scale: 1;
+    }
   }
 
   .ring-center {
@@ -2210,6 +2282,9 @@
 
     .tile-face {
       height: 100%;
+      /* Unseen. Room around the slab, so its tilted edges are smooth at 1x. */
+      outline: 1px solid transparent;
+      outline-offset: calc(var(--tile-depth) * 1.5);
 
       &::before {
         content: "";
@@ -2263,7 +2338,7 @@
   /* As large as it fits between the page margins, on any screen. */
   .closing-name {
     container-type: inline-size;
-    padding: 1rem 1.25rem 1.25rem;
+    padding: 2.25rem 1.25rem 1.25rem;
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     line-height: 1;
     white-space: nowrap;

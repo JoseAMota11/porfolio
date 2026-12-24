@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import { projects, tileTechnologies } from "../data/projects";
 import type { TileEnds } from "../data/types";
@@ -42,7 +43,8 @@ export async function ProjectRing() {
   const t = await getTranslations("hero");
 
   return (
-    <div className="ring-loop">
+    // RingEntrance adds an attribute before React hydrates.
+    <div className="ring-loop" suppressHydrationWarning>
       <p
         id="ring-title"
         className="ring-center ring-hint"
@@ -56,7 +58,7 @@ export async function ProjectRing() {
           const ends: TileEnds = side.isReversed ? [tile[1], tile[0]] : tile;
 
           return (
-            <li key={id} className={side.cell}>
+            <li key={id} className={side.cell} style={{ "--order": index } as CSSProperties}>
               <Tile
                 href={`#${id}`}
                 aria-describedby={technologiesId}

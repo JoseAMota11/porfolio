@@ -17,7 +17,9 @@ Approved plan for the redesign on branch `2.0`.
 4. Build the Tile component, header, mobile menu, footer, hero and projects. Commit.
 5. Experience and skills. Commit.
 6. Certificates, About, contact, the 404 page, icons and the Open Graph image. Commit.
-7. Compare against `v1.0` to confirm nothing is missing. Run build, lint, accessibility and Lighthouse checks. Fix what fails, then report.
+7. Split in two:
+   - 7A. Ring entrance, production URL, small fixes and README. **Done.**
+   - 7B. Compare against `v1.0` to confirm nothing is missing. Run build, lint, accessibility and Lighthouse checks. Fix what fails, then report.
 
 ## Keep, fix, delete
 **Keep:** all content, both CVs, `i18n/`, `proxy.ts`, `lib/site.ts`, sitemap, robots, metadata and `messages/parity.ts`. Keep the behavior, with new visuals, of the locale switcher (path and hash), copy email (with its error state), mobile menu, skip link, external links and platform logos.
@@ -49,6 +51,7 @@ Approved plan for the redesign on branch `2.0`.
 - Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
+- Approved exception: the ring entrance in the hero. It is the only automatic animation on the site.
 - No sound.
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons.
 
@@ -65,6 +68,14 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
    +------     VerificaMente  6-3  left
  6 | 6  4
 ```
+
+### Ring entrance
+- On first load the four tiles drop one after another and close the ring, in the order above. It takes about one second.
+- Each tile falls fast, sinks a little and settles. It does not bounce.
+- Once per visit (`sessionStorage`). Never when scrolling back up, switching language or reloading.
+- Name, role and buttons are visible and usable from the first frame, and no falling tile covers them. The links are in place from the start, so tiles are clickable while they move.
+- The finished ring is shown with `prefers-reduced-motion`, without JavaScript, or if the page was painted before the script ran (very slow connections).
+- The animation is CSS. A short inline script at the end of the body only marks the ring. Further up it would delay the LCP and shift the layout.
 
 ## Projects
 - Pips are technologies: 6 = TypeScript, 3 = React, 5 = Express, 4 = Zod.

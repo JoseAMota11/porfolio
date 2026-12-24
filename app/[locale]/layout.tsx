@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Footer } from "../../components/Footer";
 import { Navbar } from "../../components/Navbar";
+import { RingEntrance } from "../../components/RingEntrance";
 import { SkipLink } from "../../components/SkipLink";
 import { profile } from "../../data/profile";
 import { routing } from "../../i18n/routing";
@@ -83,6 +84,7 @@ export default async function LocaleLayout({
           <Navbar />
           <main id="main" className="page-main">{children}</main>
           <Footer />
+          <RingEntrance />
         </NextIntlClientProvider>
       </body>
     </html>
