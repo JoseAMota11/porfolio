@@ -31,6 +31,12 @@ export function CopyEmailTile({ email }: CopyEmailTileProps) {
 
   return (
     <div className="play">
+      {/* Decorative: the status below gives the real result. */}
+      {status === "copied" && (
+        <span aria-hidden="true" className="play-win">
+          {t("capicua")}
+        </span>
+      )}
       <div className="play-slot">
         <Tile
           className="play-tile"

@@ -2431,7 +2431,30 @@
 
   /* The tile starts up and to the left of its place, so both can be seen. */
   .play {
+    position: relative;
     container-type: inline-size;
+  }
+
+  /* Called out when the tile is played, in the room it leaves above its place.
+     It comes before the tile, so the tile passes over it. */
+  .play-win {
+    position: absolute;
+    top: 2.5cqi;
+    left: 12cqi;
+    color: var(--color-accent);
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: 12cqi;
+    line-height: 1;
+    white-space: nowrap;
+    transform-origin: left bottom;
+    animation: call-out 260ms var(--ease-settle) 180ms backwards;
+  }
+
+  @keyframes call-out {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
   }
 
   /* The place on the table where the tile goes. */
@@ -2678,6 +2701,7 @@
     .tile-face,
     .tile-turner,
     .play-tile,
+    .play-win,
     .certificate-details,
     .menu-tile {
       transition: none;

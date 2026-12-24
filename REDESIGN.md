@@ -161,6 +161,7 @@ Summary, languages and education. Text only, no tiles: it is the rest after the 
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.
 
 - The tile lies crooked next to its empty place on the table. Copying plays it: it drops into place and turns accent. If the copy fails, it stays out, leaning the other way, and the address can be selected below it.
+- When it drops in, "¡Capicúa!" (the winning tile that fits both ends) is called out in accent, in the room the tile leaves above its place. It is decorative and hidden from screen readers, which get the copied status.
 - The result stays until the tile is pressed again. Nothing moves on a timer.
 - The page closes with "José Mota" whole, from margin to margin, inside the footer. It is decorative and hidden from screen readers.
 
