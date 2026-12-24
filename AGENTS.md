@@ -64,7 +64,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`.
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
-- `lib/site.ts`: resolves the site URL from `NEXT_PUBLIC_SITE_URL`, falling back to `http://localhost:3000`.
+- `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
 - `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es).
 - Home page: one page per locale with sections in this order: Hero, Projects, Experience, Skills, Certifications, About, Contact. Navbar links scroll to the section anchors.
 - Projects: domino tiles, each with its screenshot, description, stack, and links (demo, repo) visible without interaction. No detail pages.
@@ -87,7 +87,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - Table `#1747B5`, tiles `#FFFDF7`, pips `#14213D`, one accent `#FFCB2E`. Lilita One for headings and Figtree for body, loaded with `next/font`.
 - Modern and simple, with personality. Show only relevant information. No decorative filler.
 - Mobile-first and responsive. Layout must tolerate longer Spanish text without breaking.
-- Animations: CSS only, and only in response to user actions. No scroll-driven animations. Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers.
+- Animations: CSS only, and only in response to user actions. The one approved exception is the ring entrance in the hero (see `REDESIGN.md`). No scroll-driven animations. Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers.
 
 ## Quality
 - No `any` in TypeScript.
