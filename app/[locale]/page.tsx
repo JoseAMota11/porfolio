@@ -14,8 +14,8 @@ export default function HomePage() {
         <Projects />
         <Experience />
         <Skills />
+        <Certifications />
         <div className="mx-auto max-w-5xl space-y-16 px-5 py-16">
-          <Certifications />
           <About />
           <Contact />
         </div>

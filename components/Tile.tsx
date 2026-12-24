@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ReactNode } from "react";
 import type { TileEnds } from "../data/types";
 import { TilePips, type EndLabels } from "./TilePips";
 
@@ -13,6 +13,9 @@ type TileBaseProps = {
   caption?: ReactNode;
   // Text on the face of the tile.
   children?: ReactNode;
+  // The other side. Only tiles that can be turned over have one.
+  back?: ReactNode;
+  side?: "up" | "down";
   className?: string;
 };
 
@@ -20,7 +23,7 @@ type TileLinkProps = TileBaseProps &
   Omit<ComponentPropsWithoutRef<"a">, keyof TileBaseProps> & { href: string };
 
 type TileButtonProps = TileBaseProps &
-  Omit<ComponentPropsWithoutRef<"button">, keyof TileBaseProps> & {
+  Omit<ComponentPropsWithRef<"button">, keyof TileBaseProps> & {
     onClick: NonNullable<ComponentPropsWithoutRef<"button">["onClick"]>;
     href?: undefined;
   };
@@ -36,6 +39,8 @@ export function Tile({
   tone = "ivory",
   caption,
   children,
+  back,
+  side = "up",
   className = "",
   ...rest
 }: TileProps) {
@@ -43,13 +48,26 @@ export function Tile({
     className: `tile ${className}`,
     "data-orientation": orientation,
     "data-tone": tone,
+    "data-side": back ? side : undefined,
   };
+  const face = (
+    <span className="tile-face">
+      {ends && <TilePips ends={ends} labels={endLabels} orientation={orientation} />}
+      {children}
+    </span>
+  );
   const content = (
     <>
-      <span className="tile-face">
-        {ends && <TilePips ends={ends} labels={endLabels} orientation={orientation} />}
-        {children}
-      </span>
+      {back ? (
+        <span className="tile-turner">
+          {face}
+          <span aria-hidden="true" className="tile-face tile-back">
+            {back}
+          </span>
+        </span>
+      ) : (
+        face
+      )}
       {caption}
     </>
   );
