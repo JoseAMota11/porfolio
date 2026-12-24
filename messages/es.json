@@ -9,17 +9,13 @@
     "experience": "Experiencia",
     "skills": "Habilidades",
     "certifications": "Certificaciones",
-    "contact": "Contacto",
-    "language": "Idioma"
+    "contact": "Contacto"
   },
   "hero": {
     "availability": "Disponible para nuevas oportunidades",
     "viewProjects": "Ver proyectos",
     "contactMe": "Contáctame",
-    "cardLabel": "Resumen rápido",
-    "cardFocus": "Stack principal",
-    "cardExperience": "Experiencia",
-    "cardExperienceValue": "{years} años en frontend"
+    "yearsOfExperience": "{years} años en frontend"
   },
   "about": {
     "title": "Sobre mí",
@@ -35,7 +31,6 @@
   },
   "experience": {
     "title": "Experiencia",
-    "current": "Actual",
     "present": "Presente"
   },
   "skills": {
@@ -52,15 +47,8 @@
     "allPlatforms": "Todas",
     "allAreas": "Todas las áreas",
     "platformCount": "{platform}: {count, plural, one {# certificado} other {# certificados}}",
-    "seeAll": "Ver los {count}",
-    "showFeatured": "Ver destacados",
-    "featuredStatus": "Mostrando {count, plural, one {# certificado destacado} other {# certificados destacados}}",
     "resultsStatus": "{count, plural, =0 {Ningún certificado} one {# certificado} other {# certificados}}",
     "empty": "Ningún certificado coincide con estos filtros.",
-    "carouselLabel": "Certificados",
-    "slideLabel": "{index} de {total}",
-    "previous": "Certificados anteriores",
-    "next": "Certificados siguientes",
     "openDetails": "Ver detalles: {title}",
     "imageAlt": "Certificado: {title}",
     "viewCredential": "Ver credencial",

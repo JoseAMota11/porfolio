@@ -9,17 +9,13 @@
     "experience": "Experience",
     "skills": "Skills",
     "certifications": "Certifications",
-    "contact": "Contact",
-    "language": "Language"
+    "contact": "Contact"
   },
   "hero": {
     "availability": "Open to new opportunities",
     "viewProjects": "View projects",
     "contactMe": "Contact me",
-    "cardLabel": "Quick snapshot",
-    "cardFocus": "Core stack",
-    "cardExperience": "Experience",
-    "cardExperienceValue": "{years} years in frontend"
+    "yearsOfExperience": "{years} years in frontend"
   },
   "about": {
     "title": "About",
@@ -35,7 +31,6 @@
   },
   "experience": {
     "title": "Experience",
-    "current": "Current",
     "present": "Present"
   },
   "skills": {
@@ -52,15 +47,8 @@
     "allPlatforms": "All",
     "allAreas": "All areas",
     "platformCount": "{platform}: {count, plural, one {# certificate} other {# certificates}}",
-    "seeAll": "See all {count}",
-    "showFeatured": "Show featured",
-    "featuredStatus": "Showing {count, plural, one {# featured certificate} other {# featured certificates}}",
     "resultsStatus": "{count, plural, =0 {No certificates} one {# certificate} other {# certificates}}",
     "empty": "No certificates match these filters.",
-    "carouselLabel": "Certificates",
-    "slideLabel": "{index} of {total}",
-    "previous": "Previous certificates",
-    "next": "Next certificates",
     "openDetails": "View details: {title}",
     "imageAlt": "Certificate: {title}",
     "viewCredential": "View credential",

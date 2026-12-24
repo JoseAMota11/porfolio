@@ -24,32 +24,19 @@ export function LocaleSwitcher({ label }: LocaleSwitcherProps) {
   }
 
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="flex items-center gap-0.5 rounded-lg border-2 border-border-strong bg-surface shadow-[2px_2px_0_var(--border-strong)] lg:p-0.5"
-    >
-      {routing.locales.map((nextLocale) => {
-        const isActive = nextLocale === locale;
-
-        return (
-          <button
-            key={nextLocale}
-            type="button"
-            lang={nextLocale}
-            aria-pressed={isActive}
-            onClick={() => switchTo(nextLocale)}
-            className={[
-              "min-h-11 min-w-11 cursor-pointer rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition-[background-color,color,transform] duration-150 active:scale-95 lg:min-h-0 lg:min-w-0",
-              isActive
-                ? "bg-accent text-background"
-                : "text-muted hover:text-foreground",
-            ].join(" ")}
-          >
-            {nextLocale}
-          </button>
-        );
-      })}
+    <div role="group" aria-label={label} className="flex border">
+      {routing.locales.map((nextLocale) => (
+        <button
+          key={nextLocale}
+          type="button"
+          lang={nextLocale}
+          aria-pressed={nextLocale === locale}
+          onClick={() => switchTo(nextLocale)}
+          className="min-h-11 min-w-11 cursor-pointer uppercase aria-pressed:bg-accent aria-pressed:text-pip"
+        >
+          {nextLocale}
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Container } from "./Container";
 
 export type NavItem = {
   href: string;
@@ -61,7 +60,7 @@ export function MobileNav({
         aria-controls="mobile-nav"
         aria-label={isOpen ? closeLabel : openLabel}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border-2 border-border-strong bg-surface text-foreground shadow-[2px_2px_0_var(--border-strong)] transition-all hover:border-accent hover:text-accent hover:shadow-[3px_3px_0_var(--accent)]"
+        className="flex size-12 cursor-pointer items-center justify-center border"
       >
         <svg
           aria-hidden="true"
@@ -69,58 +68,32 @@ export function MobileNav({
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
-          strokeLinecap="round"
-          className="h-5 w-5"
+          className="size-5"
         >
-          <path
-            d="M4 7h16"
-            className={[
-              "origin-center [transform-box:fill-box] transition-transform duration-200",
-              isOpen ? "translate-y-[5px] rotate-45" : "",
-            ].join(" ")}
-          />
-          <path
-            d="M4 12h16"
-            className={[
-              "transition-opacity duration-150",
-              isOpen ? "opacity-0" : "opacity-100",
-            ].join(" ")}
-          />
-          <path
-            d="M4 17h16"
-            className={[
-              "origin-center [transform-box:fill-box] transition-transform duration-200",
-              isOpen ? "-translate-y-[5px] -rotate-45" : "",
-            ].join(" ")}
-          />
+          <path d={isOpen ? "M5 5l14 14M19 5L5 19" : "M4 7h16M4 12h16M4 17h16"} />
         </svg>
       </button>
 
-      <div
+      <nav
         id="mobile-nav"
-        data-open={isOpen ? "true" : "false"}
-        aria-hidden={!isOpen}
-        inert={!isOpen}
-        className="mobile-nav-panel absolute inset-x-0 top-full border-b-2 border-border bg-background/98 backdrop-blur-md"
+        aria-label={label}
+        hidden={!isOpen}
+        className="absolute inset-x-0 top-full z-40 border-y bg-table px-6 py-3"
       >
-        <Container>
-          <nav aria-label={label}>
-            <ul className="flex flex-col gap-1 py-3">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="block rounded-lg px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-surface hover:text-accent"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </Container>
-      </div>
+        <ul>
+          {items.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="block py-3"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }

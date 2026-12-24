@@ -1,12 +1,9 @@
+import Image from "next/image";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { areas, certifications } from "../data/certifications";
 import type { CertificationArea } from "../data/types";
-import {
-  CertificationsExplorer,
-  type AreaItem,
-  type CertificationItem,
-  type PlatformSummary,
-} from "./CertificationsExplorer";
+import { ExternalLink } from "./ExternalLink";
+import { PlatformLogo } from "./PlatformLogo";
 import { Section } from "./Section";
 
 export async function Certifications() {
@@ -16,74 +13,81 @@ export async function Certifications() {
     getFormatter(),
   ]);
 
-  // Newest first; credential IDs are intentionally left out.
-  const items: CertificationItem[] = [...certifications]
-    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
-    .map((cert) => ({
-      id: cert.id,
-      title: cert.title,
-      issuer: cert.issuer,
-      area: cert.area,
-      dateLabel: format.dateTime(new Date(`${cert.date}-01T00:00:00Z`), {
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }),
-      credentialUrl: cert.credentialUrl,
-      image: cert.image,
-      featured: cert.featured,
-    }));
-
-  const platformCounts = new Map<string, number>();
-  for (const cert of items) {
-    platformCounts.set(cert.issuer, (platformCounts.get(cert.issuer) ?? 0) + 1);
-  }
-  const platforms: PlatformSummary[] = [...platformCounts]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
-  const yearValues = certifications.map((cert) => Number(cert.date.slice(0, 4)));
-  const minYear = Math.min(...yearValues);
-  const maxYear = Math.max(...yearValues);
-  const yearRange = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
-
-  const areaItems: AreaItem[] = (Object.keys(areas) as CertificationArea[]).map(
-    (id) => ({
-      id,
-      label: areas[id].label[locale],
-      shortLabel: areas[id].shortLabel[locale],
-    }),
+  // Newest first; credential IDs are intentionally never rendered.
+  const sorted = [...certifications].sort(
+    (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
   );
+  const areaIds = Object.keys(areas) as CertificationArea[];
 
+  const platformCount = new Set(sorted.map((cert) => cert.issuer)).size;
+  const newestYear = sorted[0].date.slice(0, 4);
+  const oldestYear = sorted[sorted.length - 1].date.slice(0, 4);
   const stats = [
-    { label: t("total"), value: String(items.length) },
-    { label: t("platforms"), value: String(platforms.length) },
-    { label: t("years"), value: yearRange },
+    { label: t("total"), value: sorted.length },
+    { label: t("platforms"), value: platformCount },
+    { label: t("years"), value: `${oldestYear}–${newestYear}` },
   ];
 
   return (
     <Section id="certifications" title={t("title")}>
-      <dl
-        aria-label={t("summaryLabel")}
-        className="reveal-up tactile-card grid grid-cols-3 divide-x-2 divide-border rounded-2xl"
-      >
+      <dl aria-label={t("summaryLabel")} className="flex flex-wrap gap-x-6">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse gap-1 p-4 sm:p-6">
-            <dt className="text-xs font-medium tracking-wide text-muted uppercase sm:text-sm">
-              {stat.label}
-            </dt>
-            <dd className="font-heading text-2xl font-bold text-accent sm:text-4xl">
-              {stat.value}
-            </dd>
+          <div key={stat.label} className="flex gap-2">
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
           </div>
         ))}
       </dl>
 
-      <CertificationsExplorer
-        items={items}
-        platforms={platforms}
-        areas={areaItems}
-      />
+      {areaIds.map((area) => {
+        const headingId = `certifications-${area}-title`;
+
+        return (
+          <div key={area} className="space-y-4">
+            <h3 id={headingId} className="text-xl">
+              {areas[area].label[locale]}
+            </h3>
+            <ul
+              aria-labelledby={headingId}
+              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {sorted
+                .filter((cert) => cert.area === area)
+                .map((cert) => (
+                  <li key={cert.id} className="space-y-1">
+                    <div className="relative aspect-4/3">
+                      <Image
+                        src={cert.image}
+                        alt={t("imageAlt", { title: cert.title })}
+                        fill
+                        sizes="(min-width: 1024px) 310px, (min-width: 640px) 50vw, 100vw"
+                        className="object-contain"
+                      />
+                    </div>
+                    <p>
+                      <ExternalLink href={cert.credentialUrl}>
+                        {cert.title}
+                      </ExternalLink>
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <PlatformLogo platform={cert.issuer} />
+                      {cert.issuer}
+                    </p>
+                    <p>
+                      <time dateTime={cert.date}>
+                        {format.dateTime(new Date(`${cert.date}-01T00:00:00Z`), {
+                          month: "long",
+                          year: "numeric",
+                          timeZone: "UTC",
+                        })}
+                      </time>
+                    </p>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        );
+      })}
     </Section>
   );
 }

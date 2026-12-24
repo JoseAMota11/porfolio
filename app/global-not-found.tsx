@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Figtree, Lilita_One } from "next/font/google";
 import Link from "next/link";
-import { Container } from "../components/Container";
 import messages from "../messages/en.json";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const lilitaOne = Lilita_One({
+  variable: "--font-lilita-one",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,27 +26,13 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${sora.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <main className="flex flex-1 items-center py-24">
-          <Container>
-            <p className="font-heading text-6xl font-bold text-accent sm:text-7xl">
-              {t.code}
-            </p>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              {t.title}
-            </h1>
-            <p className="mt-4 text-lg text-muted">{t.description}</p>
-            <Link
-              href="/en"
-              className="tactile-btn-primary mt-8 inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-bold"
-            >
-              {t.backHome}
-            </Link>
-          </Container>
+    <html lang="en" className={`${figtree.variable} ${lilitaOne.variable}`}>
+      <body>
+        <main className="mx-auto max-w-5xl space-y-4 px-6 py-8">
+          <p>{t.code}</p>
+          <h1 className="text-5xl">{t.title}</h1>
+          <p>{t.description}</p>
+          <Link href="/en">{t.backHome}</Link>
         </main>
       </body>
     </html>

@@ -36,79 +36,16 @@ export default async function Image({ params }: Props) {
       style={{
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
+        justifyContent: "center",
         width: "100%",
         height: "100%",
         padding: "64px",
-        background: "#0a0a0a",
-        color: "#f4f4f0",
+        background: "#1747b5",
+        color: "#fffdf7",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          height: "100%",
-          padding: "56px",
-          background: "#131313",
-          border: "4px solid #c9f24d",
-          borderRadius: "28px",
-          boxShadow: "12px 12px 0 #c9f24d",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: "60px",
-              height: "60px",
-              borderRadius: "14px",
-              background: "#c9f24d",
-              color: "#0a0a0a",
-              fontSize: 28,
-              fontWeight: 800,
-            }}
-          >
-            JM
-          </div>
-          <div
-            style={{
-              display: "flex",
-              padding: "10px 20px",
-              borderRadius: "12px",
-              border: "2px solid #3f3f3c",
-              background: "#1c1c1a",
-              color: "#c9f24d",
-              fontSize: 24,
-              fontWeight: 600,
-            }}
-          >
-            {profile.title[locale]}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 78, fontWeight: 700 }}>
-            {profile.name}
-            <span style={{ color: "#c9f24d" }}>.</span>
-          </div>
-          <div
-            style={{
-              color: "#a8a8a3",
-              fontSize: 32,
-              lineHeight: 1.4,
-              marginTop: 20,
-              maxWidth: 920,
-            }}
-          >
-            {profile.tagline[locale]}
-          </div>
-        </div>
-      </div>
+      <div style={{ fontSize: 88 }}>{profile.name}</div>
+      <div style={{ marginTop: 16, fontSize: 40 }}>{profile.title[locale]}</div>
     </div>,
     size,
   );

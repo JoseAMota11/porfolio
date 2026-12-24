@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Figtree, Lilita_One } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -11,14 +11,15 @@ import { routing } from "../../i18n/routing";
 import { siteUrl } from "../../lib/site";
 import "../globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const lilitaOne = Lilita_One({
+  variable: "--font-lilita-one",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -74,13 +75,13 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${sora.variable} h-full antialiased`}
+      className={`${figtree.variable} ${lilitaOne.variable}`}
     >
-      <body id="top" className="scroll-spy-root min-h-full flex flex-col">
+      <body id="top">
         <NextIntlClientProvider>
           <SkipLink />
           <Navbar />
-          <main id="main" className="flex-1">
+          <main id="main" className="mx-auto max-w-5xl space-y-16 px-6 py-8">
             {children}
           </main>
           <Footer />
