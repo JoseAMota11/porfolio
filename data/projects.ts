@@ -107,8 +107,8 @@ export const projects: Project[] = [
       es: "VerificaMente — Evidencia sobre Salud Mental en Redes",
     },
     description: {
-      en: "Academic prototype that teaches people to check social media claims about anxiety and depression against scientific sources. Each case breaks a piece of content into claims and shows the conclusion, the reasoning, the source, and its limits. The prototype also includes an experimental AI verification pipeline that is not public yet. I was the sole developer.",
-      es: "Prototipo académico que enseña a contrastar con fuentes científicas lo que se dice en redes sobre ansiedad y depresión. Cada caso separa el contenido en afirmaciones y muestra la conclusión, el razonamiento, la fuente y sus límites. El prototipo también incluye un flujo experimental de verificación con IA que todavía no es público. Fui el único desarrollador.",
+      en: "Academic prototype that teaches people to check social media claims about anxiety and depression against scientific sources. Each case breaks a piece of content into claims and shows the conclusion, the reasoning, the source, and its limits. The prototype also includes an experimental AI verification pipeline that is not public yet. I developed it on my own for a group of INTEC students.",
+      es: "Prototipo académico que enseña a contrastar con fuentes científicas lo que se dice en redes sobre ansiedad y depresión. Cada caso separa el contenido en afirmaciones y muestra la conclusión, el razonamiento, la fuente y sus límites. El prototipo también incluye un flujo experimental de verificación con IA que todavía no es público. Lo desarrollé yo solo para un grupo de estudiantes del INTEC.",
     },
     stack: [
       "Next.js",

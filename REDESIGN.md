@@ -70,6 +70,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Order: Forma (3-5) > ReadStack (5-4) > Devengo (4-6) > VerificaMente (6-3).
 - Each number joins two projects that both use it: 5 Forma and ReadStack, 4 ReadStack and Devengo, 6 Devengo and VerificaMente, 3 VerificaMente and Forma.
 - VerificaMente is an academic prototype. Automatic verification is not public, so never present it as available. No medical claims and no implied INTEC endorsement.
+- José developed VerificaMente for a group of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
 - The technology name is printed on each half of the tile.
 - Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
 
