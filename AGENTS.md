@@ -24,8 +24,8 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - When `pnpm lint` or `pnpm build` fails, report only the relevant error lines.
 
 ## Plan and workflow
-- The approved plan is in `REDESIGN.md`.
-- Work on one phase at a time, only the one I name, then stop and wait for my approval.
+- The redesign (2.0) is done and live. `REDESIGN.md` is the reference for its design decisions.
+- Small fixes are made directly on `master`. Do only the one I name, then stop and wait for my approval.
 - Do not touch files outside the scope of the step. If another file needs changes, tell me instead of editing it.
 - Do not change the stack, structure, or conventions in this file.
 - If something is ambiguous, ask before implementing.

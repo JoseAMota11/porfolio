@@ -1,9 +1,9 @@
 # REDESIGN.md: a domino table
 
-Approved plan for the redesign on branch `2.0`.
+Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is still the reference for every design decision.
 
 ## Ground rules
-- Work only on `2.0`. Never touch `master` and never merge.
+- Small fixes are made directly on `master`.
 - The previous version is tagged `v1.0`. No information from it may be lost.
 - Approved exception: the Agency Landing Page project, with its texts and screenshot, was removed on purpose and replaced by VerificaMente. Phase 7 must not report it as missing. React 17 is no longer a featured certificate, but it stays in the full list.
 - Never invent facts, metrics or links.
@@ -52,6 +52,7 @@ Approved plan for the redesign on branch `2.0`.
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
 - Pips only ever mean technologies (Projects) or years (Experience). No other tile has pips.
 - Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
+- The shadow a tile casts is a translucent dark color (`--color-cast-shadow`), never an opaque one: pips and text under it stay visible. On the empty table it gives `#103385`. The cream edge and the dark base of a tile are opaque. Two shadows never add up to a darker patch.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
