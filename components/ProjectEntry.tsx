@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Project } from "../data/types";
 import { ExternalLink } from "./ExternalLink";
 import { ProjectChain, type ChainPlace } from "./ProjectChain";
+import { ProjectShot } from "./ProjectShot";
 
 type ProjectEntryProps = {
   project: Project;
@@ -17,9 +17,6 @@ const WIDE_SIZES: Record<ChainPlace, string> = {
   middle: "(min-width: 90rem) 40.5rem, (min-width: 78rem) calc(74vw - 26rem)",
   last: "(min-width: 90rem) 59rem, (min-width: 78rem) calc(74vw - 7.5rem)",
 };
-
-// Phones crop the screenshot, so the image is wider than the screen.
-const phoneSize = (id: string) => (id === "devengo" ? "235vw" : "200vw");
 
 export async function ProjectEntry({ project, next, place }: ProjectEntryProps) {
   const [locale, t] = await Promise.all([
@@ -50,15 +47,12 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
 
       <div className="project-evidence">
         {project.image && (
-          <div className="project-shot">
-            <Image
-              src={project.image}
-              alt={t("previewAlt", { name })}
-              width={1008}
-              height={630}
-              sizes={`${WIDE_SIZES[place]}, (min-width: 40rem) 100vw, ${phoneSize(project.id)}`}
-            />
-          </div>
+          <ProjectShot
+            image={project.image}
+            phoneImage={project.phoneImage}
+            alt={t("previewAlt", { name })}
+            wideSizes={`${WIDE_SIZES[place]}, (min-width: 40rem) 100vw`}
+          />
         )}
         <ul aria-label={t("stackLabel")} className="project-stack">
           {project.stack.map((technology) => (

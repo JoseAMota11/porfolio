@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { Experience } from "../data/types";
 import { Tile } from "./Tile";
+import { UnbrokenHyphens } from "./UnbrokenHyphens";
 
 type JobEntryProps = {
   job: Experience;
@@ -29,7 +30,9 @@ export async function JobEntry({ job, row, isPastCorner }: JobEntryProps) {
     <li className="job" style={{ "--row": row } as CSSProperties}>
       <div className="job-head">
         <h3>{job.company}</h3>
-        <p className="job-role">{job.role[locale]}</p>
+        <p className="job-role">
+          <UnbrokenHyphens>{job.role[locale]}</UnbrokenHyphens>
+        </p>
         <p className="job-dates">
           <time dateTime={job.start}>{formatMonth(job.start)}</time>
           {" – "}
@@ -45,12 +48,10 @@ export async function JobEntry({ job, row, isPastCorner }: JobEntryProps) {
         className="job-tile"
       >
         <Tile orientation={isDouble ? "horizontal" : "vertical"} ends={job.tile} />
-        {!isDouble && (
-          <p className="job-years">
-            <span>{job.end?.slice(0, 4)}</span>
-            <span>{job.start.slice(0, 4)}</span>
-          </p>
-        )}
+        <p className="job-years">
+          {!isDouble && <span>{job.end?.slice(0, 4)}</span>}
+          <span>{job.start.slice(0, 4)}</span>
+        </p>
       </div>
 
       <div className="job-details">

@@ -114,16 +114,33 @@
     height: var(--header-height);
     background-color: var(--color-table);
     pointer-events: auto;
+
+    /* Off screen: zoomed or fractional phone screens never show a line of
+       content above the bar. */
+    @media (width < 48rem) {
+      box-shadow: 0 -1rem 0 var(--color-table);
+    }
   }
 
   /* Shows the name once the hero name has left the screen, without scripts.
-     The track starts where the hero name ends and clips what is above it. The
-     link rests just above that edge, so it stays hidden until it sticks to the
-     header and the edge scrolls past it. */
+     The track starts where the hero name ends. Its window is as tall as the
+     header and clips the link, which rests just above it: the link stays hidden
+     until it sticks to the header and the window slides up over it.
+     Never clip the track itself: it is as long as the page, and Chromium stops
+     painting the link inside a clip that long on 3x phones. */
   .header-name-track {
     z-index: 1;
     grid-area: 2 / 1 / -1 / -1;
     margin-top: calc(var(--hero-name-size) * var(--hero-name-leading));
+  }
+
+  .header-name-window {
+    position: sticky;
+    top: 0;
+    /* Keeps the negative margin of the link from moving the window with it. */
+    display: flow-root;
+    height: var(--header-height);
+    margin-left: -0.625rem;
     overflow: clip;
   }
 
@@ -135,7 +152,6 @@
     height: var(--header-height);
     align-items: center;
     margin-top: calc(var(--header-height) * -1);
-    margin-left: -0.625rem;
     padding-inline: 0.625rem;
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.1875rem;
@@ -177,6 +193,25 @@
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
     letter-spacing: 0;
+  }
+
+  /* From 1.5 dppx there are enough pixels for those shapes, so names and
+     headings are Lilita One again. */
+  @media (resolution >= 1.5dppx) {
+    .hero-role,
+    .tile-caption,
+    .tile-label,
+    .job-head h3,
+    .job-years,
+    .job-label,
+    .skill-group h3,
+    .skill-board-title,
+    .evidence-text .evidence-name,
+    .certificate-hand .certificate-title {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+      text-rendering: geometricPrecision;
+    }
   }
 
   /* The names on the tiles and the text in the ring grow with the tile, so the
@@ -850,39 +885,29 @@
     }
   }
 
-  /* On phones the whole screenshot would be unreadable, so it is cropped to its
-     most telling part and shown edge to edge. */
   .project-shot {
-    aspect-ratio: 4 / 5;
-    margin-inline: calc(var(--margin) * -1);
+    display: block;
     overflow: clip;
+    border-radius: 0.5rem;
 
     img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 0 0;
-    }
-
-    /* Zooms in on the result card. */
-    #devengo & {
-      aspect-ratio: 1;
-
-      img {
-        object-position: 71.4% 0;
-        transform: scale(1.465);
-        transform-origin: 100% 100%;
-      }
+      height: auto;
     }
   }
 
   .project-stack {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.125rem 1rem;
-    margin-top: 0.875rem;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.25rem;
     font-size: 0.9375rem;
     font-weight: 600;
+
+    @media (width >= 48rem) {
+      gap: 0.125rem 1rem;
+      margin-top: 0.875rem;
+    }
   }
 
   .project-text {
@@ -930,15 +955,8 @@
   }
 
   @media (width >= 40rem) {
-    .project-shot,
-    #devengo .project-shot {
+    .project-shot img {
       aspect-ratio: 1008 / 630;
-      margin-inline: 0;
-      border-radius: 0.5rem;
-
-      img {
-        transform: none;
-      }
     }
 
     .project {
@@ -1172,156 +1190,201 @@
     }
   }
 
-  /* A tile stands for each job. Standing tiles are two units tall and doubles
-     lie across, one unit tall, so in this chain the centers are always 1.5
-     units apart: with rows of that height the tiles touch by themselves. */
+  /* Phones: each job is read whole, with its tile and years next to the name.
+     A standing tile leaves room for the years beside its halves, and a double,
+     laid across, leaves it below. */
   .experience {
-    --tile-unit: 3.75rem;
+    --tile-unit: clamp(2.75rem, 13vw, 3.75rem);
     padding-block: 4rem 5rem;
-
-    @media (width < 23.4375rem) {
-      --tile-unit: 3.5rem;
-    }
-
-    @media (width < 22.5rem) {
-      --tile-unit: 3rem;
-    }
   }
 
   .jobs {
     display: grid;
-    grid-template-columns: calc(var(--tile-unit) * 2.5) minmax(0, 1fr);
-    grid-template-rows: repeat(5, minmax(calc(var(--tile-unit) * 1.5), auto));
-    column-gap: 0.75rem;
-    padding-block: calc(var(--tile-unit) * 0.25);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
   }
 
   .job {
-    display: contents;
+    display: grid;
+    grid-template: auto 1fr auto / calc(var(--tile-unit) * 2.25) minmax(0, 1fr);
+    column-gap: 0.875rem;
   }
 
   .job-head {
-    grid-area: var(--row) / 2;
-    align-self: center;
+    grid-area: 1 / 2;
 
     h3 {
-      font-size: 1.25rem;
-      line-height: 1.1;
-
-      @media (width < 22.5rem) {
-        font-size: 1.125rem;
-      }
+      font-size: 1.5rem;
+      line-height: 1.05;
     }
   }
 
-  .job-role,
-  .job-dates {
-    font-size: 0.875rem;
+  .job-role {
+    margin-top: 0.25rem;
     line-height: 1.25;
-
-    @media (width < 23.4375rem) {
-      font-size: 0.8125rem;
-      line-height: 1.2;
-    }
   }
 
   .job-dates {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
     font-weight: 700;
+    line-height: 1.25;
   }
 
-  /* The chain comes down into the first double, runs along it and goes down
-     again from its other end. That is the corner. */
   .job-tile {
-    position: relative;
-    display: flex;
-    grid-area: var(--row) / 1;
-    align-items: center;
-    align-self: center;
-    width: var(--tile-unit);
-    /* Standing tiles run over the rows above and below. */
-    height: calc(var(--tile-unit) * 1.5);
-
-    &[data-past-corner="true"] {
-      margin-left: var(--tile-unit);
-    }
+    display: grid;
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    grid-template-columns: var(--tile-unit) 1fr;
 
     &[data-double="true"] {
-      width: calc(var(--tile-unit) * 2);
-
-      &[data-past-corner="true"] {
-        margin-left: calc(var(--tile-unit) * 0.5);
-      }
+      grid-template-columns: calc(var(--tile-unit) * 2);
+      grid-template-rows: repeat(2, var(--tile-unit));
     }
   }
 
-  /* The years fill the space the chain leaves free beside each half. */
   .job-years {
-    position: absolute;
-    inset-block: calc(var(--tile-unit) * -0.25);
-    left: 100%;
     display: grid;
-    width: var(--tile-unit);
-    grid-template-rows: 1fr 1fr;
+    grid-auto-rows: 1fr;
     place-items: center;
-    font-size: calc(var(--tile-unit) * 0.38);
+    font-size: calc(var(--tile-unit) * 0.36);
     line-height: 1;
 
-    [data-past-corner="true"] > & {
-      right: 100%;
-      left: auto;
+    [data-double="true"] > & {
+      /* Clear of the body of the tile above. */
+      padding-top: calc(var(--tile-unit) * 0.2);
     }
   }
 
   .job-details {
-    grid-column: 1 / -1;
-    grid-row: calc(var(--row) + 5);
-    margin-top: 1.75rem;
-
-    /* A clear pause between the chain and what was done in each job. */
-    .job:first-child > & {
-      margin-top: 4rem;
-    }
+    display: contents;
 
     ul {
       display: grid;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
+      grid-column: 1 / -1;
+      gap: 0.625rem;
+      margin-top: 1.25rem;
     }
   }
 
   .job-label {
+    display: none;
     font-size: 1.0625rem;
   }
 
   .job-place {
+    grid-area: 2 / 2;
+    margin-top: 0.125rem;
     font-size: 0.9375rem;
+    line-height: 1.3;
   }
 
+  /* A tile stands for each job. Standing tiles are two units tall and doubles
+     lie across, one unit tall, so in this chain the centers are always 1.5
+     units apart: with rows of that height the tiles touch by themselves. */
   @media (width >= 48rem) {
     .experience {
       --tile-unit: 5.5rem;
     }
 
     .jobs {
-      column-gap: 2.5rem;
+      grid-template-columns: calc(var(--tile-unit) * 2.5) minmax(0, 1fr);
+      grid-template-rows: repeat(5, minmax(calc(var(--tile-unit) * 1.5), auto));
+      gap: 0 2.5rem;
+      padding-block: calc(var(--tile-unit) * 0.25);
     }
 
-    .job-head h3 {
-      font-size: 2rem;
+    .job {
+      display: contents;
+      column-gap: normal;
+    }
+
+    .job-head {
+      grid-area: var(--row) / 2;
+      align-self: center;
+
+      h3 {
+        font-size: 2rem;
+        line-height: 1.1;
+      }
     }
 
     .job-role,
     .job-dates {
+      margin-top: 0;
       font-size: 1.125rem;
+    }
+
+    /* The chain comes down into the first double, runs along it and goes down
+       again from its other end. That is the corner. */
+    .job-tile {
+      position: relative;
+      display: flex;
+      grid-area: var(--row) / 1;
+      align-items: center;
+      align-self: center;
+      width: var(--tile-unit);
+      /* Standing tiles run over the rows above and below. */
+      height: calc(var(--tile-unit) * 1.5);
+
+      &[data-past-corner="true"] {
+        margin-left: var(--tile-unit);
+      }
+
+      &[data-double="true"] {
+        width: calc(var(--tile-unit) * 2);
+
+        &[data-past-corner="true"] {
+          margin-left: calc(var(--tile-unit) * 0.5);
+        }
+
+        /* Nothing is free beside a double, and its dates are in the row. */
+        > .job-years {
+          display: none;
+        }
+      }
+    }
+
+    /* The years fill the space the chain leaves free beside each half. */
+    .job-years {
+      position: absolute;
+      inset-block: calc(var(--tile-unit) * -0.25);
+      left: 100%;
+      width: var(--tile-unit);
+      grid-template-rows: 1fr 1fr;
+      font-size: calc(var(--tile-unit) * 0.38);
+
+      [data-past-corner="true"] > & {
+        right: 100%;
+        left: auto;
+      }
+    }
+
+    .job-label {
+      display: block;
+    }
+
+    .job-place {
+      margin-top: 0;
+      line-height: inherit;
     }
 
     .job-details {
       display: grid;
+      grid-column: 1 / -1;
+      grid-row: calc(var(--row) + 5);
       grid-template-columns: subgrid;
       margin-top: 2.5rem;
 
+      /* A clear pause between the chain and what was done in each job. */
+      .job:first-child > & {
+        margin-top: 4rem;
+      }
+
       ul {
         grid-column: 2;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
       }
 
       .job-label {

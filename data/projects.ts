@@ -39,6 +39,7 @@ export const projects: Project[] = [
     websiteUrl: "https://forma-app.ai.studio",
     repoUrl: "https://github.com/JoseAMota11/forma",
     image: "/projects/forma.webp",
+    phoneImage: "/projects/forma-phone.webp",
   },
   {
     id: "readstack",
@@ -97,6 +98,7 @@ export const projects: Project[] = [
     websiteUrl: "https://devengo-sigma.vercel.app/",
     repoUrl: "https://github.com/JoseAMota11/devengo",
     image: "/projects/devengo.webp",
+    phoneImage: "/projects/devengo-phone.webp",
   },
   {
     id: "verificamente",
@@ -123,5 +125,6 @@ export const projects: Project[] = [
     websiteUrl: "https://verificamente.amplify.app/",
     repoUrl: "https://github.com/JoseAMota11/verificamente",
     image: "/projects/verificamente.webp",
+    phoneImage: "/projects/verificamente-phone.webp",
   },
 ];
