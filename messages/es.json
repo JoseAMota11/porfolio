@@ -114,7 +114,9 @@
   },
   "footer": {
     "rights": "© {year} {name}. Todos los derechos reservados.",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "knockOver": "Tumbar las fichas de {name}",
+    "standUp": "Levantar las fichas de {name}"
   },
   "notFound": {
     "metaTitle": "Página no encontrada (404)",

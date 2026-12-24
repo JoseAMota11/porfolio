@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
+import { ClosingName } from "./ClosingName";
 
 async function getYear() {
   "use cache";
@@ -18,9 +19,7 @@ export async function Footer() {
         </a>
       </div>
       {/* The hero splits the name around the ring. The page ends with it whole. */}
-      <p aria-hidden="true" className="closing-name">
-        <span>{profile.name}</span>
-      </p>
+      <ClosingName name={profile.name} />
     </footer>
   );
 }

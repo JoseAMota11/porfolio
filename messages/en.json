@@ -114,7 +114,9 @@
   },
   "footer": {
     "rights": "© {year} {name}. All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "knockOver": "Knock over the {name} tiles",
+    "standUp": "Stand the {name} tiles back up"
   },
   "notFound": {
     "metaTitle": "Page not found (404)",

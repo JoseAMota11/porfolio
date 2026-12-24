@@ -2533,27 +2533,79 @@
     grid-area: 4 / 1;
   }
 
-  /* As large as it fits between the page margins, on any screen. */
+  /* Standing tiles, one per letter, from margin to margin on any screen. The
+     last one falls past the margin and the edge of the screen cuts it off. */
   .closing-name {
     container-type: inline-size;
-    padding: 2.25rem 1.25rem 1.25rem;
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-    line-height: 1;
-    white-space: nowrap;
-    /* Its line box is taller than its letters and covers the link above. */
-    pointer-events: none;
+    padding: 1.5rem 1.25rem 2rem;
+    overflow-x: clip;
 
     @media (width >= 48rem) {
-      padding: 1.5rem 2.5rem 2.5rem;
+      padding: 1.5rem 2.5rem 3rem;
     }
 
-    span {
+    button {
+      /* 8 tiles, 6 gaps of 0.22 and one of 0.6 between the words. The angles in
+         ClosingName depend on these numbers. */
+      --tile: calc(100cqi / 9.92);
       display: block;
-      width: max-content;
-      /* The width of its letters, edge to edge, is 4.378em. */
-      margin-left: -0.007em;
-      font-size: 22.84cqi;
-      text-box: trim-both cap alphabetic;
+      width: 100%;
+      /* A tile is taller while it turns on its corner. Below, its body. */
+      padding-block: calc(var(--tile) * 0.32) calc(var(--tile) * 0.16);
+      border-radius: calc(var(--tile) * 0.13);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* One shadow for the whole row, so it is not darker where tiles meet. */
+  .closing-row {
+    display: flex;
+    gap: calc(var(--tile) * 0.22);
+    filter: drop-shadow(0 calc(var(--tile) * 0.06) 0 var(--color-cast-shadow));
+  }
+
+  /* The body is a filter outside the part that turns, so it always points down. */
+  .closing-tile {
+    flex: none;
+    width: var(--tile);
+    filter: drop-shadow(0 calc(var(--tile) * 0.05) 0 var(--color-tile-side))
+      drop-shadow(0 calc(var(--tile) * 0.03) 0 var(--color-pip));
+
+    &[data-starts-word] {
+      margin-left: calc(var(--tile) * 0.38);
+    }
+
+    > span {
+      display: grid;
+      height: calc(var(--tile) * 1.5);
+      place-items: center;
+      border-radius: calc(var(--tile) * 0.13);
+      background-color: var(--color-tile);
+      box-shadow: inset 0 0 0 1px var(--color-tile-side);
+      color: var(--color-pip);
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: calc(var(--tile) * 0.95);
+      line-height: 1;
+      transform-origin: right bottom;
+      /* Standing up: the last one to fall is the first one up. */
+      transition: rotate 320ms var(--ease-settle)
+        calc((var(--count) - 1 - var(--order)) * 45ms);
+    }
+
+    /* A nudge, before the push. */
+    @media (hover: hover) {
+      [data-fallen="false"]:hover &:first-child > span {
+        rotate: 5deg;
+        transition: rotate 160ms var(--ease-snap);
+      }
+    }
+
+    /* Slow to tip over, faster as it falls. */
+    [data-fallen="true"] & > span {
+      rotate: var(--lean);
+      transition: rotate 420ms cubic-bezier(0.5, 0, 0.85, 0.7)
+        calc(var(--order) * 60ms);
     }
   }
 
@@ -2702,9 +2754,10 @@
     .tile-turner,
     .play-tile,
     .play-win,
+    .closing-tile > span,
     .certificate-details,
     .menu-tile {
-      transition: none;
+      transition: none !important;
       animation: none !important;
     }
   }

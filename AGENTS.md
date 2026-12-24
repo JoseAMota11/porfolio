@@ -92,7 +92,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 
 ## Quality
 - No `any` in TypeScript.
-- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
+- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, `ClosingName`, and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
 - Accessibility: skip link, semantic landmarks, one `h1`, ordered headings, `alt` on images, keyboard navigation, visible focus, WCAG AA contrast, translated `aria-label`s.
 - SEO: per-page metadata, Open Graph, `sitemap` and `robots` covering both locales.
 - Use `next/image` and `next/font`.

@@ -163,7 +163,7 @@ A blank tile, with no pips, copies the email, with copied and error states. The 
 - The tile lies crooked next to its empty place on the table. Copying plays it: it drops into place and turns accent. If the copy fails, it stays out, leaning the other way, and the address can be selected below it.
 - When it drops in, "¡Capicúa!" (the winning tile that fits both ends) is called out in accent, in the room the tile leaves above its place. It is decorative and hidden from screen readers, which get the copied status.
 - The result stays until the tile is pressed again. Nothing moves on a timer.
-- The page closes with "José Mota" whole, from margin to margin, inside the footer. It is decorative and hidden from screen readers.
+- The page closes with "José Mota" whole, from margin to margin, inside the footer: one standing tile per letter, with no pips. The row is a single button. Pressing it knocks the tiles over in a chain, each one resting on the next, and the edge of the screen cuts the last one off. Pressing it again stands them up. The letters are hidden from screen readers and the button says what it does.
 
 ## 404, icons and Open Graph
 - The 404 follows the locale that `proxy.ts` puts in the request, so it is rendered per request. Its last tile is cut by the right edge of the screen.
