@@ -25,10 +25,11 @@ export async function ProjectChain({ project, next, place }: ProjectChainProps) 
 
   return (
     <>
-      {/* Small screens: the tile, and the next one running off the screen. */}
-      <div className="chain-strip">
+      {/* Small screens: the tile, and the next one running off the screen.
+          ChainEntrance adds attributes to both chains before React hydrates. */}
+      <div className="chain-strip" suppressHydrationWarning>
         <Tile {...face(project.tile)} />
-        <div aria-hidden="true">
+        <div aria-hidden="true" className="chain-next">
           <Tile
             {...face(next.tile)}
             caption={<span className="tile-caption">{next.shortName}</span>}
@@ -38,7 +39,7 @@ export async function ProjectChain({ project, next, place }: ProjectChainProps) 
 
       {/* Large screens: one chain that goes down the page. It enters from the
           left, turns down, and turns back to the left to meet the first tile. */}
-      <div className="chain-run">
+      <div className="chain-run" suppressHydrationWarning>
         {place === "last" && (
           <Tile
             href={`#${next.id}`}

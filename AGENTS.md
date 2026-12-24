@@ -88,7 +88,7 @@ Personal portfolio of a frontend developer (React, Next.js, TypeScript) who is j
 - Table `#1747B5`, tiles `#FFFDF7`, pips `#14213D`, one accent `#FFCB2E`. Lilita One for headings and Figtree for body, loaded with `next/font`.
 - Modern and simple, with personality. Show only relevant information. No decorative filler.
 - Mobile-first and responsive. Layout must tolerate longer Spanish text without breaking.
-- Animations: CSS only, and only in response to user actions. The one approved exception is the ring entrance in the hero (see `REDESIGN.md`). No scroll-driven animations. Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers.
+- Animations: CSS only, and only in response to user actions. There are two approved exceptions (see `REDESIGN.md`): the ring entrance in the hero, and the projects chain, played as the visitor scrolls. No other section animates on scroll. Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers, except the small one in `ChainEntrance`.
 
 ## Quality
 - No `any` in TypeScript.
@@ -104,7 +104,8 @@ REDESIGN.md and mention the conflict in one line.
 - frontend-design: use for execution and critique in phases 4-6. Do not
   change the approved concept, palette, fonts or layout because of it.
 - emil-design-eng: use only for tile motion and interaction in phases 4-6.
-  CSS only, no new dependencies, motion only on user action.
+  CSS only, no new dependencies, motion only on user action, with the
+  two exceptions listed under Design.
 - vercel-react-best-practices: use for code and performance.
 - web-design-guidelines: use only for the phase 7 audit. Report findings
   that would change the visual direction instead of applying them.

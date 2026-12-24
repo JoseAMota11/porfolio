@@ -53,7 +53,7 @@ Approved plan for the redesign on branch `2.0`.
 - Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
-- Approved exception: the ring entrance in the hero. It is the only automatic animation on the site.
+- Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
 - No sound.
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons.
 
@@ -87,6 +87,16 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - José developed VerificaMente for a group of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
 - The technology name is printed on each half of the tile.
 - Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
+
+### Playing the chain
+- As the place of each tile enters the screen, the tile is played: it comes from a short distance, lands touching the previous one and settles. Same weight as the ring entrance, 400 ms, no bouncing.
+- Order: Forma, ReadStack, Devengo, VerificaMente, and the repeated Forma tile closes the chain. That last one hits a little harder: it pushes the tile it touches, and both settle together.
+- On mobile and tablet, the next tile slides in from the edge of the screen and joins the tile of the current project.
+- Only tiles move. Titles, text, screenshots and buttons are always visible, and no moving tile covers them.
+- It is not tied to the scroll position: once started, a tile finishes on its own.
+- Once per visit (`sessionStorage`), and never when scrolling back up. Tiles already passed by a fast scroll, an anchor link, a reload or a language switch are simply in place.
+- The finished chain is shown with `prefers-reduced-motion`, without JavaScript, or if the page was painted before the script ran. A tile that was already painted is never hidden.
+- The animation is CSS. A short inline script marks the tiles, with one small `IntersectionObserver`, the only one allowed on the site.
 
 ## Experience
 - Pips are years: the last digit of the end year and of the start year. Most recent job first:

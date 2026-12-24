@@ -3,6 +3,7 @@ import { Figtree, Lilita_One } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { ChainEntrance } from "../../components/ChainEntrance";
 import { Footer } from "../../components/Footer";
 import { Navbar } from "../../components/Navbar";
 import { RingEntrance } from "../../components/RingEntrance";
@@ -85,6 +86,7 @@ export default async function LocaleLayout({
           <main id="main" className="page-main">{children}</main>
           <Footer />
           <RingEntrance />
+          <ChainEntrance />
         </NextIntlClientProvider>
       </body>
     </html>

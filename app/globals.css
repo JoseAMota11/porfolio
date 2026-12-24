@@ -417,9 +417,10 @@
     }
   }
 
-  /* The only motion on the site that nobody asked for: on the first load of a
-     visit the tiles drop one after another and close the ring, in about a
-     second. Only the faces move, so the links are in place from the start. */
+  /* One of the two motions on the site that nobody asked for, with the projects
+     chain: on the first load of a visit the tiles drop one after another and
+     close the ring, in about a second. Only the faces move, so the links are in
+     place from the start. */
   @media (prefers-reduced-motion: no-preference) {
     .ring-loop[data-entrance] {
       .tile-face,
@@ -965,6 +966,107 @@
 
   .chain-run {
     display: none;
+  }
+
+  /* Once per visit the chain is played as the visitor gets to it: each tile
+     comes from a short distance, lands against the previous one and settles.
+     Only the faces move, and never over a text or a screenshot. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :is(.chain-run, .chain-next) .tile-face {
+      /* Where the tile comes from, and its edge that touches the chain. */
+      --from: 0 calc(var(--tile-unit) * 0.2);
+      --turn: 0ms;
+      transform-origin: var(--contact, top);
+
+      [data-place="first"] & {
+        --from: 0 calc(var(--tile-unit) * -0.12);
+        --contact: center;
+      }
+
+      [data-place="last"] & {
+        --from: calc(var(--tile-unit) * -0.15) calc(var(--tile-unit) * 0.07);
+        --contact: top right;
+      }
+
+      /* From beyond the edge of the screen. */
+      .chain-strip & {
+        --from: calc(var(--tile-unit) * 1.6) 0;
+        --contact: left;
+      }
+
+      [data-chain="waiting"] & {
+        opacity: 0;
+      }
+
+      [data-chain="playing"] & {
+        animation: tile-play 400ms calc(var(--wait) + var(--turn)) backwards;
+      }
+    }
+
+    /* The tile that closes the chain hits harder: it pushes the one it touches,
+       and both settle together. On large screens its text is close by, so it
+       comes from nearer and without the lift. */
+    [data-place="last"] .chain-run[data-chain="playing"] {
+      .tile:first-child .tile-face {
+        --from: calc(var(--tile-unit) * -0.07) calc(var(--tile-unit) * 0.07);
+        --contact: right;
+        --lift: 1;
+        --push: calc(var(--tile-unit) * 0.04);
+        --settle: 1;
+        --turn: 320ms;
+      }
+
+      .tile:last-child .tile-face {
+        animation:
+          tile-play 400ms var(--wait) backwards,
+          tile-give 400ms calc(var(--wait) + 320ms);
+      }
+    }
+
+    [data-place="last"] .chain-strip[data-chain="playing"] {
+      .chain-next .tile-face {
+        --push: calc(var(--tile-unit) * -0.04);
+        --settle: 1;
+      }
+
+      > .tile .tile-face {
+        transform-origin: left;
+        animation: tile-give 400ms var(--wait);
+      }
+    }
+  }
+
+  @keyframes tile-play {
+    0% {
+      opacity: 0;
+      translate: var(--from);
+      rotate: -1.5deg;
+      scale: var(--lift, 1.04);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55);
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    55% {
+      translate: var(--push, 0);
+      rotate: 0deg;
+      scale: var(--settle, 0.985);
+      animation-timing-function: var(--ease-snap);
+    }
+  }
+
+  @keyframes tile-give {
+    0%,
+    50% {
+      scale: 1;
+    }
+
+    55% {
+      scale: 0.98 1;
+      animation-timing-function: var(--ease-snap);
+    }
   }
 
   /* The four tiles touch, so they form one chain down the right side. A middle
