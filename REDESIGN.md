@@ -45,7 +45,8 @@ Approved plan for the redesign on branch `2.0`.
 | Accent | `#FFCB2E` | Primary action, selection, focus on the table |
 
 - Headings: Lilita One. Body: Figtree. Both through `next/font`.
-- Text rendered at 24 px or below is never Lilita One: its i and l lose their shapes on 1x screens. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it passes 24 px. The only exception is the header name.
+- On screens below 1.5 dppx, text rendered at 24 px or below is never Lilita One: its i and l lose their shapes. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it passes 24 px. The only exception is the header name.
+- From 1.5 dppx, at any width, names and headings are Lilita One at any size where they read clearly: role, project and company names, years, technologies on the tiles, skill groups and featured certificates. Buttons, hints and the small certificate tiles stay in Figtree.
 - Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
 - Never use accent on a tile (1.49) or pip on the table (1.98).
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
@@ -87,6 +88,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - José developed VerificaMente for a group of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
 - The technology name is printed on each half of the tile.
 - Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
+- Screenshots are always whole, inside the margins and with the same corner radius. Phones (below 640 px) get their own capture of the demo, taken at 390x488, 3x, in light mode, and download only that one. A project without a phone capture shows its wide one, whole.
 
 ### Playing the chain
 - As the place of each tile enters the screen, the tile is played: it comes from a short distance, lands touching the previous one and settles. Same weight as the ring entrance, 400 ms, no bouncing.
@@ -114,6 +116,7 @@ Name, role, tagline, and the actions "View projects", CV and contact. Next to th
 - Doubles are laid crosswise, as on a real table.
 - Between Banco Ademi (from January 2025) and K3D (until December 2024) the numbers do not match, but the jobs were back to back. The chain turns a corner there: no gap, no break, no label.
 - Full dates, role, company, location, mode and highlights are always visible.
+- On phones (below 768 px) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place, with the highlights below. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
 
 ## Skills
 - Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.

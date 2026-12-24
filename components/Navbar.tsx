@@ -21,9 +21,11 @@ export async function Navbar() {
   return (
     <header className="page-header">
       <div className="header-name-track page-width">
-        <a href="#top" className="header-name">
-          {profile.name}
-        </a>
+        <div className="header-name-window">
+          <a href="#top" className="header-name">
+            {profile.name}
+          </a>
+        </div>
       </div>
 
       <div className="header-bar">

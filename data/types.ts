@@ -28,6 +28,8 @@ export type Project = {
   websiteUrl: string;
   repoUrl: string;
   image?: string;
+  // Phones show this one instead: the demo at 390x488, 3x.
+  phoneImage?: string;
 };
 
 // Ids of the projects, jobs and certificates that use the skill in `data/`.
