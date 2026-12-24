@@ -1,19 +1,21 @@
 import type { Pips, TileEnds } from "../data/types";
 
 export type Tiles = Record<string, TileEnds>;
-// Tile ids of each side of the table, in turn order. The first one opens.
+// Tile ids of each side of the table, in turn order. The visitor is the first.
 export type Hands = readonly (readonly string[])[];
 // The chain grows from the opening tile in two directions.
 type Arm = "right" | "left";
 export type Move = { id: string; seat: number; arm: Arm };
 
+export const VISITOR = 0;
+
 export type Game = {
   // Every tile on the table, in the order it was played.
   moves: readonly Move[];
-  // The side that plays next. Null when nobody can.
-  seat: number | null;
-  // Sides that had no tile to play before the current one.
-  passed: readonly number[];
+  // What happened since the visitor's last tile, that one included. A side with
+  // nothing to play passes: null.
+  round: readonly { seat: number; id: string | null }[];
+  isOver: boolean;
 };
 
 const otherEnd = ([first, second]: TileEnds, end: Pips) => (first === end ? second : first);
@@ -43,47 +45,84 @@ function findArm(tiles: Tiles, moves: readonly Move[], id: string, opening: stri
 }
 
 /** The highest double opens, as in a real game. */
-function findOpening(tiles: Tiles) {
+export function findOpening(tiles: Tiles) {
   return Object.keys(tiles)
     .filter((id) => isDouble(tiles[id]))
     .reduce((highest, id) => (tiles[id][0] > tiles[highest][0] ? id : highest));
 }
 
-export function canPlay(tiles: Tiles, game: Game, id: string) {
-  return findArm(tiles, game.moves, id, findOpening(tiles)) !== null;
+export function canPlay(tiles: Tiles, moves: readonly Move[], id: string) {
+  return findArm(tiles, moves, id, findOpening(tiles)) !== null;
 }
 
-/** The turn goes around the table and skips the sides that have nothing to play. */
-function passTurn(tiles: Tiles, hands: Hands, moves: readonly Move[], from: number): Game {
-  const played = new Set(moves.map(({ id }) => id));
-  const passed: number[] = [];
-
-  for (let step = 0; step < hands.length; step += 1) {
-    const seat = (from + step) % hands.length;
-    const left = hands[seat].filter((id) => !played.has(id));
-    if (left.some((id) => canPlay(tiles, { moves, seat, passed }, id))) return { moves, seat, passed };
-    if (left.length > 0) passed.push(seat);
-  }
-  return { moves, seat: null, passed: [] };
+/** The tiles that a side has not played yet. */
+export function tilesLeft(hands: Hands, moves: readonly Move[], seat: number) {
+  return hands[seat].filter((id) => !moves.some((move) => move.id === id));
 }
 
-export function startGame(tiles: Tiles, hands: Hands): Game {
-  const seat = hands.findIndex((hand) => hand.includes(findOpening(tiles)));
-  return { moves: [], seat, passed: [] };
+/** Doubles first, since they are the hardest to place, then the most pips. */
+function rivalScore([first, second]: TileEnds) {
+  return (first === second ? 100 : 0) + first + second;
 }
 
+function chooseTile(tiles: Tiles, playable: readonly string[]) {
+  return playable.reduce((best, id) =>
+    rivalScore(tiles[id]) > rivalScore(tiles[best]) ? id : best,
+  );
+}
+
+export const startGame = (): Game => ({ moves: [], round: [], isOver: false });
+
+/** Plays a tile of the visitor, and the answers of the table until their next turn. */
 export function play(tiles: Tiles, hands: Hands, game: Game, id: string): Game {
-  const arm = findArm(tiles, game.moves, id, findOpening(tiles));
-  if (game.seat === null || arm === null || !hands[game.seat].includes(id)) return game;
+  const opening = findOpening(tiles);
+  const moves = [...game.moves];
+  const round: Game["round"][number][] = [];
 
-  return passTurn(tiles, hands, [...game.moves, { id, seat: game.seat, arm }], game.seat + 1);
+  function place(seat: number, tile: string) {
+    const arm = findArm(tiles, moves, tile, opening);
+    if (arm === null) return false;
+    moves.push({ id: tile, seat, arm });
+    round.push({ seat, id: tile });
+    return true;
+  }
+
+  if (game.isOver || !tilesLeft(hands, moves, VISITOR).includes(id) || !place(VISITOR, id)) {
+    return game;
+  }
+
+  let passes = 0;
+  // The first side without tiles wins. If nobody can play, the game is blocked.
+  for (let seat = VISITOR; passes < hands.length; ) {
+    if (tilesLeft(hands, moves, seat).length === 0) return { moves, round, isOver: true };
+
+    seat = (seat + 1) % hands.length;
+    const playable = tilesLeft(hands, moves, seat).filter((tile) => canPlay(tiles, moves, tile));
+    if (playable.length === 0) {
+      passes += 1;
+      round.push({ seat, id: null });
+    } else if (seat === VISITOR) {
+      return { moves, round, isOver: false };
+    } else {
+      passes = 0;
+      place(seat, chooseTile(tiles, playable));
+    }
+  }
+  return { moves, round, isOver: true };
 }
 
-/** The tile that a played one touches. Null for the opening tile. */
-export function findNeighbor(moves: readonly Move[], index: number): Move | null {
-  if (index === 0) return null;
-  const { arm } = moves[index];
-  return moves.slice(1, index).findLast((move) => move.arm === arm) ?? moves[0];
+/** The game as it was after some turns of its last round. */
+export function rewindRound(game: Game, turns: number): Game {
+  const round = game.round.slice(0, turns);
+  const pending = game.round.slice(turns).filter(({ id }) => id !== null).length;
+  if (round.length === game.round.length) return game;
+  return { moves: game.moves.slice(0, game.moves.length - pending), round, isOver: false };
+}
+
+/** The side that ran out of tiles. Null while there is none. */
+export function findWinner(hands: Hands, moves: readonly Move[]): number | null {
+  const seat = hands.findIndex((_, index) => tilesLeft(hands, moves, index).length === 0);
+  return seat === -1 ? null : seat;
 }
 
 /** The chain from one end to the other, as positions in the moves. */

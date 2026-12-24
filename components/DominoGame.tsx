@@ -1,48 +1,66 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { experience } from "../data/experience";
 import { projects } from "../data/projects";
 import { skills } from "../data/skills";
-import { jobTiles, tableTechnologies } from "../data/table";
+import { deals, tableTechnologies, tileId, tilesBySource } from "../data/table";
 import { DominoTable, type GamePiece } from "./DominoTable";
 import { FeltArt } from "./FeltArt";
+import { TableFrame } from "./TableFrame";
 
-// A technology that `data/skills.ts` does not back with the job breaks the build.
-function getJobTile(id: string) {
-  const tile = jobTiles[id];
-  if (!tile) throw new Error(`Missing tile in data/table.ts: ${id}`);
+const SET_SIZE = 28;
+const HAND_SIZE = 7;
+const OPENING = "6-6";
 
-  for (const end of tile) {
-    const isBacked = skills
+const names: Record<string, string> = Object.fromEntries([
+  ...projects.map(({ id, shortName }) => [id, shortName]),
+  ...experience.map(({ id, company }) => [id, company]),
+]);
+
+// `React` in a stack is `React.js` in the skills.
+const isSame = (a: string, b: string) => a.replace(".js", "") === b.replace(".js", "");
+
+function isBacked(source: string, technology: string) {
+  return (
+    projects.some(({ id, stack }) => id === source && stack.some((name) => isSame(name, technology))) ||
+    skills
       .flatMap(({ items }) => items)
       .some(
         ({ name, evidence }) =>
-          name.replace(".js", "") === tableTechnologies[end].replace(".js", "") &&
-          evidence?.jobs?.includes(id),
-      );
-    if (!isBacked) throw new Error(`${id} is not evidence of ${tableTechnologies[end]}`);
+          isSame(name, technology) &&
+          (evidence?.projects?.includes(source) || evidence?.jobs?.includes(source)),
+      )
+  );
+}
+
+// A technology that `data/` does not back, or an incomplete deal, breaks the build.
+function getPieces(): GamePiece[] {
+  const pieces = Object.entries(tilesBySource).flatMap(([source, tiles]) =>
+    tiles.map((ends) => {
+      const missing = ends.find((end) => !isBacked(source, tableTechnologies[end]));
+      if (missing !== undefined) {
+        throw new Error(`${source} is not evidence of ${tableTechnologies[missing]}`);
+      }
+      return { id: tileId(ends), source, name: names[source], ends };
+    }),
+  );
+
+  const set = new Set(pieces.map(({ id }) => id));
+  if (pieces.length !== SET_SIZE || set.size !== SET_SIZE) {
+    throw new Error("data/table.ts must have the 28 tiles, once each");
   }
-  return tile;
+  deals.forEach((hands, index) => {
+    const isComplete =
+      new Set(hands.flat().filter((id) => set.has(id))).size === SET_SIZE &&
+      hands.every((hand) => hand.length === HAND_SIZE) &&
+      hands[0].includes(OPENING);
+    if (!isComplete) throw new Error(`Deal ${index} in data/table.ts is not complete`);
+  });
+  return pieces;
 }
 
 export async function DominoGame() {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("table")]);
-
-  const pieces: GamePiece[] = [
-    ...projects.map(({ id, shortName, name, tile }) => ({
-      id,
-      kind: "project" as const,
-      name: shortName,
-      about: name[locale].split(" — ")[1] ?? "",
-      ends: tile,
-    })),
-    ...experience.map(({ id, company, role }) => ({
-      id,
-      kind: "job" as const,
-      name: company,
-      about: role[locale],
-      ends: getJobTile(id),
-    })),
-  ];
+  const t = await getTranslations("table");
+  const pieces = getPieces();
 
   return (
     <section id="game" aria-labelledby="game-title" className="game page-width">
@@ -50,7 +68,7 @@ export async function DominoGame() {
         <h2 id="game-title">{t("title")}</h2>
         <p>{t("intro", { count: pieces.length })}</p>
       </div>
-      <DominoTable pieces={pieces} feltArt={<FeltArt />} />
+      <DominoTable pieces={pieces} frame={<TableFrame />} feltArt={<FeltArt />} />
     </section>
   );
 }

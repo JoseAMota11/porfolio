@@ -1,62 +1,131 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
-import { hands, tableTechnologies } from "../data/table";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { deals, tableTechnologies } from "../data/table";
 import type { TileEnds } from "../data/types";
-import { canPlay, findNeighbor, openEnd, play, readChain, sharedEnd, startGame, type Tiles } from "../lib/domino";
+import {
+  canPlay,
+  findWinner,
+  openEnd,
+  play,
+  readChain,
+  rewindRound,
+  sharedEnd,
+  startGame,
+  tilesLeft,
+  VISITOR,
+  type Tiles,
+} from "../lib/domino";
 import { TableBoard } from "./TableBoard";
 import { Tile } from "./Tile";
 
 export type GamePiece = {
   id: string;
-  kind: "project" | "job";
+  // Project or job that used both technologies, and its anchor on the page.
+  source: string;
   name: string;
-  // Subtitle of the project or role in the job.
-  about: string;
   ends: TileEnds;
 };
 
 type DominoTableProps = {
   pieces: GamePiece[];
-  // Drawn on the server, so it stays out of the client bundle.
+  // Both drawn on the server, so they stay out of the client bundle.
+  frame: ReactNode;
   feltArt: ReactNode;
 };
 
-const SIDES = ["bottom", "right", "top", "left"] as const;
+// Long enough for a tile to land before the next side plays. A pass has none.
+const TILE_MS = 650;
+const PASS_MS = 350;
 
-export function DominoTable({ pieces, feltArt }: DominoTableProps) {
+const SIDES = ["visitor", "right", "far", "left"] as const;
+
+function describeEnds([first, second]: TileEnds) {
+  return first === second
+    ? `${tableTechnologies[first]} ×2`
+    : `${tableTechnologies[first]} + ${tableTechnologies[second]}`;
+}
+
+export function DominoTable({ pieces, frame, feltArt }: DominoTableProps) {
   const t = useTranslations("table");
-  const format = useFormatter();
   const tiles: Tiles = Object.fromEntries(pieces.map(({ id, ends }) => [id, ends]));
   const byId = Object.fromEntries(pieces.map((piece) => [piece.id, piece]));
-  // Every state of the game, so a move can be undone.
-  const [history, setHistory] = useState(() => [startGame(tiles, hands)]);
+  // Every turn of the visitor in this deal, so a tile can be taken back.
+  // `turns` is how much of the last round is on the table: it is played one side
+  // at a time.
+  const [{ deal, history, turns }, setTable] = useState(() => ({
+    deal: 0,
+    history: [startGame()],
+    turns: Infinity,
+  }));
   const panel = useRef<HTMLDivElement>(null);
+  const handList = useRef<HTMLUListElement>(null);
   const shouldFocus = useRef(false);
 
-  const game = history[history.length - 1];
-  const { moves, seat, passed } = game;
-  const last = moves.at(-1);
-  const lastPiece = last && byId[last.id];
-  const hand = seat === null ? [] : hands[seat].filter((id) => !moves.some((move) => move.id === id));
+  const hands = deals[deal];
+  const latest = history[history.length - 1];
+  // One more turn, so the last tile lands before the visitor plays again.
+  const isAnswering = turns < latest.round.length + (latest.isOver ? 0 : 1);
+  const game = rewindRound(latest, turns);
+  const { moves, round, isOver } = game;
+  const hand = tilesLeft(hands, moves, VISITOR);
+  const winner = findWinner(hands, moves);
 
-  // The pressed button is gone with its turn. The focus goes to the next move.
+  const wait = round.at(-1)?.id === null ? PASS_MS : TILE_MS;
+
+  useEffect(() => {
+    if (!isAnswering) return;
+
+    const timer = setTimeout(
+      () => setTable((table) => ({ ...table, turns: table.turns + 1 })),
+      wait,
+    );
+    return () => clearTimeout(timer);
+  }, [history, turns, isAnswering, wait]);
+
+  // The pressed button is gone with its turn. The focus waits in the hand while
+  // the table answers, and then goes to the next move, unless it was moved away.
   useLayoutEffect(() => {
     if (!shouldFocus.current) return;
+    if (isAnswering) {
+      if (document.activeElement === document.body) handList.current?.focus({ preventScroll: true });
+      return;
+    }
 
     shouldFocus.current = false;
+    const { activeElement } = document;
+    if (activeElement !== document.body && activeElement !== handList.current) return;
+
     panel.current
-      ?.querySelector<HTMLElement>(".game-hand button, .game-restart")
+      ?.querySelector<HTMLElement>(isOver ? ".game-restart" : ".game-hand button")
       ?.focus({ preventScroll: true });
-  }, [history]);
+  }, [history, turns, isAnswering, isOver]);
 
   function playTile(id: string) {
-    setHistory((states) => {
-      const current = states[states.length - 1];
-      const next = play(tiles, hands, current, id);
-      return next === current ? states : [...states, next];
+    setTable((table) => {
+      const current = table.history[table.history.length - 1];
+      const next = play(tiles, deals[table.deal], current, id);
+      return next === current
+        ? table
+        : { ...table, history: [...table.history, next], turns: 1 };
     });
+  }
+
+  function takeBack() {
+    setTable((table) => ({
+      ...table,
+      history: table.history.slice(0, -1),
+      turns: Infinity,
+    }));
+  }
+
+  function dealAgain() {
+    setTable((table) => ({
+      deal: (table.deal + 1) % deals.length,
+      history: [startGame()],
+      turns: Infinity,
+    }));
   }
 
   function keepFocus(action: () => void) {
@@ -64,58 +133,76 @@ export function DominoTable({ pieces, feltArt }: DominoTableProps) {
     action();
   }
 
-  function describeLastMove() {
-    if (!last || !lastPiece) {
-      const opening = hand.find((id) => canPlay(tiles, game, id));
-      return t("opens", { name: opening ? byId[opening].name : "" });
-    }
-    const index = moves.length - 1;
-    const neighbor = findNeighbor(moves, index);
-    if (!neighbor) {
-      return t("opened", {
-        name: lastPiece.name,
-        technology: tableTechnologies[lastPiece.ends[0]],
-      });
-    }
-    return t("joined", {
-      technology: tableTechnologies[sharedEnd(tiles, moves, index)],
-      first: byId[neighbor.id].name,
-      second: lastPiece.name,
-    });
+  function describeTurn() {
+    if (isAnswering) return t("answering");
+    if (!isOver) return t("turn");
+    if (winner === null) return t("blocked");
+    return winner === VISITOR ? t("won") : t("lost", { side: t(`sides.${SIDES[winner]}`) });
   }
 
   return (
     <div className="game-layout">
-      <TableBoard tiles={tiles} game={game} feltArt={feltArt} onPlay={playTile} />
+      <TableBoard
+        tiles={tiles}
+        hands={hands}
+        game={game}
+        isTurn={!isAnswering && !isOver}
+        frame={frame}
+        feltArt={feltArt}
+        onPlay={playTile}
+      />
 
       <div ref={panel} className="game-panel">
-        <div role="status" className="game-status">
-          <p>
-            {describeLastMove()}
-            {passed.length > 0 &&
-              ` ${t("passed", {
-                count: passed.length,
-                sides: format.list(passed.map((side) => t(`sides.${SIDES[side]}`))),
-              })}`}
-          </p>
-          <p className="game-turn">
-            {seat === null ? t("finished") : t("turn", { side: t(`sides.${SIDES[seat]}`) })}
-          </p>
-          {seat === null && <p>{t("allPlayed", { count: pieces.length })}</p>}
+        <div role="status" aria-busy={isAnswering} className="score-sheet game-sheet">
+          <div className="game-sheet-head">
+            <h3>{describeTurn()}</h3>
+            <p>{t("left")}</p>
+          </div>
+          <dl>
+            {SIDES.map((side, seat) => (
+              <div key={side} data-winner={isOver && seat === winner}>
+                <dt>
+                  {t(`sides.${side}`)}
+                  {moves.length === 0 && seat === VISITOR && (
+                    <span className="game-play">
+                      {t("opens", { technology: tableTechnologies[6] })}
+                    </span>
+                  )}
+                  {/* Two lines when the visitor passes and the table goes on. */}
+                  {round.map(
+                    ({ seat: player, id }, index) =>
+                      player === seat && (
+                        <span key={index} className="game-play">
+                          {id === null ? (
+                            t("pass")
+                          ) : (
+                            <>
+                              <a href={`#${byId[id].source}`}>{byId[id].name}</a>{" "}
+                              {describeEnds(tiles[id])}
+                            </>
+                          )}
+                        </span>
+                      ),
+                  )}
+                </dt>
+                <dd>{tilesLeft(hands, moves, seat).length}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {hand.length > 0 && (
-          <ul aria-label={t("hand")} className="game-hand">
+        {!isOver && (
+          <ul ref={handList} tabIndex={-1} aria-label={t("hand")} className="game-hand">
             {hand.map((id) => {
-              const { name, kind, ends } = byId[id];
-              const isPlayable = canPlay(tiles, game, id);
+              const { name, ends } = byId[id];
+              const doesFit = canPlay(tiles, moves, id);
+              const isPlayable = doesFit && !isAnswering;
               const face = {
                 ends,
-                endLabels: [tableTechnologies[ends[0]], tableTechnologies[ends[1]]] as const,
                 caption: (
                   <span className="game-name">
-                    <span>{name}</span>
-                    <span>{isPlayable ? t(kind) : t("noFit")}</span>
+                    <span>{name}</span> <span>{describeEnds(ends)}</span>
+                    {!doesFit && <span className="sr-only"> {t("noFit")}</span>}
                   </span>
                 ),
               };
@@ -133,61 +220,46 @@ export function DominoTable({ pieces, feltArt }: DominoTableProps) {
           </ul>
         )}
 
-        {seat === null && (
-          <ol aria-label={t("chain")} className="game-chain">
-            {readChain(moves).map((move, position, chain) => {
-              const { id, name, about } = byId[moves[move].id];
-              // Two tiles share the end where the later one was played. The chain
-              // starts and finishes with the ends that are still free.
-              const before =
-                position === 0
-                  ? openEnd(tiles, moves, "left")
-                  : sharedEnd(tiles, moves, Math.max(move, chain[position - 1]));
-
-              return (
-                <li key={id}>
-                  <span className="game-joint">{tableTechnologies[before]}</span>{" "}
-                  <a href={`#${id}`}>{name}</a> <span>{about}</span>
-                  {position === chain.length - 1 && (
-                    <>
-                      {" "}
-                      <span className="game-joint">
-                        {tableTechnologies[openEnd(tiles, moves, "right")]}
-                      </span>
-                    </>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        )}
-
-        {lastPiece && seat !== null && (
-          <div className="game-last">
-            <h3>{lastPiece.name}</h3>
-            <p>{lastPiece.about}</p>
-            <a href={`#${lastPiece.id}`}>
-              {t(lastPiece.kind === "project" ? "seeProject" : "seeJob")}
-              <span className="sr-only">: {lastPiece.name}</span>
-            </a>
+        {moves.length > 0 && (
+          <div className="game-actions">
+            <button type="button" onClick={() => keepFocus(takeBack)}>
+              {t("undo")}
+            </button>
+            <button type="button" className="game-restart" onClick={() => keepFocus(dealAgain)}>
+              {t("restart")}
+            </button>
           </div>
         )}
 
-        {last && (
-          <div className="game-actions">
-            <button
-              type="button"
-              onClick={() => keepFocus(() => setHistory((states) => states.slice(0, -1)))}
-            >
-              {t("undo")}
-            </button>
-            <button
-              type="button"
-              className="game-restart"
-              onClick={() => keepFocus(() => setHistory((states) => states.slice(0, 1)))}
-            >
-              {t("restart")}
-            </button>
+        {isOver && (
+          <div>
+            <h3 className="game-chain-title">{t("chain", { count: moves.length })}</h3>
+            <ol className="game-chain">
+              {readChain(moves).map((move, position, chain) => {
+                const { id, source, name } = byId[moves[move].id];
+                // Two tiles share the end where the later one was played. The chain
+                // starts and finishes with the ends that are still free.
+                const before =
+                  position === 0
+                    ? openEnd(tiles, moves, "left")
+                    : sharedEnd(tiles, moves, Math.max(move, chain[position - 1]));
+
+                return (
+                  <li key={id}>
+                    <span className="game-joint">{tableTechnologies[before]}</span>{" "}
+                    <a href={`#${source}`}>{name}</a>
+                    {position === chain.length - 1 && (
+                      <>
+                        {" "}
+                        <span className="game-joint">
+                          {tableTechnologies[openEnd(tiles, moves, "right")]}
+                        </span>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         )}
       </div>

@@ -1688,9 +1688,9 @@
     gap: 1.5rem;
   }
 
-  /* A square table seen from above, the same from its four sides: a light rim
-     with a rack on each side and a cup hole on each corner, around a felt. Its
-     side is 15.6 halves of a tile, and everything is measured in halves. */
+  /* A square table seen from above, the same from its four sides: a wooden
+     rim with a groove on each side and a cup hole on each corner, around a felt.
+     Its side is 16.6 halves of a tile, and everything is measured in halves. */
   .board {
     container-type: inline-size;
     position: relative;
@@ -1707,14 +1707,56 @@
       0 0.75rem 0 var(--color-cast-shadow);
 
     > * {
-      --u: calc(100cqi / 15.6);
+      --u: calc(100cqi / 16.6);
       position: absolute;
     }
   }
 
+  /* Wood mixed from the shaded sides of the tiles and of the accent. */
+  .table-frame {
+    --wood: color-mix(in srgb, var(--color-tile-side) 74%, var(--color-accent-side));
+    --wood-deep: color-mix(in srgb, var(--color-accent-side) 50%, var(--color-pip));
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 4%;
+  }
+
+  .wood {
+    fill: var(--wood);
+  }
+
+  .wood-dark {
+    fill: color-mix(in srgb, var(--wood) 90%, var(--wood-deep));
+  }
+
+  .wood-molding {
+    fill: color-mix(in srgb, var(--wood) 60%, var(--color-tile));
+  }
+
+  .wood-groove {
+    fill: var(--wood-deep);
+  }
+
+  .wood-grain,
+  .wood-joint {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wood) 72%, var(--wood-deep));
+    stroke-width: 0.05;
+    stroke-linecap: round;
+  }
+
+  .wood-joint {
+    stroke: var(--wood-deep);
+  }
+
+  .cup-hole {
+    fill: var(--color-pip);
+  }
+
   .board-felt {
-    inset: calc(var(--u) * 1.85);
-    border-radius: calc(var(--u) * 0.15);
+    inset: calc(var(--u) * 2.35);
+    border-radius: calc(var(--u) * 0.1);
     background-color: var(--color-table-shade);
     box-shadow: 0 0 0 calc(var(--u) * 0.08) var(--color-pip);
   }
@@ -1747,73 +1789,58 @@
     stroke: var(--color-table-shade);
   }
 
-  .board-rack {
+  /* The tray in front of the visitor. The other sides only have the groove. */
+  .board-tray {
     top: 50%;
     left: 50%;
-    width: calc(var(--u) * 7.2);
-    height: calc(var(--u) * 1.4);
-    margin: calc(var(--u) * -0.7) calc(var(--u) * -3.6);
+    width: calc(var(--u) * 7.9);
+    height: calc(var(--u) * 2.15);
+    margin: calc(var(--u) * -1.075) calc(var(--u) * -3.95);
+    border: calc(var(--u) * 0.05) solid var(--color-pip);
     border-radius: calc(var(--u) * 0.2);
-    background-color: var(--color-pip);
-    transition: background-color 200ms;
-
-    &[data-seat="near"] {
-      transform: translateY(calc(var(--u) * 6.85));
-    }
-
-    &[data-seat="right"] {
-      transform: translateX(calc(var(--u) * 6.85)) rotate(90deg);
-    }
-
-    &[data-seat="far"] {
-      transform: translateY(calc(var(--u) * -6.85));
-    }
-
-    &[data-seat="left"] {
-      transform: translateX(calc(var(--u) * -6.85)) rotate(90deg);
-    }
+    background-color: var(--color-accent);
+    transform: translateY(calc(var(--u) * 7.175));
+    opacity: 0;
+    transition: opacity 200ms;
 
     &[data-turn="true"] {
-      background-color: var(--color-accent);
-    }
-  }
-
-  .board-cup {
-    --from-edge: calc(var(--u) * 0.35);
-    width: calc(var(--u) * 1.2);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background-color: var(--color-pip);
-
-    &:is([data-corner="near"], [data-corner="right"]) {
-      bottom: var(--from-edge);
-    }
-
-    &:is([data-corner="far"], [data-corner="left"]) {
-      top: var(--from-edge);
-    }
-
-    &:is([data-corner="near"], [data-corner="left"]) {
-      left: var(--from-edge);
-    }
-
-    &:is([data-corner="right"], [data-corner="far"]) {
-      right: var(--from-edge);
+      opacity: 1;
     }
   }
 
   /* The body is a filter outside the part that turns, so it always points down. */
   .piece {
     --lift: 0;
+    /* How much of its length is seen from above: all of it when it lies down. */
+    --length: 1;
     top: 50%;
     left: 50%;
     width: calc(var(--u) * 2);
     height: var(--u);
     margin: calc(var(--u) * -0.5) calc(var(--u) * -1);
     transform: translate(calc(var(--x) * var(--u)), calc((var(--y) - var(--lift)) * var(--u)));
-    filter: drop-shadow(0 calc(var(--u) * 0.07) 0 var(--color-tile-side))
+    filter: drop-shadow(0 calc(var(--u) * 0.07) 0 var(--side, var(--color-tile-side)))
       drop-shadow(0 calc(var(--u) * 0.05) 0 var(--color-pip));
     transition: transform 520ms var(--ease-snap);
+
+    /* It does not fit yet. Same look as in the hand next to the table. */
+    &[data-blocked="true"] {
+      --side: color-mix(in srgb, var(--color-tile-side) 55%, var(--color-table));
+
+      .piece-face {
+        background-color: color-mix(in srgb, var(--color-tile) 55%, var(--color-table));
+        box-shadow: inset 0 0 0 1px var(--side);
+      }
+
+      svg {
+        opacity: 0.8;
+      }
+    }
+
+    /* It stands in the groove with its back to the table. */
+    &[data-hidden="true"] {
+      --length: 0.3;
+    }
 
     &:enabled {
       cursor: pointer;
@@ -1827,20 +1854,41 @@
     }
   }
 
+  /* The end next to the felt stays in place while the tile stands up. */
   .piece-face {
+    position: relative;
     display: block;
     height: 100%;
-    transform: rotate(var(--angle));
+    transform: rotate(var(--angle)) translateX(calc((var(--length) - 1) * var(--u)))
+      scaleX(var(--length));
     border-radius: calc(var(--u) * 0.13);
     background-color: var(--color-tile);
     box-shadow: inset 0 0 0 1px var(--color-tile-side);
-    transition: transform 520ms var(--ease-snap);
+    transition:
+      transform 520ms var(--ease-snap),
+      background-color 200ms,
+      box-shadow 200ms;
 
     /* The last tile played. The ring is on the felt, not on the tile. */
     [data-last="true"] > & {
       box-shadow:
         inset 0 0 0 1px var(--color-tile-side),
         0 0 0 max(2px, calc(var(--u) * 0.06)) var(--color-accent);
+    }
+
+    /* The edge of a standing tile: the dark base and the cream front. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(to right, var(--color-pip) 40%, var(--color-tile) 40%);
+      opacity: 0;
+      transition: opacity 160ms;
+    }
+
+    [data-hidden="true"] > &::after {
+      opacity: 1;
     }
   }
 
@@ -1850,29 +1898,17 @@
     gap: 1.5rem;
   }
 
-  .game-status {
-    min-height: 6rem;
-    font-weight: 500;
-  }
-
-  .game-turn {
-    margin-top: 0.25rem;
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-    font-size: 1.75rem;
-    line-height: 1.1;
-  }
-
   .game-hand {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+    gap: 1rem 0.75rem;
 
     .tile {
-      --tile-unit: 5rem;
-      --tile-depth: 0.5rem;
+      --tile-unit: 3.25rem;
+      --tile-depth: 0.375rem;
     }
 
-    /* It stays on its side of the table. Its name is still readable. */
+    /* It stays in the hand. Its name is still readable. */
     > [data-playable="false"] .tile-face {
       opacity: 0.55;
     }
@@ -1880,53 +1916,47 @@
 
   .game-name {
     display: grid;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     color: var(--color-tile);
-    line-height: 1.2;
+    font-size: 0.8125rem;
+    line-height: 1.25;
     text-align: left;
 
     > :first-child {
-      font-size: 1.125rem;
+      font-size: 0.875rem;
       font-weight: 700;
     }
   }
 
-  .game-last {
-    padding-top: 1rem;
-    border-top: 2px solid var(--color-table-shade);
-
-    h3 {
-      font-size: 1.75rem;
-      line-height: 1.1;
-    }
-
-    a {
-      display: inline-flex;
-      min-height: 2.75rem;
-      align-items: center;
-      font-weight: 700;
-      text-underline-offset: 0.3em;
-    }
+  .game-chain-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    line-height: 1.1;
   }
 
   /* The finished chain, tile by tile, with what joins each one to the next. */
   .game-chain {
-    font-size: 0.9375rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+
+    > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
     a {
       display: inline-flex;
       min-height: 1.75rem;
       align-items: center;
-      font-size: 1.125rem;
       font-weight: 700;
       text-underline-offset: 0.25em;
     }
   }
 
   .game-joint {
-    display: block;
-    width: max-content;
-    margin-block: 0.125rem;
     padding: 0.125rem 0.5rem;
     border-radius: 0.25rem;
     background-color: var(--color-table-shade);
@@ -1972,13 +2002,12 @@
       margin-inline: 0;
     }
 
-    .game-status {
-      min-height: 7rem;
-      font-size: 1.125rem;
+    .game-hand {
+      grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
     }
 
-    .game-turn {
-      font-size: 2.25rem;
+    .game-name > :first-child {
+      font-size: 1rem;
     }
   }
 
@@ -2941,6 +2970,67 @@
     }
   }
 
+  /* The same paper keeps the score of the game: a row for each side, with what it
+     just played and the tiles it still has. */
+  .game-sheet {
+    max-width: 32rem;
+    margin-bottom: 0.75rem;
+    padding: 1.25rem 1.25rem 0.75rem;
+    rotate: -1deg;
+
+    .game-sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--color-pip);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    h3 {
+      padding-bottom: 0;
+      border-bottom: 0;
+      font-size: 2rem;
+    }
+
+    /* Room for what each side plays, so nothing jumps after the first tile. */
+    dl > div {
+      min-height: 3.75rem;
+      margin-inline: -0.625rem;
+      padding: 0.375rem 0.625rem;
+    }
+
+    [data-winner="true"] {
+      background-color: var(--color-accent);
+    }
+
+    dt {
+      line-height: 1.3;
+    }
+
+    dd {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline-color: var(--color-pip);
+    }
+  }
+
+  .game-play {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+
+    a {
+      font-weight: 700;
+      text-underline-offset: 0.2em;
+    }
+  }
+
   .table-scene {
     display: grid;
     gap: 2.5rem;
@@ -3498,6 +3588,8 @@
     .closing-tile > span,
     .piece,
     .piece-face,
+    .piece-face::after,
+    .board-tray,
     .certificate-details,
     .menu-tile {
       transition: none !important;
