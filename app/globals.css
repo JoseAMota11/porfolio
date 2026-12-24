@@ -1620,6 +1620,8 @@
   .board {
     container-type: inline-size;
     position: relative;
+    /* Keeps the layers of the tiles inside the board, below the header. */
+    isolation: isolate;
     justify-self: center;
     width: min(100% + 1.5rem, 100svh - var(--header-height) - 2rem);
     margin-inline: -0.75rem;
