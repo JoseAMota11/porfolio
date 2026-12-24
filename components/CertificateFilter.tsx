@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export type FilterOption = { value: string; label: string };
 
@@ -13,6 +13,9 @@ type CertificateFilterProps = {
 
 export function CertificateFilter({ id, label, options, value, onChange }: CertificateFilterProps) {
   const t = useTranslations("certifications");
+  // The page in the other language stays in the document, hidden. With the same
+  // name, both would share one group of radios and clear each other.
+  const name = `certificates-${id}-${useLocale()}`;
 
   return (
     <>
@@ -34,7 +37,7 @@ export function CertificateFilter({ id, label, options, value, onChange }: Certi
           <label key={option.value} data-empty={option.count === 0} className="filter-chip">
             <input
               type="radio"
-              name={`certificates-${id}`}
+              name={name}
               value={option.value}
               checked={option.value === value}
               onChange={() => onChange(option.value)}
