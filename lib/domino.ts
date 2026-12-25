@@ -45,7 +45,7 @@ function findArm(tiles: Tiles, moves: readonly Move[], id: string, opening: stri
 }
 
 /** The highest double opens, as in a real game. */
-export function findOpening(tiles: Tiles) {
+function findOpening(tiles: Tiles) {
   return Object.keys(tiles)
     .filter((id) => isDouble(tiles[id]))
     .reduce((highest, id) => (tiles[id][0] > tiles[highest][0] ? id : highest));

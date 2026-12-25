@@ -80,8 +80,3 @@ export type Certification = {
   linkedinCredentialId?: string;
   note?: string;
 };
-
-export type CertificationAreaLabels = {
-  label: Localized;
-  shortLabel: Localized;
-};

@@ -42,7 +42,7 @@ export function CertificateDetails({ certificate, onClose }: CertificateDetailsP
             alt={t("imageAlt", { title })}
             fill
             loading="eager"
-            sizes="(min-width: 64rem) 720px, 100vw"
+            sizes="(min-width: 72rem) 772px, (min-width: 48rem) calc(100vw - 23.75rem), calc(100vw - 2rem)"
           />
         </div>
         <div className="details-text">

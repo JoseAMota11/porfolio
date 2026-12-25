@@ -1,39 +1,15 @@
-import type { Certification, CertificationArea, CertificationAreaLabels } from "./types";
+import type { Certification, CertificationArea, Localized } from "./types";
 
 // Key order is the order of the area filters.
-export const areas: Record<CertificationArea, CertificationAreaLabels> = {
-  security: {
-    label: { en: "Security, architecture & best practices", es: "Seguridad, arquitectura y buenas prácticas" },
-    shortLabel: { en: "Security", es: "Seguridad" },
-  },
-  frontend: {
-    label: { en: "Frontend development", es: "Desarrollo frontend" },
-    shortLabel: { en: "Frontend", es: "Frontend" },
-  },
-  javascript: {
-    label: { en: "JavaScript", es: "JavaScript" },
-    shortLabel: { en: "JavaScript", es: "JavaScript" },
-  },
-  backend: {
-    label: { en: "Backend & databases", es: "Backend y bases de datos" },
-    shortLabel: { en: "Backend & DB", es: "Backend y BD" },
-  },
-  python: {
-    label: { en: "Python", es: "Python" },
-    shortLabel: { en: "Python", es: "Python" },
-  },
-  "oop-languages": {
-    label: { en: "Java, .NET & C++", es: "Java, .NET y C++" },
-    shortLabel: { en: "Java / .NET / C++", es: "Java / .NET / C++" },
-  },
-  ai: {
-    label: { en: "Artificial intelligence", es: "Inteligencia artificial" },
-    shortLabel: { en: "AI", es: "IA" },
-  },
-  career: {
-    label: { en: "Professional development", es: "Desarrollo profesional" },
-    shortLabel: { en: "Career", es: "Carrera" },
-  },
+export const areas: Record<CertificationArea, Localized> = {
+  security: { en: "Security", es: "Seguridad" },
+  frontend: { en: "Frontend", es: "Frontend" },
+  javascript: { en: "JavaScript", es: "JavaScript" },
+  backend: { en: "Backend & DB", es: "Backend y BD" },
+  python: { en: "Python", es: "Python" },
+  "oop-languages": { en: "Java / .NET / C++", es: "Java / .NET / C++" },
+  ai: { en: "AI", es: "IA" },
+  career: { en: "Career", es: "Carrera" },
 };
 
 export const certifications: Certification[] = [

@@ -64,7 +64,7 @@ export async function Certifications() {
       <CertificateTable
         certificates={certificates}
         platforms={platforms.map((name) => ({ value: name, label: name }))}
-        areas={areaIds.map((area) => ({ value: area, label: areas[area].shortLabel[locale] }))}
+        areas={areaIds.map((area) => ({ value: area, label: areas[area][locale] }))}
       />
     </section>
   );
