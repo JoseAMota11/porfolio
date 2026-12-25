@@ -1275,11 +1275,12 @@
     display: none;
   }
 
-  /* Once per visit the chain is played as the visitor gets to it: each tile
-     comes from a short distance, lands against the previous one and settles.
-     Only the faces move, and never over a text or a screenshot. */
+  /* Once per visit the tiles of projects, jobs and featured certificates are
+     played as the visitor gets to them: each one comes from a short distance,
+     lands and settles. Only the faces move, and never over the text of a
+     project or job, or a screenshot. */
   @media screen and (prefers-reduced-motion: no-preference) {
-    :is(.chain-run, .chain-next) .tile-face {
+    :is(.chain-run, .chain-next, .job-tile, .certificate-hand) .tile-face {
       /* Where the tile comes from, and its edge that touches the chain. */
       --from: 0 calc(var(--tile-unit) * 0.2);
       --turn: 0ms;
@@ -1299,6 +1300,13 @@
       .chain-strip & {
         --from: calc(var(--tile-unit) * 1.6) 0;
         --contact: left;
+      }
+
+      /* These touch no other tile: they drop on the table. */
+      .certificate-hand & {
+        --from: 0 -0.75rem;
+        --contact: center;
+        --lift: 1.06;
       }
 
       [data-chain="waiting"] & {

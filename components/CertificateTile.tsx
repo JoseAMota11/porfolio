@@ -54,7 +54,13 @@ export function CertificateTile({
   } as CSSProperties;
 
   return (
-    <li className="certificate" data-lead={featured && index === 0} style={style}>
+    // ChainEntrance marks the featured ones before React hydrates.
+    <li
+      className="certificate"
+      data-lead={featured && index === 0}
+      style={style}
+      suppressHydrationWarning
+    >
       <Tile
         // The featured ones are never turned over.
         back={featured ? undefined : <TileBack />}

@@ -42,12 +42,14 @@ export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
         </p>
       </div>
 
-      {/* The dates above already say this in text. */}
+      {/* The dates above already say this in text. ChainEntrance adds attributes
+          before React hydrates. */}
       <div
         aria-hidden="true"
         data-double={isDouble}
         data-past-corner={isPastCorner}
         className="job-tile"
+        suppressHydrationWarning
       >
         <Tile orientation={isDouble ? "horizontal" : "vertical"} ends={job.tile} />
         <p className="job-years">

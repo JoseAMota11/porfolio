@@ -55,7 +55,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - The shadow a tile casts is a translucent dark color (`--color-cast-shadow`), never an opaque one: pips and text under it stay visible. On the empty table it gives `#103385`. The cream edge and the dark base of a tile are opaque. Two shadows never add up to a darker patch.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
-- Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero and the projects chain, played as the visitor scrolls. Nothing else moves on its own or on scroll.
+- Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero, and the tiles of projects, jobs and the featured certificates, played as the visitor scrolls. Nothing else moves on its own or on scroll.
 - The language switcher is one small tile, EN | ES, with no pips. A dark mark (`#14213D`, cream text) is on the current language, never accent. Screen readers get "EN English" and "ES Español".
 - The bar is part of the table at the top of the page. Once the page scrolls, it is a strip of felt (`--color-table-shade`) with a pip-colored edge, solid and without blur. It fills with the scroll itself, without scripts.
 - The menu button of small screens is a tile of the same height, with an icon of three lying tiles that turn into a cross. It has no pips. Neither the switcher nor the menu button moves when pressed.
@@ -126,6 +126,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Doubles are laid crosswise, as on a real table.
 - Between Banco Ademi (from January 2025) and K3D (until December 2024) the numbers do not match, but the jobs were back to back. The chain turns a corner there: no gap, no break, no label.
 - Full dates, role, company, location, mode and highlights are always visible.
+- The tiles are played as the visitor scrolls, under the rules of "Playing the chain". Each one comes from below. The printed years and the text stay still.
 - The key phrase of a highlight is in bold. It is an exact piece of its text in `data/`, never new wording.
 - Each job ends with its technologies as small flat labels, not buttons. They come from the evidence in `data/skills.ts`, never typed by hand.
 - On phones and tablets (below 78rem) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place. The highlights go below on phones and beside the tile, under those details, from 768 px. The description is never apart from its job. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
@@ -173,6 +174,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - There are 39 certificates. The 6 featured ones start face up and the other 33 face down.
 - Featured: Google AI Professional Certificate, Secure coding in Java, OWASP API Top 10, Introduction to Front-End Development, Programming with JavaScript, Introduction to SQL.
 - Google AI is one certificate, not eight. It covers applying AI to research, communication, data analysis and app building. Never present it as machine learning or AI engineering.
+- The featured ones drop on the table as the visitor scrolls, under the rules of "Playing the chain". The ones face down stay still: they only turn over when asked to.
 - Filters by platform and area, plus "flip all". The empty state is designed.
 - Screen readers always get the title, whichever side is up.
 - Details show the image and the credential link. The two Alura Latam certificates have no link, only the image. Never render `credentialId` or `linkedinCredentialId`.

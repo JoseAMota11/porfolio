@@ -2,6 +2,7 @@
 // slow connection the finished chain stays as it is.
 // Each piece is one turn: the tile of a project on large screens (the last one
 // also brings the tile that closes the chain) or the next tile on small ones.
+// After them, the tile of each job and of each featured certificate.
 // The observed area has no top, so a tile that was jumped over counts as
 // reached, and it is simply put in place.
 // Switching language replaces the page. The hero then leaves the observed area,
@@ -9,7 +10,7 @@
 const SCRIPT = `try{
 const key="chain-played";
 const played=Number(sessionStorage.getItem(key));
-const pieces=[...document.querySelectorAll(".chain-run,.chain-strip")].filter((piece)=>piece.getClientRects().length);
+const pieces=[...document.querySelectorAll(".chain-run,.chain-strip,.job-tile,.certificate-hand .certificate")].filter((piece)=>piece.getClientRects().length);
 const hero=document.querySelector(".hero");
 if(hero&&played<pieces.length&&!performance.getEntriesByType("paint").length&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
 const done=(piece)=>piece.removeAttribute("data-chain");
@@ -35,8 +36,9 @@ pieces.slice(played).forEach((piece)=>{piece.setAttribute("data-chain","waiting"
 }catch{}`;
 
 /**
- * Plays the projects chain tile by tile as the visitor reaches it, once per
- * visit. Without scripts or storage the chain is simply there.
+ * Plays the tiles of projects, jobs and featured certificates one by one as the
+ * visitor reaches them, once per visit. Without scripts or storage they are
+ * simply there.
  *
  * It is an inline script at the end of the body for the reasons explained in
  * RingEntrance.
