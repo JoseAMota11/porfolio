@@ -1,16 +1,20 @@
 import type { MetadataRoute } from "next";
 import { routing } from "../i18n/routing";
+import { getAlternates } from "../lib/metadata";
+import { pagePaths } from "../lib/pages";
 import { siteUrl } from "../lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = {
-    en: new URL("/en", siteUrl).toString(),
-    es: new URL("/es", siteUrl).toString(),
-    "x-default": new URL("/en", siteUrl).toString(),
-  };
+const toUrl = (path: string) => new URL(path, siteUrl).toString();
 
-  return routing.locales.map((locale) => ({
-    url: new URL(`/${locale}`, siteUrl).toString(),
-    alternates: { languages },
-  }));
+export default function sitemap(): MetadataRoute.Sitemap {
+  return pagePaths.flatMap((path) => {
+    const languages = Object.fromEntries(
+      Object.entries(getAlternates(path)).map(([language, url]) => [language, toUrl(url)]),
+    );
+
+    return routing.locales.map((locale) => ({
+      url: toUrl(`/${locale}${path}`),
+      alternates: { languages },
+    }));
+  });
 }

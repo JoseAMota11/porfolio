@@ -46,9 +46,9 @@ export function CertificateDetails({ certificate, onClose }: CertificateDetailsP
           />
         </div>
         <div className="details-text">
-          <h3 id="certificate-details-title">
+          <h2 id="certificate-details-title">
             <UnbrokenHyphens>{title}</UnbrokenHyphens>
-          </h3>
+          </h2>
           <dl>
             <div>
               <dt className="sr-only">{t("platform")}</dt>

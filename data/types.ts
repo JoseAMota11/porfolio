@@ -19,6 +19,7 @@ export type Experience = {
   tile: TileEnds;
   location: string;
   mode: Localized;
+  // The first one is the main contribution, and it is shown larger.
   highlights: Highlight[];
 };
 
@@ -28,9 +29,13 @@ export type Project = {
   // Each end is a technology. See `tileTechnologies`.
   tile: readonly [TechnologyPips, TechnologyPips];
   name: Localized;
+  // What it is for, in a few words. It has to fit in the center of the hero ring.
+  purpose: Localized;
   description: Localized;
   stack: string[];
   websiteUrl: string;
+  // What a visitor should know before opening the demo.
+  demoNote?: { text: Localized; link?: { label: Localized; url: string } };
   repoUrl: string;
   image?: string;
   // Phones show this one instead: the demo at 390x488, 3x.
@@ -55,6 +60,9 @@ export type SkillGroup = {
   items: Skill[];
 };
 
+// A way of working, with the facts that back it.
+export type Principle = { title: Localized; text: Localized };
+
 export type CertificationArea =
   | "security"
   | "frontend"
@@ -62,6 +70,7 @@ export type CertificationArea =
   | "backend"
   | "python"
   | "oop-languages"
+  | "tools"
   | "ai"
   | "career";
 

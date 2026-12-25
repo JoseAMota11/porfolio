@@ -23,6 +23,7 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
     getLocale(),
     getTranslations("projects"),
   ]);
+  const { demoNote } = project;
   const name = project.name[locale];
   const [title, subtitle] = name.split(" — ");
 
@@ -81,6 +82,17 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
             </ExternalLink>
           </li>
         </ul>
+        {demoNote && (
+          <p className="project-note">
+            {demoNote.text[locale]}
+            {demoNote.link && (
+              <>
+                {" "}
+                <ExternalLink href={demoNote.link.url}>{demoNote.link.label[locale]}</ExternalLink>
+              </>
+            )}
+          </p>
+        )}
       </div>
     </article>
   );

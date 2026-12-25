@@ -15,13 +15,13 @@ export const experience: Experience[] = [
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
       {
-        en: "Frontend developer on the redesign of the company's core system interfaces, including the authentication module.",
-        es: "Desarrollador frontend en el rediseño de las interfaces del sistema principal de la empresa, incluido el módulo de autenticación.",
+        en: "Worked as a frontend developer on the redesign of the company's core system interfaces, including the authentication module.",
+        es: "Trabajé como desarrollador frontend en el rediseño de las interfaces del sistema principal de la empresa, incluido el módulo de autenticación.",
         keyPhrase: { en: "authentication module", es: "módulo de autenticación" },
       },
       {
-        en: "Built custom components with CSS, Java, JSF, and PrimeFaces, focused on improving user experience.",
-        es: "Desarrollo de componentes personalizados con CSS, Java, JSF y PrimeFaces, enfocado en mejorar la experiencia de usuario.",
+        en: "Built custom components with JSF and PrimeFaces, focused on improving the user experience.",
+        es: "Desarrollé componentes personalizados con JSF y PrimeFaces, enfocados en mejorar la experiencia de usuario.",
         keyPhrase: { en: "custom components", es: "componentes personalizados" },
       },
     ],
@@ -37,13 +37,14 @@ export const experience: Experience[] = [
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
       {
-        en: "Took part in the redesign and development of an internal bank module that lets staff quickly find key information about branches and business officers.",
-        es: "Participación en el rediseño y desarrollo de un módulo interno del banco que permite al personal acceder rápidamente a información clave sobre sucursales y oficiales de negocio.",
-        keyPhrase: { en: "internal bank module", es: "módulo interno del banco" },
+        en: "Contributed to the redesign of an internal module providing information about branches and business officers, implementing a modern, customized interface using Oracle APEX.",
+        es: "Participé en el rediseño de un módulo interno de información sobre sucursales y oficiales de negocio, implementando una interfaz moderna y personalizada sobre Oracle APEX.",
+        keyPhrase: { en: "modern, customized interface", es: "interfaz moderna y personalizada" },
       },
       {
-        en: "Worked with Oracle APEX, HTML, CSS, and JavaScript, using Figma, Git, and GitLab.",
-        es: "Trabajo con Oracle APEX, HTML, CSS y JavaScript, usando Figma, Git y GitLab.",
+        en: "Adapted the platform's native components through CSS customization, overcoming the visual constraints of its predefined components.",
+        es: "Adapté los componentes nativos de la plataforma mediante la personalización de sus estilos CSS, superando las limitaciones visuales de sus componentes predefinidos.",
+        keyPhrase: { en: "CSS customization", es: "personalización de sus estilos CSS" },
       },
     ],
   },
@@ -58,14 +59,14 @@ export const experience: Experience[] = [
     mode: { en: "Hybrid", es: "Híbrido" },
     highlights: [
       {
-        en: "Built the complete interface of an Integrated Operational Data System with Next.js: a highly responsive, optimized platform.",
-        es: "Desarrollo de la interfaz completa de un Sistema Integrado de Datos Operativos con Next.js: una plataforma muy responsive y optimizada.",
-        keyPhrase: { en: "complete interface", es: "interfaz completa" },
+        en: "Developed the entire frontend of an Integrated Operational Data System using Next.js, collaborating with a backend developer to build a solution tailored to the client's operational needs.",
+        es: "Desarrollé la totalidad del frontend de un Sistema Integrado de Datos Operativos con Next.js, colaborando con un desarrollador backend para construir una solución adaptada a las necesidades operativas del cliente.",
+        keyPhrase: { en: "entire frontend", es: "totalidad del frontend" },
       },
       {
-        en: "Reached 100% adoption among internal users and improved operational efficiency by applying UI/UX best practices.",
-        es: "Se logró un 100 % de adopción entre los usuarios internos y se mejoró la eficiencia operativa aplicando buenas prácticas de UI/UX.",
-        keyPhrase: { en: "100% adoption", es: "100 % de adopción" },
+        en: "The system was adopted by the internal team, according to client feedback.",
+        es: "El sistema fue adoptado por el equipo interno, según la retroalimentación del cliente.",
+        keyPhrase: { en: "adopted by the internal team", es: "adoptado por el equipo interno" },
       },
     ],
   },
@@ -80,17 +81,13 @@ export const experience: Experience[] = [
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
       {
-        en: "Built 10+ web applications from scratch with React.js, TypeScript, Tailwind CSS, SASS, and Redux.js.",
-        es: "Desarrollo de más de 10 aplicaciones web desde cero con React.js, TypeScript, Tailwind CSS, SASS y Redux.js.",
-        keyPhrase: { en: "10+ web applications", es: "más de 10 aplicaciones web" },
+        en: "Built more than ten web applications from scratch as part of an intensive training program, using React, TypeScript, Tailwind CSS, SASS, and Redux.",
+        es: "Desarrollé más de diez aplicaciones web desde cero como parte de un programa intensivo de formación, utilizando React, TypeScript, Tailwind CSS, SASS y Redux.",
+        keyPhrase: { en: "intensive training program", es: "programa intensivo de formación" },
       },
       {
-        en: "Deepened knowledge of browser JavaScript execution, advanced React, accessibility, security, testing, and routing.",
-        es: "Profundización en la ejecución de JavaScript en el navegador, React avanzado, accesibilidad, seguridad, pruebas y enrutamiento.",
-      },
-      {
-        en: "Applied SOLID principles, design patterns (Singleton, Factory Method), and Atomic Design.",
-        es: "Aplicación de principios SOLID, patrones de diseño (Singleton, Factory Method) y Atomic Design.",
+        en: "Applied SOLID principles, design patterns, Atomic Design, and best practices in accessibility, security, and testing.",
+        es: "Apliqué principios SOLID, patrones de diseño, Atomic Design y buenas prácticas de accesibilidad, seguridad y pruebas.",
         keyPhrase: { en: "SOLID principles", es: "principios SOLID" },
       },
     ],
@@ -106,14 +103,14 @@ export const experience: Experience[] = [
     mode: { en: "Remote", es: "Remoto" },
     highlights: [
       {
-        en: "Worked in a 5-person team on an e-commerce platform with real-time cryptocurrency tracking, using a WebSocket API and a React.js frontend.",
-        es: "Trabajo en un equipo de 5 personas en una plataforma de e-commerce con seguimiento de criptomonedas en tiempo real, usando una API WebSocket y un frontend en React.js.",
-        keyPhrase: { en: "5-person team", es: "equipo de 5 personas" },
+        en: "Independently designed and built the entire UI and business logic of a cybersecurity testing web platform, choosing its architecture and technologies.",
+        es: "Diseñé y desarrollé de forma independiente toda la interfaz y la lógica de negocio de una plataforma web de pruebas de ciberseguridad, y elegí su arquitectura y tecnologías.",
+        keyPhrase: { en: "entire UI and business logic", es: "toda la interfaz y la lógica de negocio" },
       },
       {
-        en: "Independently designed and built the entire UI and business logic of a cybersecurity testing web platform, choosing its architecture and technologies.",
-        es: "Diseño y desarrollo independiente de toda la interfaz y la lógica de negocio de una plataforma web de pruebas de ciberseguridad, eligiendo su arquitectura y tecnologías.",
-        keyPhrase: { en: "entire UI and business logic", es: "toda la interfaz y la lógica de negocio" },
+        en: "Worked in a 5-person team on an e-commerce platform with real-time cryptocurrency tracking, with a WebSocket API and a React.js frontend.",
+        es: "Trabajé en un equipo de 5 personas en una plataforma de e-commerce con seguimiento de criptomonedas en tiempo real, con una API WebSocket y un frontend en React.js.",
+        keyPhrase: { en: "5-person team", es: "equipo de 5 personas" },
       },
     ],
   },

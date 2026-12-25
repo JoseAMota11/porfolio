@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
+import { ProjectMentions } from "./ProjectMentions";
 import { TableScene } from "./TableScene";
 
 export async function About() {
@@ -7,13 +8,27 @@ export async function About() {
     getLocale(),
     getTranslations("about"),
   ]);
-  const { education, languages } = profile;
+  const { education, languages, principles } = profile;
 
   return (
     <div className="about-table">
       <section id="about" aria-labelledby="about-title" className="about page-width">
         <h2 id="about-title">{t("title")}</h2>
         <p className="about-summary">{profile.summary[locale]}</p>
+
+        <div className="about-method">
+          <h3>{t("methodTitle")}</h3>
+          <dl>
+            {principles.map(({ title, text }) => (
+              <div key={title.en}>
+                <dt>{title[locale]}</dt>
+                <dd>
+                  <ProjectMentions text={text[locale]} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
         <dl className="about-facts">
           <div>

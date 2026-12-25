@@ -3,7 +3,7 @@
 Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is still the reference for every design decision.
 
 ## Ground rules
-- Small fixes are made directly on `master`.
+- Nothing goes directly to `master` during Portfolio 2.1: no commits, no small fixes, no partial merges. All work happens on `release/2.1` or on branches created from it, and `AGENTS.md` has the full rule. (While 2.0 was being finished, small fixes were made directly on `master`. That no longer applies.)
 - The previous version is tagged `v1.0`. No information from it may be lost.
 - Approved exception: the Agency Landing Page project, with its texts and screenshot, was removed on purpose and replaced by VerificaMente. Phase 7 must not report it as missing. React 17 is no longer a featured certificate, but it stays in the full list.
 - Never invent facts, metrics or links.
@@ -64,10 +64,14 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons. The drawing in About is the one approved illustration.
 
 ## Page order
-Hero, Projects, Experience, The game, Skills, Certificates, About, Contact.
+Hero, Projects, Experience, Skills, The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
+
+Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. The first one is `/certifications`.
 
 ## Hero: the ring
-Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project.
+Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project. The role stays "Software Developer"; the tagline opens with the frontend specialty, in bold, and then says the backend.
+
+The line of 2.1, "Every piece has a purpose" / "Cada pieza tiene un propósito", is in the center of the ring, so the four pieces close around it. Pointing at a tile, or focusing it, changes the line for the purpose of that project and, where they fit, the technologies of its pips. The line appears nowhere else.
 
 From 64rem, the hero fills the first screen with the ring centered under the header, so the projects title never peeks in below it.
 
@@ -128,7 +132,8 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Full dates, role, company, location, mode and highlights are always visible.
 - The tiles are played as the visitor scrolls, under the rules of "Playing the chain". Each one comes from below. The printed years and the text stay still.
 - The key phrase of a highlight is in bold. It is an exact piece of its text in `data/`, never new wording.
-- Each job ends with its technologies as small flat labels, not buttons. They come from the evidence in `data/skills.ts`, never typed by hand.
+- The first highlight is the main contribution, and it is larger than the rest.
+- Each job ends with its technologies in one quiet line of small text, after the work they back. They come from the evidence in `data/skills.ts`, never typed by hand.
 - On phones and tablets (below 78rem) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place. The highlights go below on phones and beside the tile, under those details, from 768 px. The description is never apart from its job. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
 
 ## The game
@@ -171,16 +176,18 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 
 ## Certificates: the boneyard
 - Certificate tiles have no pips. Face up they show title, platform and year.
-- There are 39 certificates. The 6 featured ones start face up and the other 33 face down.
-- Featured: Google AI Professional Certificate, Secure coding in Java, OWASP API Top 10, Introduction to Front-End Development, Programming with JavaScript, Introduction to SQL.
+- There are 39 certificates. The home page has the 6 featured ones, face up, and a row of tiles face down that leads to `/certifications`. That page has all of them: the 6 start face up and the other 33 face down.
+- Featured: Introduction to Front-End Development, which is the largest, Google AI Professional Certificate, OWASP API Top 10, Programming with JavaScript, JavaScript Engine (V8) and the browser, and Web Design with CSS Grid and Flexbox.
 - Google AI is one certificate, not eight. It covers applying AI to research, communication, data analysis and app building. Never present it as machine learning or AI engineering.
 - The featured ones drop on the table as the visitor scrolls, under the rules of "Playing the chain". The ones face down stay still: they only turn over when asked to.
-- Filters by platform and area, plus "flip all". The empty state is designed.
+- On `/certifications`: filters by platform and area, plus "flip all". The empty state is designed.
 - Screen readers always get the title, whichever side is up.
 - Details show the image and the credential link. The two Alura Latam certificates have no link, only the image. Never render `credentialId` or `linkedinCredentialId`.
 
 ## About
-Summary, languages and education, with no tiles to play: it is the rest after the certificates.
+Summary, how José works, languages and education, with no tiles to play: it is the rest after the certificates.
+
+- "How I work" has four short facts, not opinions or technologies. Each one can be checked in a project, and the names of the projects are links to them. The one about AI assistants only says who directs the work: the details belong to `/behind`.
 
 - A score sheet sums up years of experience, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
 - Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. The only other illustration on the site is the table of the game, with its print. The pencil is left out on phones.

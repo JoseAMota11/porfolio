@@ -1,0 +1,33 @@
+/* Pages without the hero. The header and the main grid of `globals.css` measure
+   themselves against it, so here they get its space back. */
+@layer components {
+  .inner-page {
+    grid-row: 1 / -1;
+  }
+
+  /* There is no hero name to wait for, so the header always shows its own. */
+  .page-grid:has(.inner-page) .header-name-track {
+    grid-row-start: 1;
+    margin-top: 0;
+  }
+
+  .page-grid:has(.inner-page) .header-name {
+    margin-top: 0;
+  }
+
+  .catalog {
+    padding-top: 1.5rem;
+
+    .section-intro {
+      margin-bottom: 2rem;
+    }
+  }
+
+  .catalog-back {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    text-decoration-line: underline;
+  }
+}

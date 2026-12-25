@@ -1,47 +1,19 @@
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { areas, certifications } from "../data/certifications";
-import type { CertificationArea } from "../data/types";
-import { CertificateTable } from "./CertificateTable";
-import type { Certificate } from "./CertificateTile";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getCertificates } from "../lib/certificates";
+import { CertificateHand } from "./CertificateHand";
+import { Tile } from "./Tile";
+import { TileBack } from "./TileBack";
 
-// Newest first.
-const sorted = [...certifications].sort(
-  (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
-);
-
-const countBy = (issuer: string) => sorted.filter((cert) => cert.issuer === issuer).length;
-
-const platforms = [...new Set(sorted.map(({ issuer }) => issuer))].sort(
-  (a, b) => countBy(b) - countBy(a),
-);
-
-const areaIds = Object.keys(areas) as CertificationArea[];
+// Tiles drawn in the pile, not a count of anything.
+const PILE = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export async function Certifications() {
-  const [locale, t, format] = await Promise.all([
+  const [locale, t, certificates] = await Promise.all([
     getLocale(),
     getTranslations("certifications"),
-    getFormatter(),
+    getCertificates(),
   ]);
-
-  // Credential ids stay on the server: they are never rendered.
-  const certificates = sorted.map(
-    ({ id, title, issuer, date, area, credentialUrl, image, featured }): Certificate => ({
-      id,
-      title,
-      issuer,
-      date,
-      dateLabel: format.dateTime(new Date(`${date}-01T00:00:00Z`), {
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }),
-      area,
-      credentialUrl,
-      image,
-      featured,
-    }),
-  );
+  const featured = certificates.filter((certificate) => certificate.featured);
 
   return (
     <section
@@ -51,21 +23,22 @@ export async function Certifications() {
     >
       <div className="section-intro">
         <h2 id="certifications-title">{t("title")}</h2>
-        <p>
-          {t("summary", {
-            count: sorted.length,
-            platforms: platforms.length,
-            from: sorted[sorted.length - 1].date.slice(0, 4),
-            to: sorted[0].date.slice(0, 4),
-          })}{" "}
-          {t("hint")}
-        </p>
+        <p>{t("homeSummary", { featured: featured.length, count: certificates.length })}</p>
       </div>
-      <CertificateTable
-        certificates={certificates}
-        platforms={platforms.map((name) => ({ value: name, label: name }))}
-        areas={areaIds.map((area) => ({ value: area, label: areas[area][locale] }))}
-      />
+      <div className="certificate-picks">
+        <CertificateHand certificates={featured} label={t("featured")} />
+        {/* The rest of the boneyard, face down, is on its own page. */}
+        <div className="boneyard-door">
+          <div aria-hidden="true" className="boneyard-pile">
+            {PILE.map((place) => (
+              <Tile key={place} back={<TileBack />} side="down" />
+            ))}
+          </div>
+          <Tile href={`/${locale}/certifications`} className="boneyard-link">
+            {t("viewAll", { count: certificates.length })}
+          </Tile>
+        </div>
+      </div>
     </section>
   );
 }

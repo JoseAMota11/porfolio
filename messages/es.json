@@ -1,14 +1,16 @@
 {
   "metadata": {
     "defaultTitle": "{name} — {role}",
-    "openGraphAlt": "Portafolio de {name}, {role}"
+    "openGraphAlt": "Portafolio de {name}, {role}",
+    "certificationsTitle": "Certificaciones — {name}",
+    "certificationsDescription": "Los {count} certificados de {name}, desarrollador de software, con filtros por plataforma y área: frontend, JavaScript, backend, seguridad, IA y más."
   },
   "nav": {
     "about": "Sobre mí",
     "projects": "Proyectos",
     "experience": "Experiencia",
-    "game": "La partida",
     "skills": "Habilidades",
+    "game": "La partida",
     "certifications": "Certificaciones",
     "contact": "Contacto",
     "menu": "Menú"
@@ -23,6 +25,7 @@
   },
   "about": {
     "title": "Sobre mí",
+    "methodTitle": "Cómo trabajo",
     "languagesTitle": "Idiomas",
     "educationTitle": "Educación",
     "score": {
@@ -89,10 +92,13 @@
   },
   "certifications": {
     "title": "Certificaciones",
+    "homeSummary": "{featured} de mis {count} certificados. Abre uno para verlo.",
     "summary": "{count} certificados de {platforms} plataformas, de {from} a {to}.",
     "hint": "Voltea una ficha para leerla. Abre una que esté boca arriba para ver el certificado.",
     "featured": "Certificados destacados",
     "more": "Más certificados",
+    "viewAll": "Ver los {count} certificados",
+    "backHome": "Volver al inicio",
     "platform": "Plataforma",
     "area": "Área",
     "date": "Fecha",

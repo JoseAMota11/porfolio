@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
+import { KeyPhrase } from "./KeyPhrase";
 import { ProjectRing } from "./ProjectRing";
 import { Tile } from "./Tile";
 
@@ -20,7 +21,9 @@ export async function Hero() {
 
       <div className="hero-intro">
         <p className="hero-role">{profile.title[locale]}</p>
-        <p>{profile.tagline[locale]}</p>
+        <p>
+          <KeyPhrase text={profile.tagline[locale]} phrase={profile.taglineKeyPhrase[locale]} />
+        </p>
       </div>
 
       <div className="hero-ring">

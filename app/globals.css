@@ -207,6 +207,7 @@
   .hero-actions .tile-face,
   .hero-slot .tile-face,
   .ring-center,
+  .boneyard-link .tile-face,
   .tile-caption,
   .tile-label,
   .job-head h3,
@@ -249,8 +250,7 @@
 
   /* Halves of more than 160px. */
   @container (width > 480px) {
-    .ring-loop .tile-caption,
-    .ring-technologies {
+    .ring-loop .tile-caption {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
       letter-spacing: -0.02em;
@@ -273,7 +273,7 @@
 
   /* Halves of more than 120px. */
   @container (width > 360px) {
-    .ring-hint {
+    :is(.ring-motto, .ring-purpose) {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
       letter-spacing: -0.02em;
@@ -619,34 +619,53 @@
     line-height: 1.05;
     text-align: center;
     text-wrap: balance;
+    /* Without it, letters this small are rounded wider and reach the tiles. */
+    text-rendering: geometricPrecision;
   }
 
-  .ring-hint {
-    padding-inline: 8%;
-  }
-
-  /* The center names the technologies of the tile being pointed at or focused.
-     Hover wins, so two answers never overlap. */
-  .ring-technologies {
+  .ring-motto {
+    /* Clear of the tiles on both sides. */
     padding-inline: 5%;
-    font-size: calc(var(--tile-unit) * 0.15);
+    font-size: max(0.71875rem, calc(var(--tile-unit) * 0.18));
+  }
+
+  /* The center says the purpose of the tile being pointed at or focused, and the
+     technologies that its pips mean where they fit. Hover wins, so two answers
+     never overlap. */
+  .ring-purpose {
+    gap: 0.4em;
+    padding-inline: 3%;
+    font-size: calc(var(--tile-unit) * 0.16);
     visibility: hidden;
   }
 
-  .ring-loop:has(.tile:focus-visible) .ring-hint {
+  .ring-technologies {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0;
+
+    /* Too small to be read there. Screen readers still get them. */
+    @container (width <= 360px) {
+      display: none;
+    }
+  }
+
+  .ring-loop:has(.tile:focus-visible) .ring-motto {
     visibility: hidden;
   }
 
-  .ring-loop:not(:has(.tile:hover)) .tile:focus-visible + .ring-technologies {
+  .ring-loop:not(:has(.tile:hover)) .tile:focus-visible + .ring-purpose {
     visibility: visible;
   }
 
   @media (hover: hover) {
-    .ring-loop:has(.tile:hover) .ring-hint {
+    .ring-loop:has(.tile:hover) .ring-motto {
       visibility: hidden;
     }
 
-    .tile:hover + .ring-technologies {
+    .tile:hover + .ring-purpose {
       visibility: visible;
     }
   }
@@ -778,6 +797,10 @@
     margin-bottom: 0.375rem;
   }
 
+  .hero-intro {
+    line-height: 1.4;
+  }
+
   .hero-ring {
     justify-self: center;
     padding-block: 1.75rem 2.25rem;
@@ -814,6 +837,24 @@
   .hero-facts {
     margin-top: 0.75rem;
     font-weight: 500;
+
+    /* Phones: side by side, so availability stays on the first screen. */
+    @media (width < 48rem) and (orientation: portrait) {
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+
+      p {
+        max-width: 8rem;
+      }
+
+      .hero-slot {
+        flex: none;
+        margin-top: 0;
+      }
+    }
   }
 
   /* The place of a tile that has not been played yet. */
@@ -988,7 +1029,8 @@
 
     .hero-intro {
       grid-area: 1 / 3;
-      font-size: 1.25rem;
+      /* Small enough for the last name to end near the bottom of the ring. */
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
     }
 
     .hero-role {
@@ -1058,7 +1100,7 @@
     gap: 0.5rem;
     margin-bottom: 3rem;
 
-    h2 {
+    :is(h1, h2) {
       font-size: 3.25rem;
       line-height: 0.95;
 
@@ -1221,6 +1263,15 @@
     align-items: center;
     font-weight: 700;
     text-underline-offset: 0.3em;
+  }
+
+  .project-note {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+
+    a {
+      text-underline-offset: 0.2em;
+    }
   }
 
   /* Flat on purpose: only tiles have a body. */
@@ -1394,7 +1445,7 @@
     .section-intro {
       margin-bottom: 4rem;
 
-      h2 {
+      :is(h1, h2) {
         font-size: 5.5rem;
       }
     }
@@ -1570,25 +1621,31 @@
     display: grid;
     gap: 0.625rem;
 
+    /* What the job was about comes first, and it is what gets read. */
+    li:first-child {
+      font-size: 1.1875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-wrap: pretty;
+    }
+
     strong {
       font-weight: 800;
     }
   }
 
-  /* Labels, not buttons: small and with no pointer. */
+  /* One quiet line: the technologies back the work, they are not the headline. */
   .job-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-    margin-top: 0.875rem;
+    margin-top: 0.75rem;
     font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.45;
 
     li {
-      padding: 0.1875rem 0.5rem;
-      border-radius: 0.25rem;
-      background-color: var(--color-table-shade);
+      display: inline;
+
+      &:not(:last-child)::after {
+        content: ", ";
+      }
     }
   }
 
@@ -1750,10 +1807,18 @@
 
       .job-highlights {
         gap: 0.375rem;
+
+        li:first-child {
+          font-size: 1.125rem;
+
+          @media (width >= 90rem) {
+            font-size: 1.25rem;
+          }
+        }
       }
 
       .job-stack {
-        margin-top: 0.625rem;
+        margin-top: 0.5rem;
       }
     }
   }
@@ -2595,6 +2660,75 @@
     }
   }
 
+  /* On the home page: the featured ones and the door to the rest, which is a row
+     of tiles face down. The whole row is the link. */
+  .boneyard-door {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    margin: 1.75rem calc(var(--margin) * -1) 0;
+    padding-inline: var(--margin);
+    overflow-x: clip;
+  }
+
+  .boneyard-pile {
+    --tile-unit: 5.25rem;
+    display: grid;
+    grid-area: 1 / 1;
+    grid-auto-columns: 9.5rem;
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    padding-block: 0.75rem 1.5rem;
+
+    .tile {
+      height: 6.25rem;
+
+      &:nth-child(3n + 1) {
+        --angle: -5deg;
+      }
+
+      &:nth-child(3n + 2) {
+        --angle: 4deg;
+        translate: 0 0.375rem;
+      }
+
+      &:nth-child(3n) {
+        --angle: -9deg;
+        translate: 0 -0.25rem;
+      }
+    }
+
+    .tile-face {
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .boneyard-link.tile {
+    --tile-unit: 4rem;
+    grid-area: 1 / 1;
+    z-index: 1;
+    justify-self: center;
+    width: max-content;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2rem -100vw;
+    }
+
+    .tile-face {
+      min-height: var(--tile-unit);
+      padding-inline: 1.25rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+    }
+  }
+
   /* Small screens: a table wider than the phone, pushed with a finger. Its
      height is the same with the tiles up or down. */
   .certificate-boneyard {
@@ -2742,7 +2876,7 @@
   }
 
   .details-text {
-    h3 {
+    h2 {
       font-size: 1.625rem;
       line-height: 1.05;
     }
@@ -2885,7 +3019,7 @@
     .details-text {
       grid-area: text;
 
-      h3 {
+      h2 {
         font-size: 2.125rem;
         line-height: 1;
       }
@@ -2910,6 +3044,30 @@
     .certificate-action {
       grid-area: 1 / 2;
       margin-top: 0;
+    }
+
+    /* Home page: the lead takes two rows, and the door closes the third. */
+    .certificate-picks {
+      display: grid;
+      grid-auto-rows: minmax(12.5rem, auto);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+
+      > .certificate-hand > .certificate:nth-child(n) {
+        grid-column: span 1;
+        grid-row: span 1;
+
+        &[data-lead="true"] {
+          grid-column: span 2;
+          grid-row: span 2;
+        }
+      }
+    }
+
+    .boneyard-door {
+      grid-column: 2 / -1;
+      margin: 0 calc(var(--margin) * -1) 0 0;
+      padding-inline: 1rem 0;
     }
 
     /* One table: the tiles lie around the featured ones. */
@@ -3019,6 +3177,40 @@
     font-weight: 500;
     line-height: 1.4;
     text-wrap: pretty;
+  }
+
+  /* Four short facts, each one with the project that backs it. */
+  .about-method {
+    display: grid;
+    gap: 1rem;
+
+    h3 {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    dl {
+      display: grid;
+      gap: 1.25rem 3rem;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    dt {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    dd {
+      max-width: 40ch;
+      text-wrap: pretty;
+    }
+
+    a {
+      text-underline-offset: 0.2em;
+    }
   }
 
   .about-facts {
@@ -3628,7 +3820,7 @@
     @media (width >= 78rem) {
       .about {
         grid-template-columns: 1fr minmax(0, 44rem);
-        grid-template-rows: auto auto 1fr;
+        grid-template-rows: auto auto auto 1fr;
       }
 
       .about > .table-scene {
@@ -3636,14 +3828,14 @@
       }
 
       .scene-sheet {
-        grid-area: 2 / 1 / span 2;
+        grid-area: 2 / 1 / span 3;
         align-self: start;
         width: 20rem;
         margin-top: 1rem;
       }
 
       .scene-play {
-        grid-area: 3 / 2;
+        grid-area: 4 / 2;
         align-self: end;
         padding-left: 0;
       }
