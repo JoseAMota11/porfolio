@@ -19,7 +19,7 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 - **A playable domino table.** A full set of 28 tiles, each one two technologies I used together in a project or job. You play one side and the table answers with the other three.
 - **Two languages.** `/` redirects by browser language. The switcher keeps the path and section, and missing translation keys fail the type check.
 - **Content apart from UI.** Everything about me lives in typed files under `data/`.
-- **CSS-only motion.** It responds to user actions, except for the ring that closes on the first load, and it respects `prefers-reduced-motion`.
+- **CSS-only motion.** It responds to user actions, except for the ring that closes on the first load and the tiles that are played as you scroll, and it respects `prefers-reduced-motion`.
 - **Accessible.** Keyboard and screen reader support, WCAG AA contrast.
 
 ## Run it
