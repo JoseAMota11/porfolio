@@ -1643,13 +1643,13 @@
      themselves. The name is the largest thing in the row. */
   @media (width >= 78rem) {
     .experience {
-      --tile-unit: 8.75rem;
+      --tile-unit: 9.25rem;
     }
 
     .jobs {
       grid-template-columns: calc(var(--tile-unit) * 2.5) minmax(0, 18rem) minmax(0, 1fr);
       grid-template-rows: repeat(5, minmax(calc(var(--tile-unit) * 1.5), auto));
-      gap: 0 2rem;
+      gap: 0 1.5rem;
       padding-block: calc(var(--tile-unit) * 0.25);
 
       @media (width >= 90rem) {
@@ -1740,7 +1740,7 @@
         /* A long text may use the space between rows, but never stretch its
            row: that would pull the tiles apart. */
         margin-block: -1rem;
-        font-size: 0.9375rem;
+        font-size: 0.875rem;
         line-height: 1.4;
 
         @media (width >= 90rem) {
@@ -2994,6 +2994,7 @@
 
   .about {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 5rem;
   }
@@ -3132,6 +3133,7 @@
 
   .table-scene {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     margin-top: 1rem;
 
