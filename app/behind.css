@@ -427,6 +427,7 @@
     h3 {
       font-size: 1.5rem;
       line-height: 1.1;
+      text-wrap: balance;
 
       a {
         display: inline-block;
@@ -601,7 +602,8 @@
         column-gap: 6rem;
 
         h2 {
-          font-size: 6rem;
+          /* "Laboratorio" fits its column in one piece. */
+          font-size: min(8vw, 6rem);
         }
 
         p {

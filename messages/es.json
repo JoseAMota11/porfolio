@@ -429,7 +429,8 @@
     "backToTop": "Volver arriba",
     "knockOver": "Tumbar las fichas de {name}",
     "standUp": "Levantar las fichas de {name}",
-    "behind": "Detrás del portafolio"
+    "behind": "Detrás del portafolio",
+    "here": "(página actual)"
   },
   "notFound": {
     "metaTitle": "Página no encontrada (404)",

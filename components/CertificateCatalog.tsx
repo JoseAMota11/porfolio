@@ -22,7 +22,7 @@ export async function CertificateCatalog() {
 
   return (
     <section aria-labelledby="catalog-title" className="certifications catalog page-width">
-      <a href={`/${locale}#certifications`} className="quiet-link catalog-back">
+      <a href={`/${locale}#certifications`} className="catalog-back">
         {t("backHome")}
       </a>
       <div className="section-intro">

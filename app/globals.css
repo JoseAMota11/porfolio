@@ -47,6 +47,13 @@
 
   a {
     text-decoration-line: underline;
+
+    /* A link that is already underlined answers with a thicker line. */
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-thickness: max(2px, 0.14em);
+      }
+    }
   }
 
   ::selection {
@@ -1165,6 +1172,7 @@
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: 0;
+    text-wrap: balance;
   }
 
   /* The chain runs off the right edge of the screen: the game goes on. */
@@ -3399,11 +3407,11 @@
      last one falls past the margin and the edge of the screen cuts it off. */
   .closing-name {
     container-type: inline-size;
-    padding: 0.75rem 1.25rem 2rem;
+    padding: 0 1.25rem 0.125rem;
     overflow-x: clip;
 
     @media (width >= 48rem) {
-      padding: 1.5rem 2.5rem 3rem;
+      padding-inline: 2.5rem;
     }
 
     button {
@@ -3413,10 +3421,101 @@
       display: block;
       width: 100%;
       /* A tile is taller while it turns on its corner. Below, its body. */
-      padding-block: calc(var(--tile) * 0.32) calc(var(--tile) * 0.16);
+      padding-block: calc(var(--tile) * 0.32) calc(var(--tile) * 0.14);
       border-radius: calc(var(--tile) * 0.13);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* It is as wide as the name, not as the text of the page. */
+  .footer-edge {
+    padding: 0.5rem 1.25rem 0.875rem;
+    border-top: 2px solid var(--color-pip);
+    background-color: var(--color-table-shade);
+
+    p {
+      font-size: 0.875rem;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    @media (width >= 40rem) {
+      padding-bottom: 1.25rem;
+    }
+
+    @media (width >= 48rem) {
+      padding-inline: 2.5rem;
+    }
+
+    @media (width >= 64rem) {
+      display: flex;
+      flex-direction: row-reverse;
+      min-height: 4.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 0.5rem;
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  /* With large letters the links wrap, and nothing leaves the screen. */
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    column-gap: 1rem;
+
+    @media (width >= 40rem) {
+      ul {
+        display: flex;
+        column-gap: 2.5rem;
+      }
+    }
+
+    @media (width >= 64rem) {
+      column-gap: 2.5rem;
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      padding-inline: 0.75rem;
+      margin-inline: -0.75rem;
+      border-radius: 0.375rem;
+
+      &:active {
+        background-color: var(--color-pip);
+      }
+    }
+  }
+
+  .footer-here {
+    display: none;
+  }
+
+  .page-grid:has(.recruiter) .footer-links a[href$="/recruiter"],
+  .page-grid:has(.behind-opening) .footer-links a[href$="/behind"] {
+    text-decoration-line: underline;
+
+    &:not(:hover) {
+      text-decoration-thickness: 1px;
+    }
+
+    /* Only for screen readers: the line already says it on the screen. */
+    .footer-here {
+      position: absolute;
+      display: block;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 
@@ -3751,7 +3850,7 @@
 
     .contact {
       gap: 1.5rem;
-      padding-block: 3rem 2.75rem;
+      padding-block: 7rem 2.75rem;
     }
 
     .play-status {

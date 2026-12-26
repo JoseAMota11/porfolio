@@ -16,10 +16,21 @@
   }
 
   .catalog {
-    padding-top: 1.5rem;
+    padding-top: 1rem;
 
     .section-intro {
       margin-bottom: 2rem;
+
+      /* The size it already has on large screens. */
+      @media (48rem <= width < 78rem) {
+        h1 {
+          font-size: 5.5rem;
+        }
+      }
+    }
+
+    @media (width >= 64rem) {
+      padding-top: 1.5rem;
     }
   }
 
@@ -28,6 +39,6 @@
     min-height: 2.75rem;
     align-items: center;
     margin-bottom: 1rem;
-    text-decoration-line: underline;
+    text-underline-offset: 0.3em;
   }
 }

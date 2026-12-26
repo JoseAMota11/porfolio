@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { dropName, siteFall } from "../lib/lab/topple";
 import { FallRow } from "./FallRow";
@@ -68,6 +68,8 @@ export function ChainFall() {
         </div>
         {(["gap", "height"] as const).map((size) => {
           const value = t("unit", { value: sizes[size].toFixed(2) });
+          const { min, max } = RANGES[size];
+          const filled = `${((sizes[size] - min) / (max - min)) * 100}%`;
           return (
             <div key={size} className="lab-control">
               <label htmlFor={`${id}-${size}`}>{t(size)}</label>
@@ -77,6 +79,7 @@ export function ChainFall() {
                 {...RANGES[size]}
                 value={sizes[size]}
                 aria-valuetext={value}
+                style={{ "--filled": filled } as CSSProperties}
                 onChange={(event) => setSizes({ ...sizes, [size]: Number(event.target.value) })}
               />
               <p aria-hidden="true">{value}</p>

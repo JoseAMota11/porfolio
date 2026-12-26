@@ -124,6 +124,10 @@
       columns: 2;
     }
 
+    li {
+      break-inside: avoid;
+    }
+
     a {
       display: flex;
       min-height: 2.75rem;

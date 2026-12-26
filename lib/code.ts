@@ -8,3 +8,13 @@ export const getCodeUrl = (path: string) =>
   `${repositoryUrl}/blob/${releaseTag}/${encodeURI(path)}`;
 
 export const getFileName = (path: string) => path.split("/").at(-1)!;
+
+/** The names of files that are listed together. Two with the same name also say their folder. */
+export function getFileNames(paths: string[]) {
+  const names = paths.map(getFileName);
+  return paths.map((path, index) =>
+    names.indexOf(names[index]) === names.lastIndexOf(names[index])
+      ? names[index]
+      : path.split("/").slice(-2).join("/"),
+  );
+}

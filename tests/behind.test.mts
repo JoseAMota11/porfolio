@@ -7,7 +7,7 @@ import { nextMove } from "../data/nextMove";
 import { notes } from "../data/notes";
 import { profile } from "../data/profile";
 import type { Localized } from "../data/types";
-import { getCodeUrl, getFileName } from "../lib/code";
+import { getCodeUrl, getFileName, getFileNames } from "../lib/code";
 import { experimentPath, notePath, pagePaths } from "../lib/pages";
 import en from "../messages/en.json" with { type: "json" };
 import es from "../messages/es.json" with { type: "json" };
@@ -88,6 +88,11 @@ test("a link to the code goes to the published version", () => {
     "https://github.com/JoseAMota11/porfolio/blob/v2.1/app/%5Blocale%5D/page.tsx",
   );
   assert.equal(getFileName("lib/lab/games.ts"), "games.ts");
+  assert.deepEqual(getFileNames(["src/content/cases.ts", "src/lib/cases.ts", "src/lib/sources.ts"]), [
+    "content/cases.ts",
+    "lib/cases.ts",
+    "sources.ts",
+  ]);
 });
 
 test("the names of the sections and the titles fit in a search result", () => {

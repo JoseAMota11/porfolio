@@ -66,9 +66,11 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Page order
 Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, The next move, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`.
+On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`. The next move and Contact keep the same 7rem, measured from the flag of About. In Spanish, at 375 px, the whole page is 15,148 px and its limit is 15,149.
 
-Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` with the pages that hang from it, and `/recruiter`.
+Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` with the pages that hang from it, and `/recruiter`. All of them start with the same underlined link back, at the same height. Only `/recruiter` has it higher, so its first screen has the contact links.
+
+A link that is always underlined answers with a thicker line, from the base styles. Those with a color or a body of their own have their own answer.
 
 ## Hero: the ring
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project. The role stays "Software Developer"; the tagline opens with the frontend specialty, in bold, and then says the backend.
@@ -300,6 +302,8 @@ A blank tile, with no pips, copies the email, with copied and error states. The 
 - When it drops in, "¡Capicúa!" (the winning tile that fits both ends) is called out in accent, in the room the tile leaves above its place. It is decorative and hidden from screen readers, which get the copied status.
 - The result stays until the tile is pressed again. Nothing moves on a timer.
 - The page closes with "José Mota" whole, from margin to margin, inside the footer: one standing tile per letter, with no pips. The row is a single button. Pressing it knocks the tiles over in a chain, each one resting on the next, and the edge of the screen cuts the last one off. Pressing it again stands them up. The letters are hidden from screen readers and the button says what it does.
+- The name stands on a strip of felt, the same as the header's: the page opens and closes with it. The strip has the copyright and three links (`/behind`, `/recruiter` and back to top), and it is as wide as the name, not as the text of the page. On large screens the copyright is on the left and the links on the right.
+- The link to the page being read is underlined, and says so to screen readers. It is done with `:has()` in the styles, because the footer is in the layout and does not know its page.
 
 ## 404, icons and Open Graph
 - The 404 follows the locale that `proxy.ts` puts in the request, so it is rendered per request. Its last tile is cut by the right edge of the screen.

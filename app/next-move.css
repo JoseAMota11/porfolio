@@ -5,7 +5,7 @@
     display: grid;
     gap: 1.25rem;
     /* On phones the flag of About hangs below its section. */
-    padding-top: 2.75rem;
+    padding-top: 7.1875rem;
     overflow-x: clip;
 
     h2 {
