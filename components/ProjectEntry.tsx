@@ -1,5 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Project } from "../data/types";
+import { hasCaseStudy } from "../lib/caseStudies";
+import { caseStudyPath } from "../lib/pages";
+import { DemoNote } from "./DemoNote";
 import { ExternalLink } from "./ExternalLink";
 import { ProjectChain, type ChainPlace } from "./ProjectChain";
 import { ProjectShot } from "./ProjectShot";
@@ -23,7 +26,6 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
     getLocale(),
     getTranslations("projects"),
   ]);
-  const { demoNote } = project;
   const name = project.name[locale];
   const [title, subtitle] = name.split(" — ");
 
@@ -81,18 +83,16 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
               <span className="sr-only">: {name}</span>
             </ExternalLink>
           </li>
+          {hasCaseStudy(project.id) && (
+            <li>
+              <a href={`/${locale}${caseStudyPath(project.id)}`} className="project-repo">
+                {t("viewCase")}
+                <span className="sr-only">: {name}</span>
+              </a>
+            </li>
+          )}
         </ul>
-        {demoNote && (
-          <p className="project-note">
-            {demoNote.text[locale]}
-            {demoNote.link && (
-              <>
-                {" "}
-                <ExternalLink href={demoNote.link.url}>{demoNote.link.label[locale]}</ExternalLink>
-              </>
-            )}
-          </p>
-        )}
+        <DemoNote note={project.demoNote} />
       </div>
     </article>
   );

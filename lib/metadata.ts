@@ -11,6 +11,8 @@ type PageMetadata = {
   description: string;
   siteName: string;
   imageAlt: string;
+  // The page has its own `opengraph-image`. Otherwise it shares the one of the home page.
+  hasOwnImage?: boolean;
 };
 
 /** Canonical and alternates of a page. The sitemap uses the same ones. */
@@ -32,10 +34,17 @@ export function getPageMetadata({
   description,
   siteName,
   imageAlt,
+  hasOwnImage = false,
 }: PageMetadata): Metadata {
   const url = `/${locale}${path}`;
   const images = [
-    { url: `/${locale}/opengraph-image/og`, width: 1200, height: 630, type: "image/png", alt: imageAlt },
+    {
+      url: `${hasOwnImage ? url : `/${locale}`}/opengraph-image/og`,
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: imageAlt,
+    },
   ];
 
   return {

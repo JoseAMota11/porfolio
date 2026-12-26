@@ -43,7 +43,78 @@
     "stackLabel": "Tecnologías",
     "viewDemo": "Demo",
     "viewRepo": "Código fuente",
-    "previewAlt": "Captura de pantalla de {name}"
+    "previewAlt": "Captura de pantalla de {name}",
+    "viewCase": "Cómo se hizo"
+  },
+  "caseStudy": {
+    "metaTitle": "{project}: caso de estudio — {name}",
+    "imageAlt": "Caso de estudio de {project}, por {name}",
+    "back": "Proyectos",
+    "contents": "En esta página",
+    "evidence": "Archivos que lo respaldan",
+    "version": "Versión",
+    "versionText": "El código del {date}. Los enlaces junto al texto llevan a los archivos que lo respaldan.",
+    "tradeOff": "A cambio:",
+    "nextTitle": "Siguiente proyecto",
+    "nextShared": "{technology} une {project} con {next}.",
+    "allProjects": "Todos los proyectos",
+    "slip": {
+      "caption": "Un sueldo de {gross}, con fecha del {date}",
+      "concept": "Concepto",
+      "source": "Fuente oficial",
+      "amount": "Monto",
+      "note": "Sueldo inventado. Puedes repetirlo en la <demo>calculadora</demo>."
+    },
+    "caps": {
+      "caption": "El mismo bruto, {gross}. El tope de salud pasó de {before} a {after}, y el neto bajó {difference}.",
+      "net": "Neto al {date}"
+    },
+    "steps": {
+      "caption": "Neto por cada centavo de bruto, de {from} a {to}, con las reglas de febrero de 2026.",
+      "gross": "Bruto",
+      "net": "Neto"
+    },
+    "readers": {
+      "caption": "Lo que recibe cada uno de la API, en códigos HTTP",
+      "request": "Petición",
+      "owner": "Ana, la dueña",
+      "other": "Luis, otra cuenta",
+      "missing": "Un libro que no existe",
+      "note": "Respuestas reales de la API, ejecutada en mi computadora con dos cuentas inventadas. Un 200 o un 201 significa que funcionó."
+    },
+    "versions": {
+      "caption": "La misma aplicación, con dos años de diferencia",
+      "part": "Parte",
+      "before": "2024",
+      "after": "2026"
+    },
+    "squat": {
+      "knee": "Rodilla a {angle}°",
+      "note": "Sentadilla trasera con barra, con las coordenadas y el ángulo que usa Forma. El muslo está marcado porque este ejercicio trabaja los cuádriceps y los glúteos."
+    },
+    "muscles": {
+      "front": "Delante",
+      "back": "Detrás",
+      "routine": "La rutina",
+      "sets": "{count} series",
+      "muscle": "Músculo",
+      "received": "Series que recibe",
+      "note": "La plantilla «{name}» de Forma. Cuanto más oscuro el músculo, más series recibe.",
+      "template": "Cuerpo completo base A"
+    },
+    "claims": {
+      "supported": "Respaldada",
+      "partial": "Parcialmente respaldada",
+      "unsupported": "Sin respaldo",
+      "insufficient": "Evidencia insuficiente",
+      "note": "Fragmentos de un <demo>caso preparado</demo>. Fuente: <source>{organization}</source>. Las conclusiones son borradores sin revisión profesional, y no son un consejo médico."
+    },
+    "gap": {
+      "part": "Parte",
+      "message": "El mensaje dice",
+      "study": "Lo que se estudió",
+      "note": "Fuente: <source>{organization}</source>."
+    }
   },
   "experience": {
     "title": "Experiencia",

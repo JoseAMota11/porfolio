@@ -42,6 +42,86 @@ export type Project = {
   phoneImage?: string;
 };
 
+// A real capture of the product. Phones download only their own.
+export type CaseShot = {
+  image: string;
+  width: number;
+  height: number;
+  phoneImage: string;
+  phoneWidth: number;
+  phoneHeight: number;
+  alt: Localized;
+  caption?: Localized;
+};
+
+// Drawings made for one case, with their own data. `CaseFigure` has the component
+// of each one.
+export type CaseFigureId =
+  | "salary-slip"
+  | "cap-change"
+  | "cent-steps"
+  | "two-readers"
+  | "two-versions"
+  | "squat-rep"
+  | "muscle-sets"
+  | "message-claims"
+  | "study-gap";
+
+// Files of the repository that back a text, as paths from its root. They are
+// read at the commit of the case, so the links never change.
+type Backed = { evidence?: string[] };
+
+export type CasePoint = Backed & {
+  title: Localized;
+  text: Localized;
+  figure?: CaseFigureId;
+  // What the decision costs.
+  tradeOff?: Localized;
+};
+
+// A place where part of the product runs, with what happens in it, in order.
+export type CaseZone = {
+  name: Localized;
+  // Only happens when the user asks for it.
+  optional?: boolean;
+  // Another path, and not the next stop of the one above.
+  apart?: boolean;
+  steps: { name: Localized; text: Localized }[];
+};
+
+export type CaseBlock =
+  | ({ kind: "text"; text: Localized } & Backed)
+  | { kind: "points"; points: CasePoint[] }
+  | { kind: "flow"; zones: CaseZone[]; caption: Localized }
+  | { kind: "shot"; shot: CaseShot }
+  | { kind: "figure"; figure: CaseFigureId };
+
+export type CaseSection = {
+  // Anchor, the same in both languages.
+  id: string;
+  // Short name for the index of the page.
+  label: Localized;
+  title: Localized;
+  // Long reading goes on paper, and drawings can go straight on the table.
+  surface: "paper" | "table";
+  blocks: CaseBlock[];
+};
+
+// Name, purpose, tile and links come from the project with the same id.
+export type CaseStudy = {
+  projectId: string;
+  // The version it talks about.
+  commit: string;
+  commitDate: string; // YYYY-MM-DD
+  // The need behind the product, in one or two sentences.
+  lead: Localized;
+  // For search results: 160 characters at most.
+  description: Localized;
+  facts: { term: Localized; text: Localized }[];
+  shot: CaseShot;
+  sections: CaseSection[];
+};
+
 // Ids of the projects, jobs and certificates that use the skill in `data/`.
 export type SkillEvidence = {
   projects?: string[];

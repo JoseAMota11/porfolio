@@ -69,7 +69,7 @@ export const projects: Project[] = [
       "SQLite",
       "JWT",
     ],
-    websiteUrl: "https://read-group-challenge.vercel.app",
+    websiteUrl: "https://readstack-app.vercel.app/",
     demoNote: {
       text: { en: "The demo asks you to sign in.", es: "La demo pide iniciar sesión." },
       link: {
@@ -126,8 +126,8 @@ export const projects: Project[] = [
     },
     purpose: { en: "Check claims with evidence", es: "Contrastar con evidencia" },
     description: {
-      en: "Academic prototype that teaches people to check social media claims about anxiety and depression against scientific sources. Each case breaks a piece of content into claims and shows the conclusion, the reasoning, the source, and its limits. The prototype also includes an experimental AI verification pipeline that is not public yet. I developed it on my own for a group of INTEC students.",
-      es: "Prototipo académico que enseña a contrastar con fuentes científicas lo que se dice en redes sobre ansiedad y depresión. Cada caso separa el contenido en afirmaciones y muestra la conclusión, el razonamiento, la fuente y sus límites. El prototipo también incluye un flujo experimental de verificación con IA que todavía no es público. Lo desarrollé yo solo para un grupo de estudiantes del INTEC.",
+      en: "Academic prototype that teaches people to check social media claims about anxiety and depression against scientific sources. Each case breaks a piece of content into claims and shows the conclusion, the reasoning, the source, and its limits. The prototype also includes an experimental AI verification pipeline that is not public yet. I directed its development with AI assistants, in response to an academic need.",
+      es: "Prototipo académico que enseña a contrastar con fuentes científicas lo que se dice en redes sobre ansiedad y depresión. Cada caso separa el contenido en afirmaciones y muestra la conclusión, el razonamiento, la fuente y sus límites. El prototipo también incluye un flujo experimental de verificación con IA que todavía no es público. Dirigí su desarrollo con asistentes de IA, como respuesta a una necesidad académica.",
     },
     stack: [
       "Next.js",

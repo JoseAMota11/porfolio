@@ -66,7 +66,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Page order
 Hero, Projects, Experience, Skills, The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. The first one is `/certifications`.
+Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications` and the case studies.
 
 ## Hero: the ring
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project. The role stays "Software Developer"; the tagline opens with the frontend specialty, in bold, and then says the backend.
@@ -98,7 +98,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Order: Forma (3-5) > ReadStack (5-4) > Devengo (4-6) > VerificaMente (6-3).
 - Each number joins two projects that both use it: 5 Forma and ReadStack, 4 ReadStack and Devengo, 6 Devengo and VerificaMente, 3 VerificaMente and Forma.
 - VerificaMente is an academic prototype. Automatic verification is not public, so never present it as available. No medical claims and no implied INTEC endorsement.
-- José developed VerificaMente for a group of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
+- José directed the development of VerificaMente with AI assistants, for a course project of INTEC students. He did not study at INTEC, so nothing on the site may imply it.
 - The technology name is printed on each half of the tile.
 - Every project shows its tile, screenshot, description, stack, demo and repo without any interaction.
 - Each screenshot is on the face of a large tile with no pips, with the stack printed below it. The screenshot opens the demo. Pointing at it or at the demo button lifts the tile, and pressing either pushes it down. For keyboards and screen readers there is one link, the demo button.
@@ -113,6 +113,27 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Once per visit (`sessionStorage`), and never when scrolling back up. Tiles already passed by a fast scroll, an anchor link, a reload or a language switch are simply in place.
 - The finished chain is shown with `prefers-reduced-motion`, without JavaScript, or if the page was painted before the script ran. A tile that was already painted is never hidden.
 - The animation is CSS. A short inline script marks the tiles, with one small `IntersectionObserver`, the only one allowed on the site.
+
+### Case studies
+`/projects/<project>` tells how a project was built. A project has a sitemap entry and a "How it was built" link only when its case is in `data/caseStudies.ts`, and each case has its own folder in `app/[locale]/projects/`. They are static segments and not a `[slug]`, so the whole case is in the shell of its page and any other address is a real 404.
+
+- Two surfaces with one meaning each. A tile is what opens or continues: the product, its pips, the next project. Paper is what is read: square corners, ruled lines and no pips, like the score sheet in About.
+- Sections in a row on paper are one sheet. What the case wants to be remembered for goes straight on the table, drawn large.
+- The opening is the product: name, need, demo, code, a whole capture on a large tile, and the tile of the project lying against it. On phones the pips are left out and the capture is a phone one.
+- Every technical claim has its files next to it, on the margin of the sheet, linked at a fixed commit. The commit and its date are at the top.
+- Each decision says what it costs, and every case has its limits.
+- Figures are drawn for one case, with real data of the product, and are also a table or a list for screen readers. The accent marks one kind of thing in a drawing on the table, never on paper: the net pay in Devengo, the only copy of the book in ReadStack, the part that works in Forma, the word that decides in VerificaMente.
+- Captures use made-up data and say so.
+- The page closes with the chain: the tile of the project touches the next one. Its link goes to the case of that project, or to its place on the home page while it has none.
+- Nothing moves. The index stays beside the text from 64rem and is two columns above it below that.
+- In a flow, an arrow joins a zone with the one above. Two paths that do not touch are zones `apart`, without the arrow, and a dashed border means optional or turned off.
+- Rules in `app/case-study.css`. No client components.
+- To add a case:
+  1. Write `data/cases/<project>.ts`, with the commit it was read at, and add it to `data/caseStudies.ts`. The home page, the sitemap and the chain follow from there.
+  2. Copy a folder of `app/[locale]/projects/` and change the project in its two files.
+  3. Put its captures, wide and phone, in `public/projects/cases/`.
+  4. Give it its own order of sections and its own figure: an id in `CaseFigureId`, a component in `CaseFigure`, its styles, and its labels in `caseStudy` of both message files. Compare two sides with `CaseCompare`.
+  5. Test its figures in `tests/caseStudies.test.mts`. The general rules already run for every case.
 
 ## Experience
 - Pips are years: the last digit of the end year and of the start year. Most recent job first:
@@ -203,7 +224,8 @@ A blank tile, with no pips, copies the email, with copied and error states. The 
 ## 404, icons and Open Graph
 - The 404 follows the locale that `proxy.ts` puts in the request, so it is rendered per request. Its last tile is cut by the right edge of the screen.
 - The browser icon is the ring without pips, drawn on a 16 px grid. The Apple icon and the Open Graph image use the full ring.
-- The Open Graph image reads `assets/LilitaOne-Regular.ttf` (OFL license), because `next/font` does not reach generated images.
+- Each case study has its own Open Graph image, with its purpose, its name and its tile.
+- The Open Graph images read `assets/LilitaOne-Regular.ttf` (OFL license), because `next/font` does not reach generated images.
 
 ## Quality bar
 - Mobile is designed on its own terms, not a shrunken desktop.

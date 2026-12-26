@@ -43,7 +43,78 @@
     "stackLabel": "Stack",
     "viewDemo": "Live demo",
     "viewRepo": "Source code",
-    "previewAlt": "Preview screenshot of {name}"
+    "previewAlt": "Preview screenshot of {name}",
+    "viewCase": "How it was built"
+  },
+  "caseStudy": {
+    "metaTitle": "{project}: case study — {name}",
+    "imageAlt": "Case study of {project}, by {name}",
+    "back": "Projects",
+    "contents": "On this page",
+    "evidence": "Files that back it",
+    "version": "Version",
+    "versionText": "The code of {date}. The links next to the text lead to the files behind it.",
+    "tradeOff": "In exchange:",
+    "nextTitle": "Next project",
+    "nextShared": "{technology} joins {project} and {next}.",
+    "allProjects": "All projects",
+    "slip": {
+      "caption": "A salary of {gross}, paid on {date}",
+      "concept": "Concept",
+      "source": "Official source",
+      "amount": "Amount",
+      "note": "Made-up salary. You can repeat it in the <demo>calculator</demo>."
+    },
+    "caps": {
+      "caption": "The same gross, {gross}. The cap for health went from {before} to {after}, and the net dropped by {difference}.",
+      "net": "Net on {date}"
+    },
+    "steps": {
+      "caption": "Net for each cent of gross, from {from} to {to}, with the rules of February 2026.",
+      "gross": "Gross",
+      "net": "Net"
+    },
+    "readers": {
+      "caption": "What each one gets from the API, as HTTP codes",
+      "request": "Request",
+      "owner": "Ana, the owner",
+      "other": "Luis, another account",
+      "missing": "A book that does not exist",
+      "note": "Real answers of the API, run on my computer with two made-up accounts. A 200 or a 201 means that it worked."
+    },
+    "versions": {
+      "caption": "The same application, two years apart",
+      "part": "Part",
+      "before": "2024",
+      "after": "2026"
+    },
+    "squat": {
+      "knee": "Knee at {angle}°",
+      "note": "Barbell back squat, with the coordinates and the angle that Forma uses. The thigh is marked because this exercise works the quads and the glutes."
+    },
+    "muscles": {
+      "front": "Front",
+      "back": "Back",
+      "routine": "The routine",
+      "sets": "{count} sets",
+      "muscle": "Muscle",
+      "received": "Sets it gets",
+      "note": "The “{name}” template of Forma. The darker the muscle, the more sets it gets.",
+      "template": "Full-Body Foundational A"
+    },
+    "claims": {
+      "supported": "Supported",
+      "partial": "Partially supported",
+      "unsupported": "Not supported",
+      "insufficient": "Insufficient evidence",
+      "note": "Fragments of a <demo>prepared case</demo>, translated from Spanish. Source: <source>{organization}</source>. The conclusions are drafts with no professional review, and they are not medical advice."
+    },
+    "gap": {
+      "part": "Part",
+      "message": "The message says",
+      "study": "What was studied",
+      "note": "Source: <source>{organization}</source>."
+    }
   },
   "experience": {
     "title": "Experience",
