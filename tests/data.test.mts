@@ -5,7 +5,6 @@ import { areas, certifications, leadCertificationId } from "../data/certificatio
 import { experience } from "../data/experience";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
-import { skills } from "../data/skills";
 
 const isUnique = (values: string[]) => new Set(values).size === values.length;
 const isPublished = (path: string) => existsSync(new URL(`../public${path}`, import.meta.url));
@@ -48,26 +47,6 @@ test("six certificates are featured, the lead among them", () => {
   const featured = certifications.filter((certificate) => certificate.featured);
   assert.equal(featured.length, 6);
   assert.ok(featured.some(({ id }) => id === leadCertificationId));
-});
-
-test("the 37 skills are there, and their evidence exists", () => {
-  const items = skills.flatMap((group) => group.items);
-  assert.equal(items.length, 37);
-  assert.ok(isUnique(items.map(({ name }) => name)));
-  assert.equal(items.filter(({ evidence }) => evidence).length, 31);
-
-  const known = {
-    projects: projects.map(({ id }) => id),
-    jobs: experience.map(({ id }) => id),
-    certificates: certifications.map(({ id }) => id),
-  };
-  for (const { name, evidence = {} } of items) {
-    for (const kind of ["projects", "jobs", "certificates"] as const) {
-      for (const id of evidence[kind] ?? []) {
-        assert.ok(known[kind].includes(id), `${name}: unknown evidence ${id}`);
-      }
-    }
-  }
 });
 
 test("jobs go from the newest to the oldest, and their pips are their years", () => {

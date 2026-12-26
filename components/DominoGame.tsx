@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { experience } from "../data/experience";
 import { projects } from "../data/projects";
-import { skills } from "../data/skills";
 import { deals, tableTechnologies, tileId, tilesBySource } from "../data/table";
+import { isBackedBy, technologies } from "../lib/capabilities";
+import { places } from "../lib/places";
 import { DominoTable, type GamePiece } from "./DominoTable";
 import { FeltArt } from "./FeltArt";
 import { TableFrame } from "./TableFrame";
@@ -22,12 +23,10 @@ const isSame = (a: string, b: string) => a.replace(".js", "") === b.replace(".js
 function isBacked(source: string, technology: string) {
   return (
     projects.some(({ id, stack }) => id === source && stack.some((name) => isSame(name, technology))) ||
-    skills
-      .flatMap(({ items }) => items)
-      .some(
-        ({ name, evidence }) =>
-          isSame(name, technology) &&
-          (evidence?.projects?.includes(source) || evidence?.jobs?.includes(source)),
+    places
+      .filter((place) => place.source === source)
+      .some(({ id }) =>
+        technologies.some(({ name }) => isSame(name, technology) && isBackedBy(name, id)),
       )
   );
 }

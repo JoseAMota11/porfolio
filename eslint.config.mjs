@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".agents/**",
+    // Another repository, ignored by Git. It has its own checks.
+    "docs/2.1/**",
   ]),
 ]);
 

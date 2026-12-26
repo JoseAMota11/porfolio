@@ -14,6 +14,7 @@ export const projects: Project[] = [
   {
     id: "forma",
     shortName: "Forma",
+    versions: [{ by: "ai" }],
     tile: [3, 5],
     name: {
       en: "Forma — Strength Training Atlas",
@@ -46,6 +47,10 @@ export const projects: Project[] = [
   {
     id: "readstack",
     shortName: "ReadStack",
+    versions: [
+      { by: "own", year: 2024 },
+      { by: "ai", year: 2026 },
+    ],
     tile: [5, 4],
     name: {
       en: "ReadStack — Personal Library Manager",
@@ -84,6 +89,7 @@ export const projects: Project[] = [
   {
     id: "devengo",
     shortName: "Devengo",
+    versions: [{ by: "ai" }],
     tile: [4, 6],
     name: {
       en: "Devengo — Salary & Financial Intelligence",
@@ -120,6 +126,7 @@ export const projects: Project[] = [
   {
     id: "verificamente",
     shortName: "VerificaMente",
+    versions: [{ by: "ai" }],
     tile: [6, 3],
     name: {
       en: "VerificaMente — Evidence Behind Mental Health Claims",

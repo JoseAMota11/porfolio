@@ -3,6 +3,7 @@ import type { Experience } from "./types";
 export const experience: Experience[] = [
   {
     id: "cevaldom",
+    kind: "job",
     company: "Cevaldom",
     role: {
       en: "Software Development Engineer (Temporary)",
@@ -28,6 +29,7 @@ export const experience: Experience[] = [
   },
   {
     id: "banco-ademi",
+    kind: "job",
     company: "Banco Ademi",
     role: { en: "Front-End Developer", es: "Desarrollador Front-End" },
     start: "2025-01",
@@ -50,6 +52,7 @@ export const experience: Experience[] = [
   },
   {
     id: "k3d",
+    kind: "job",
     company: "K3D Technology",
     role: { en: "Front-End Developer", es: "Desarrollador Front-End" },
     start: "2023-10",
@@ -72,6 +75,7 @@ export const experience: Experience[] = [
   },
   {
     id: "applaudo",
+    kind: "training",
     company: "Applaudo Studios",
     role: { en: "React.js Developer (Trainee)", es: "Desarrollador React.js (Trainee)" },
     start: "2023-02",
@@ -94,6 +98,7 @@ export const experience: Experience[] = [
   },
   {
     id: "cyberwarrior",
+    kind: "internship",
     company: "CyberWarrior",
     role: { en: "Software Developer (Intern)", es: "Desarrollador de Software (Pasante)" },
     start: "2022-08",

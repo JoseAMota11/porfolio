@@ -1,6 +1,6 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { skills } from "../data/skills";
 import type { Experience } from "../data/types";
+import { getTechnologiesOf } from "../lib/capabilities";
 import { KeyPhrase } from "./KeyPhrase";
 import { Tile } from "./Tile";
 import { UnbrokenHyphens } from "./UnbrokenHyphens";
@@ -17,9 +17,7 @@ export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
     getFormatter(),
     getTranslations("experience"),
   ]);
-  const stack = skills
-    .flatMap(({ items }) => items)
-    .filter(({ evidence }) => evidence?.jobs?.includes(job.id));
+  const stack = getTechnologiesOf(job.id);
   const isDouble = job.tile[0] === job.tile[1];
   const formatMonth = (value: string) =>
     format.dateTime(new Date(`${value}-01T00:00:00Z`), {
@@ -71,7 +69,7 @@ export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
             ))}
           </ul>
           <ul aria-label={t("stackLabel")} className="job-stack">
-            {stack.map(({ name }) => (
+            {stack.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>

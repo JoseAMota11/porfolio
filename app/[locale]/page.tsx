@@ -8,12 +8,13 @@ import { Contact } from "../../components/Contact";
 import { DominoGame } from "../../components/DominoGame";
 import { Experience } from "../../components/Experience";
 import { Hero } from "../../components/Hero";
+import { MasterTile } from "../../components/MasterTile";
 import { PersonData } from "../../components/PersonData";
 import { Projects } from "../../components/Projects";
-import { Skills } from "../../components/Skills";
 import { profile } from "../../data/profile";
 import { routing } from "../../i18n/routing";
 import { getPageMetadata } from "../../lib/metadata";
+import "../master-tile.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -39,7 +40,7 @@ export default function HomePage() {
       <div>
         <Projects />
         <Experience />
-        <Skills />
+        <MasterTile />
         <DominoGame />
         <Certifications />
         <About />

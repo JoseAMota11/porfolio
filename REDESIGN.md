@@ -46,11 +46,11 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 
 - Headings: Lilita One. Body: Figtree. Both through `next/font`.
 - On screens below 1.5 dppx, text rendered at 24 px or below is never Lilita One: its i and l lose their shapes. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it passes 24 px. The only exception is the header name.
-- From 1.5 dppx, at any width, names and headings are Lilita One at any size where they read clearly: role, project and company names, years, technologies on the tiles, skill groups and featured certificates. Buttons, hints and the small certificate tiles stay in Figtree.
+- From 1.5 dppx, at any width, names and headings are Lilita One at any size where they read clearly: role, project and company names, years, technologies on the tiles, capabilities and featured certificates. Buttons, hints and the small certificate tiles stay in Figtree.
 - Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
 - Never use accent on a tile (1.49) or pip on the table (1.98).
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
-- Pips only ever mean technologies (Projects and the game) or years (Experience). No other tile has pips.
+- Pips mean technologies (Projects and the game), years (Experience) or, only in Skills, professional capabilities. No other tile has pips. The third meaning was approved for "The chain" on 2026-12-26 and does not change the other two: the tile of a project is not the same in Projects and in Skills.
 - Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
 - The shadow a tile casts is a translucent dark color (`--color-cast-shadow`), never an opaque one: pips and text under it stay visible. On the empty table it gives `#103385`. The cream edge and the dark base of a tile are opaque. Two shadows never add up to a darker patch.
 - The dominoes are the one bold element. Everything around them stays quiet.
@@ -64,7 +64,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons. The drawing in About is the one approved illustration.
 
 ## Page order
-Hero, Projects, Experience, Skills, The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
+Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
 Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies and `/behind`.
 
@@ -169,7 +169,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - The tiles are played as the visitor scrolls, under the rules of "Playing the chain". Each one comes from below. The printed years and the text stay still.
 - The key phrase of a highlight is in bold. It is an exact piece of its text in `data/`, never new wording.
 - The first highlight is the main contribution, and it is larger than the rest.
-- Each job ends with its technologies in one quiet line of small text, after the work they back. They come from the evidence in `data/skills.ts`, never typed by hand.
+- Each job ends with its technologies in one quiet line of small text, after the work they back. They come from the evidence in `data/skills.ts`, never typed by hand. A tool that only ran there is not in the line: Node.js in K3D.
 - On phones and tablets (below 78rem) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place. The highlights go below on phones and beside the tile, under those details, from 768 px. The description is never apart from its job. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
 
 ## The game
@@ -183,32 +183,49 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - The felt has a print about José: the Dominican Republic with the cross of its flag, a palm, a code window, a dumbbell, and the tambora and güira of merengue. It uses only the blues of the table, so the tiles stay the bold element, and accent keeps meaning the turn and the last tile. It has no round dots, which would read as pips. A long chain can cover part of it. It is still and hidden from screen readers.
 - It is optional: everything in it is also in Projects, Experience and Skills.
 
-## Skills
-- Selecting a skill lifts the tiles of its evidence. Those tiles are repeated inside this section so the effect is visible.
-- Each piece of evidence says whether it is a project, a job or a certificate, in text and not only by color.
-- Projects and jobs carry more visual weight than certificates.
-- Evidence must be stated in `data/`, with three approved additions and nothing else inferred:
+## Skills: "What I can do" / "Lo que sé hacer"
+The master tile of 2.1, in the form of a chain. It keeps the anchor `#skills` and the word "Skills" in the menu.
+
+### The chain
+- Each tile is a job or a project, and each number a professional capability: 1 Redesign internal systems, 2 Protect access, 3 Join interface, API, and data, 4 Build interfaces, 5 Check the result, 6 Direct products with AI. Two tiles touch because both prove the same one. A place that proves only one is a double.
+- The names of the capabilities hold their halves with a bracket, so the relations are read without pressing anything. From 78rem the chain is a row, and below it a column with the capabilities on one side and the places on the other.
+- A solid tile is "Implementación propia" / "Implemented by me". A hollow one is "Implementación con IA" / "Implemented with AI": a project José directed, with the code written by AI assistants. The key says it in words. ReadStack is two tiles: what he wrote in 2024 and its renewal of 2026.
+- Picking a capability, a tile or a technology marks what it is related to, and one text below gives the facts. The mark on a tile is dark, never accent. On the table it is accent, and also underlined, so it does not depend on color.
+- A tile has two ends, and a place can prove more: ReadStack 2024 proves three. The third is written under its name, its name is marked with the others, and the text has all of them.
+- Nothing moves on its own.
+
+### The data
+- `data/capabilities.ts` has the relations, all of them: a capability, its facts and the place of each one. A fact only says what José did there.
+- `data/capabilityChain.ts` only has the drawing: which capability each number is, and the order of the tiles. `lib/capabilityChain.ts` works out the positions, and the build fails if a tile does not fit or has a number that its place does not prove.
+- A place (`lib/places.ts`) is a job or a version of a project. Who wrote the code is a fact of the place (`kind` in `experience.ts`, `versions` in `projects.ts`), and it is not repeated in any other file.
+- The way back, from a place or a technology to its capabilities, is always computed.
+- Only what José did himself proves the first four capabilities. A project whose code was written by AI assistants can prove "Check the result" and "Direct products with AI".
+
+### Adding a job, a project or a capability
+1. Add the job or project as always, with its `kind` or its `versions`.
+2. Add its id to the technologies it backs, in `data/skills.ts`, and its facts to the capabilities it proves.
+3. Give it a tile in `data/capabilityChain.ts`, or add it to `withoutTile`: its evidence is on the page either way. The tests ask for one of the two.
+4. Check the drawing at 375, 768, 1248 and 1440 px. What may need a change:
+   - The chain is 13 halves long. It resizes itself, but from about 15 halves the names of the tiles need a shorter text, a smaller size or a second row. On phones each half adds 40 px of height.
+   - Two tiles only touch if they share a number. A place that shares none with its neighbors needs another order, or a side of a double. Today only the last double has tiles on its sides, one on each.
+   - A seventh capability needs the blank half (0) or a double-nine set, and a name with room for it. Up to six, nothing else changes.
+
+### Technologies
+- 42 in five groups, one group at a time: Frontend, Backend and data, Tools, Testing, AI tools. From 64rem the first one starts open. Below it, all start closed.
+- Each one shows where it was used, by the kind of contribution. The text is the answer of the chain, never another panel.
+- Without scripts nothing can be picked, so nothing looks or says that it is: the buttons are disabled, the six capabilities are read in order, and each group opens with the evidence of its technologies.
+- Evidence must be stated in `data/`, with these approved additions and nothing else inferred:
   - The four projects also back JavaScript, HTML5, CSS3, Git and GitHub: they are web apps, TypeScript builds on JavaScript, and their code is on GitHub. These are not added to the project stack lists.
   - K3D Technology also backs React.js, because it used Next.js.
   - Each job also backs the technologies listed for it on José's LinkedIn profile. Practices and areas listed there (testing, TDD, OWASP, responsive design, teamwork, front-end and back-end development) are not skills here.
-- 31 of the 37 skills have evidence:
-  - Projects:
-    - React.js, TypeScript, JavaScript, HTML5, CSS3, Git, GitHub: Forma, ReadStack, Devengo, VerificaMente.
-    - Tailwind CSS: Forma, ReadStack, Devengo. Not VerificaMente, which imports it but is styled almost entirely with its own CSS.
-    - Next.js: ReadStack, Devengo, VerificaMente.
-    - Node.js, Express.js: Forma, ReadStack.
-    - SQL: Forma (PostgreSQL), ReadStack (PostgreSQL, SQLite).
-    - Zustand: Forma.
-    - Ant Design: ReadStack.
-  - Jobs:
-    - Cevaldom: JavaScript, HTML5, CSS3, JSF & PrimeFaces, Angular, Java, Git, GitLab, Figma.
-    - Banco Ademi: JavaScript, HTML5, CSS3, Oracle APEX, Git, GitLab, Figma, Jira.
-    - K3D Technology: React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Ant Design, Node.js, Git, GitHub, ESLint.
-    - Applaudo Studios: React.js, Next.js, Gatsby, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, SASS, Redux.js, GraphQL, Git, GitLab, ESLint.
-    - CyberWarrior: React.js, JavaScript, HTML5, CSS3, SASS, Node.js, Express.js, REST APIs, Firebase, PHP, Git, GitHub.
-  - Certificates: React.js, JavaScript, HTML5, CSS3, PHP, Java, C# & .NET, Python, SQL, Git, GitHub.
-- The other 6 are plain text, not buttons: Bootstrap, Cursor, Claude Code, GitHub Copilot, OpenCode, Codex.
-- The Google AI certificate is not evidence for any skill, including the AI coding tools.
+  - Both versions of ReadStack back the technologies of the project. Its version of 2024 already had them, except PostgreSQL.
+- Confirmed by José on 2026-12-26:
+  - K3D Technology ran Node.js to develop and run Next.js. He did not write backend code there, so it is shown as "environment only" and backs nothing.
+  - He wrote Java and Angular at Cevaldom.
+- Not VerificaMente for Tailwind CSS: it imports it but is styled almost entirely with its own CSS.
+- The testing tools (Vitest, Playwright, axe-core) belong to Devengo and VerificaMente, whose code and tests were written by AI assistants. They are never shown as tests that José wrote.
+- Claude Code is only backed by Forma. Five have no evidence to link, and are plain text: Bootstrap, Cursor, GitHub Copilot, OpenCode and Codex.
+- The Google AI certificate backs the capability "Direct products with AI", and nothing else: no technology, and not the AI tools.
 
 ## Certificates: the boneyard
 - Certificate tiles have no pips. Face up they show title, platform and year.

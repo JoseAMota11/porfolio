@@ -11,8 +11,15 @@ type Highlight = Localized & {
   keyPhrase?: Localized;
 };
 
+type NonEmpty<T> = readonly [T, ...T[]];
+
+// How José took part in a place. In the first four he wrote the code himself. In "ai"
+// he directed the project, and AI assistants wrote the code.
+export type Contribution = "job" | "internship" | "training" | "own" | "ai";
+
 export type Experience = {
   id: string;
+  kind: Extract<Contribution, "job" | "internship" | "training">;
   company: string;
   role: Localized;
   start: string; // YYYY-MM
@@ -28,6 +35,9 @@ export type Experience = {
 export type Project = {
   id: string;
   shortName: string;
+  // Who wrote the code, once for each version that was built in a different way. The
+  // year tells the versions apart.
+  versions: NonEmpty<{ by: Extract<Contribution, "own" | "ai">; year?: number }>;
   // Each end is a technology. See `tileTechnologies`.
   tile: readonly [TechnologyPips, TechnologyPips];
   name: Localized;
@@ -130,8 +140,6 @@ export type CaseStudy = {
 // How the product is checked, how much it covers, what its data says, or how it is built.
 export type MetricKind = "quality" | "scope" | "product" | "architecture";
 
-type NonEmpty<T> = readonly [T, ...T[]];
-
 // A figure without a date, a version, a source and a way to repeat it does not compile.
 export type Metric = {
   projectId: string;
@@ -180,10 +188,11 @@ export type MetricStory = {
   metrics: NonEmpty<MetricId>;
 };
 
-// Ids of the projects, jobs and certificates that use the skill in `data/`.
+// Where José used a technology. Ids of `lib/places.ts` and of the certificates.
 export type SkillEvidence = {
-  projects?: string[];
-  jobs?: string[];
+  places?: string[];
+  // Places where it only ran the tools: it is said, but it does not back anything.
+  environment?: { place: string; note: Localized }[];
   certificates?: string[];
 };
 
@@ -196,6 +205,28 @@ export type SkillGroup = {
   id: string;
   title: Localized;
   items: Skill[];
+};
+
+// Something José did in a place that shows a capability.
+export type Proof = {
+  place: string;
+  fact: Localized;
+  // Section of the case study that tells it.
+  section?: string;
+  // A figure of the registry. Its value is never written here.
+  metric?: MetricId;
+};
+
+export type Capability = {
+  id: string;
+  name: Localized;
+  statement: Localized;
+  // The strongest first. They can be as many as needed: the drawing has its own limits,
+  // in `data/capabilityChain.ts`.
+  proofs: NonEmpty<Proof>;
+  // Names of `data/skills.ts`. At least one of the places above has to back each one.
+  technologies: readonly string[];
+  certificates?: NonEmpty<string>;
 };
 
 // A way of working, with the facts that back it.

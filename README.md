@@ -44,7 +44,7 @@ pnpm dev
 ```text
 app/[locale]/   Root layout, home page and Open Graph image
 components/     One component per file
-data/           Profile, projects, experience, skills, certificates and game tiles
+data/           Profile, projects, experience, skills, capabilities, certificates and game tiles
 i18n/           Locale routing
 lib/            Site URL and rules of the game
 messages/       Interface text in both languages

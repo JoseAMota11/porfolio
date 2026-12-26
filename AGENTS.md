@@ -74,10 +74,11 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 ## Structure
 - `app/[locale]/`: root layout, the home page and, from 2.1, the inner pages listed below.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind` tells with them, and the data of its drawings).
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts` (the technologies and their evidence), `capabilities.ts` (what José can do, and the facts that prove it), `capabilityChain.ts` (how it is drawn), `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind` tells with them, and the data of its drawings).
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
 - `lib/domino.ts` and `lib/tableLayout.ts`: rules of the game and places of its tiles.
+- `lib/places.ts`, `lib/capabilities.ts` and `lib/capabilityChain.ts`: the jobs and versions of projects as places, the relations read backwards, and the position of each tile of Skills.
 - `lib/metrics.ts`: reads the metrics, and writes their figures, days and source links in each language.
 - `lib/pages.ts` and `lib/metadata.ts`: list of pages, and the metadata every page shares. A new page goes in both locales through them.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
@@ -96,6 +97,7 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 - Total experience: 3 years as a software developer, mostly frontend with some backend, including the most recent ~9 months at Cevaldom on a JSF/PrimeFaces stack. Never present it as years of Java expertise.
 - The title stays "Software Developer" / "Desarrollador de software". The text after it highlights frontend without hiding full-stack work.
 - VerificaMente: present its capabilities, challenges, conceptual architecture, engineering decisions and quality criteria. Leave out model instructions, specific configuration and internal details that give the visitor nothing.
+- Who wrote the code is said in `experience.ts` (`kind`) and `projects.ts` (`versions`), and shown as "Implementación propia" / "Implemented by me" or "Implementación con IA" / "Implemented with AI". Never present a project of the second kind as code or tests that I wrote. Rules, and the steps to add a job or project, in `REDESIGN.md`, "Skills".
 - AI assistants: say openly that they were used. The focus is my direction, planning, judgment, review, validation and responsibility for the result.
 - No filler phrases. Short, concrete text.
 
