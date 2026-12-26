@@ -1,0 +1,666 @@
+/* The page for recruiters: one sheet of paper on the table, and the same sheet when it
+   is printed. What is read is on the paper, and the two tiles to play are beside it.
+   Nothing moves but them. */
+@layer components {
+  .recruiter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0.25rem 3rem;
+  }
+
+  .recruiter-back {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-self: start;
+    margin-bottom: 0.25rem;
+    text-underline-offset: 0.3em;
+  }
+
+  .recruiter-opening,
+  .recruiter-body {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    background-color: var(--color-tile);
+    color: var(--color-pip);
+
+    :focus-visible {
+      outline-color: var(--color-pip);
+    }
+  }
+
+  .recruiter-opening {
+    padding-block: 1.5rem 1.25rem;
+
+    h1 {
+      font-size: min(18vw, 5rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .recruiter-role {
+    margin-block: 0.75rem 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .recruiter-lead {
+    max-width: 54ch;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .recruiter-contact {
+    padding-block: 1.25rem 0.75rem;
+  }
+
+  .recruiter-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
+    gap: 1rem 0.75rem;
+
+    .tile {
+      --tile-unit: 3.25rem;
+    }
+
+    .tile-face {
+      min-height: var(--tile-unit);
+      padding-inline: 0.5rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+    }
+  }
+
+  .recruiter-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+
+    a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      overflow-wrap: anywhere;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  .print-only,
+  .print-address {
+    display: none;
+  }
+
+  .recruiter-body {
+    padding-bottom: 1.5rem;
+  }
+
+  .recruiter-facts {
+    display: grid;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+
+    dt {
+      font-weight: 700;
+    }
+
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+    }
+  }
+
+  .recruiter-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 2.5rem;
+    padding-block: 1.25rem 1.5rem;
+    border-top: 3px solid var(--color-pip);
+  }
+
+  /* The title and the way to the rest of it: a row, and a margin on large screens. */
+  .recruiter-margin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1rem;
+
+    h2 {
+      font-size: 1.75rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      font-weight: 600;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  :is(.recruiter-jobs, .recruiter-projects) {
+    h3 {
+      font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    li + li {
+      border-top: 1px solid var(--color-tile-side);
+    }
+  }
+
+  .recruiter-jobs li {
+    padding-block: 0.875rem;
+  }
+
+  .recruiter-position {
+    font-weight: 600;
+  }
+
+  .recruiter-dates {
+    font-size: 0.9375rem;
+  }
+
+  .recruiter-text {
+    max-width: 62ch;
+    line-height: 1.5;
+    text-wrap: pretty;
+
+    margin-top: 0.25rem;
+  }
+
+  .recruiter-projects li {
+    padding-block: 0.875rem 0.375rem;
+  }
+
+  .recruiter-about {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .recruiter-case {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+  }
+
+  .recruiter-capabilities {
+    display: grid;
+    gap: 1rem 2.5rem;
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      max-width: 44ch;
+      text-wrap: pretty;
+    }
+
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .recruiter-subtitle {
+    margin-top: 1.25rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--color-tile-side);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .recruiter-technologies {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
+
+    dt {
+      font-weight: 600;
+    }
+
+    @media (width >= 40rem) {
+      > div {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+      }
+    }
+  }
+
+  .recruiter-degree {
+    display: grid;
+  }
+
+  /* From 1.5 dppx, names are Lilita One at any size. See `globals.css`. */
+  @media (resolution >= 1.5dppx) {
+    .recruiter-role,
+    :is(.recruiter-jobs, .recruiter-projects) h3 {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-weight: 400;
+      text-rendering: geometricPrecision;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .recruiter-opening,
+    .recruiter-body {
+      margin-inline: 0;
+      padding-inline: 2.5rem;
+      box-shadow: 0.375rem 0.5rem 0 var(--color-cast-shadow);
+    }
+
+    .recruiter-opening {
+      padding-block: 2.25rem 1.75rem;
+
+      h1 {
+        font-size: 6rem;
+      }
+    }
+
+    .recruiter-role {
+      margin-block: 1rem 0.625rem;
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: 2.125rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .recruiter-lead {
+      font-size: 1.125rem;
+    }
+
+    .recruiter-contact {
+      padding-top: 1.75rem;
+    }
+
+    .recruiter-links {
+      justify-content: start;
+      column-gap: 2rem;
+      font-size: 1rem;
+    }
+
+    /* The name on one side, and the months on the other. */
+    .recruiter-jobs li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 2rem;
+
+      > :is(.recruiter-position, .recruiter-text) {
+        grid-column: 1;
+      }
+    }
+
+    .recruiter-dates {
+      grid-area: 1 / 2;
+      line-height: 1.6;
+    }
+
+    .recruiter-projects li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 2rem;
+      padding-block: 0.875rem;
+
+      > :not(a) {
+        grid-column: 1;
+      }
+
+      .recruiter-case {
+        grid-area: 1 / 2;
+        align-self: start;
+        margin-block: -0.625rem;
+      }
+    }
+  }
+
+  /* The tiles beside the sheet, and always in sight. */
+  @media (width >= 64rem), (height <= 30rem) and (orientation: landscape) and (width >= 40rem) {
+    .recruiter {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      column-gap: 2.5rem;
+    }
+
+    .recruiter-back {
+      grid-column: 1 / -1;
+    }
+
+    .recruiter-opening {
+      grid-area: 2 / 1;
+    }
+
+    .recruiter-body {
+      grid-area: 3 / 1;
+    }
+
+    /* One sheet, and not two: the line goes on from the opening. */
+    .recruiter-contact {
+      position: sticky;
+      top: calc(var(--header-height) + 1.25rem);
+      grid-area: 2 / 2 / span 2;
+      align-self: start;
+      padding-block: 0;
+    }
+
+    .recruiter-tiles {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .recruiter-links {
+      display: grid;
+      margin-top: 1.25rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .recruiter-tiles {
+      .tile {
+        --tile-unit: 5rem;
+      }
+
+      .tile-face {
+        font-size: 1.375rem;
+      }
+
+      li:first-child .tile-face {
+        font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+        font-size: 1.75rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+    }
+  }
+
+  @media (width >= 78rem) {
+    .recruiter {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      column-gap: 3.5rem;
+    }
+
+    .recruiter-opening,
+    .recruiter-body {
+      padding-inline: 3.5rem;
+    }
+
+    .recruiter-facts {
+      grid-template-columns: 12rem minmax(0, 1fr) auto;
+      column-gap: 2.5rem;
+    }
+
+    .recruiter-section {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      padding-block: 1.75rem;
+    }
+
+    /* The company, the position and the months, in one line. */
+    .recruiter-jobs li {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 0.75rem;
+
+      > .recruiter-position {
+        grid-column: 2;
+      }
+
+      > .recruiter-text {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .recruiter-dates {
+      grid-column: 3;
+    }
+
+    .recruiter-margin {
+      display: block;
+    }
+
+    :is(.recruiter-jobs, .recruiter-projects) li:first-child {
+      padding-top: 0.125rem;
+    }
+  }
+}
+
+/* The sheet on real paper: white, dark, and with the addresses in writing. It is
+   outside the layer so it wins over the styles of every screen. */
+@media print {
+  @page {
+    margin: 10mm 14mm;
+  }
+
+  html:has(.recruiter) {
+    font-size: 9.5pt;
+    line-height: 1.35;
+
+    body {
+      background: #fff;
+      color: #14213d;
+    }
+
+    :is(body, main, .inner-page, .recruiter-margin) {
+      display: block;
+    }
+
+    :is(.skip-link, .page-header, .page-footer, .sr-only, .recruiter-back, .recruiter-tiles),
+    .recruiter-margin a,
+    .recruiter-links a > span:first-child:not(.print-address),
+    .recruiter-case > span:first-child {
+      display: none;
+    }
+
+    .recruiter {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 6mm;
+      max-width: none;
+      padding: 0;
+    }
+
+    .print-only {
+      display: list-item;
+    }
+
+    .print-address {
+      display: inline;
+    }
+
+    a {
+      min-height: 0;
+      color: inherit;
+    }
+  }
+
+  .recruiter-opening,
+  .recruiter-body {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .recruiter-opening {
+    grid-area: 1 / 1;
+  }
+
+  .recruiter-opening h1 {
+    font-size: 30pt;
+  }
+
+  .recruiter-role {
+    margin-block: 1.5mm 1mm;
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: 15pt;
+    font-weight: 400;
+  }
+
+  .recruiter-lead {
+    max-width: none;
+    font-size: 1rem;
+    line-height: inherit;
+  }
+
+  /* The addresses go at the top, on the side that the name leaves free. */
+  .recruiter-contact {
+    position: static;
+    grid-area: 1 / 2;
+    padding: 0;
+  }
+
+  .recruiter-body {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  .recruiter-links {
+    display: block;
+    margin: 0;
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  .recruiter-facts {
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    padding-block: 2mm;
+
+    dd {
+      display: inline;
+    }
+
+    dd + dd::before {
+      content: " \00b7\00a0";
+    }
+  }
+
+  .recruiter-section {
+    grid-template-columns: 27mm minmax(0, 1fr);
+    column-gap: 5mm;
+    padding-block: 2mm;
+    border-top-width: 1.5pt;
+    break-inside: avoid;
+  }
+
+  .recruiter-margin h2 {
+    font-size: 14pt;
+  }
+
+  :is(.recruiter-jobs, .recruiter-projects) {
+    li {
+      padding-block: 1mm;
+      break-inside: avoid;
+    }
+
+    li:first-child {
+      padding-top: 0;
+    }
+
+    h3 {
+      font-size: 11pt;
+    }
+  }
+
+  .recruiter-jobs li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 2.5mm;
+
+    > .recruiter-position {
+      grid-column: 2;
+    }
+
+    > .recruiter-text {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .recruiter-dates {
+    grid-area: 1 / 3;
+    font-size: 1rem;
+  }
+
+  /* What it is and what José did, in one paragraph. The address, beside the name. */
+  .recruiter-projects li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+
+    > .recruiter-about {
+      display: block;
+      grid-area: 2 / 1 / 3 / -1;
+    }
+
+    > .recruiter-case {
+      grid-area: 1 / 2;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    p {
+      display: inline;
+    }
+
+    p + p::before {
+      content: " ";
+    }
+  }
+
+  .recruiter-text {
+    max-width: none;
+    margin-top: 0;
+    line-height: inherit;
+  }
+
+  .recruiter-capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5mm 5mm;
+
+    dd {
+      max-width: none;
+    }
+  }
+
+  .recruiter-subtitle {
+    margin-top: 2mm;
+    padding-top: 1.5mm;
+    font-size: 11pt;
+  }
+
+  .recruiter-technologies {
+    gap: 0;
+    margin-top: 0;
+
+    > div {
+      display: grid;
+      grid-template-columns: 31mm minmax(0, 1fr);
+    }
+  }
+
+  .recruiter-degree {
+    display: block;
+    letter-spacing: -0.01em;
+
+    > span:last-child {
+      white-space: nowrap;
+    }
+
+    > * + *::before {
+      content: " \00b7  ";
+    }
+  }
+}

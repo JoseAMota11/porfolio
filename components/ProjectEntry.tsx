@@ -1,5 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Project } from "../data/types";
+import { hasCaseStudy } from "../lib/caseStudies";
+import { caseStudyPath } from "../lib/pages";
+import { DemoNote } from "./DemoNote";
 import { ExternalLink } from "./ExternalLink";
 import { ProjectChain, type ChainPlace } from "./ProjectChain";
 import { ProjectShot } from "./ProjectShot";
@@ -80,7 +83,16 @@ export async function ProjectEntry({ project, next, place }: ProjectEntryProps) 
               <span className="sr-only">: {name}</span>
             </ExternalLink>
           </li>
+          {hasCaseStudy(project.id) && (
+            <li>
+              <a href={`/${locale}${caseStudyPath(project.id)}`} className="project-repo">
+                {t("viewCase")}
+                <span className="sr-only">: {name}</span>
+              </a>
+            </li>
+          )}
         </ul>
+        <DemoNote note={project.demoNote} />
       </div>
     </article>
   );

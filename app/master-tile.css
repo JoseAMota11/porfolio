@@ -1,0 +1,954 @@
+/* "The master tile": what José can do, as a chain of dominoes. The tiles are jobs and
+   projects, and only here their pips are capabilities. `lib/capabilityChain.ts` says where
+   each one goes, in halves of a tile, and this file turns the chain into a row or a column. */
+@layer components {
+  .master {
+    /* The pips of a dark or hollow tile change color, and this does not. */
+    --mark: var(--color-pip);
+    padding-block: 4rem 5rem;
+
+    /* As the other sections of the home page. */
+    @media (width < 48rem) {
+      padding-block: 3.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  .master-intro {
+    h2 {
+      font-size: 3.25rem;
+      line-height: 0.95;
+
+      @media (width < 23.4375rem) {
+        font-size: 13.75vw;
+      }
+    }
+
+    p {
+      margin-top: 0.5rem;
+      text-wrap: balance;
+    }
+  }
+
+  .master-numbers,
+  .master-links {
+    display: contents;
+  }
+
+  /* The name of a number, with a bracket around the halves that have it. */
+  .master-numbers > li {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      border: 2px solid var(--color-tile);
+    }
+
+    &:has([data-picked="true"], [data-connected="true"])::after {
+      border-color: var(--color-accent);
+      border-width: 3px;
+    }
+
+    button {
+      min-height: 1.5rem;
+      font-size: 1.125rem;
+      line-height: 1.08;
+      text-align: inherit;
+      text-wrap: balance;
+      text-underline-offset: 0.18em;
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-line: underline;
+        }
+      }
+    }
+  }
+
+  .master-numbers [data-picked="true"],
+  :is([data-picked="true"], [data-connected="true"]) > .master-name > b,
+  .master-numbers [data-connected="true"] {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .master-numbers [data-picked="true"],
+  [data-picked="true"] > .master-name > b {
+    text-decoration-thickness: 3px;
+  }
+
+  .master-link {
+    position: relative;
+
+    .tile {
+      height: 100%;
+    }
+
+    .tile[data-orientation] > .tile-face {
+      display: flex;
+      height: 100%;
+      aspect-ratio: auto;
+      overflow: hidden;
+    }
+
+    /* Directed, not written: a hollow tile. */
+    &[data-contribution="ai"] .master-end {
+      --color-pip: var(--color-tile);
+    }
+
+    &[data-contribution="ai"] .tile-face {
+      background-color: var(--color-table);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 3px solid var(--color-tile);
+        border-radius: inherit;
+      }
+    }
+  }
+
+  .master-end {
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-self: stretch;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* The line between the two halves. */
+    & + &::before {
+      content: "";
+      position: absolute;
+      border-radius: 2px;
+      background-color: var(--color-pip);
+    }
+
+    /* The mark on a tile is dark, never accent. */
+    &[data-lit="true"] {
+      --color-pip: var(--color-tile);
+      background-color: var(--mark);
+    }
+
+    /* One dark half needs no line. */
+    [data-lit="true"] + &[data-lit="false"]::before,
+    [data-lit="false"] + &[data-lit="true"]::before {
+      display: none;
+    }
+  }
+
+  .master-name {
+    position: absolute;
+    color: var(--color-tile);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    text-align: left;
+
+    > b {
+      display: block;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* Only to be heard. `sr-only` would leave a space before it. */
+  .master-colon {
+    font-size: 0;
+  }
+
+  .master-others {
+    display: none;
+  }
+
+  .master-key {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+
+    span {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.625rem;
+
+      &::before {
+        content: "";
+        width: 1.75rem;
+        height: 0.875rem;
+        margin-top: 0.15rem;
+        border: 2px solid var(--color-tile);
+        border-radius: 0.1875rem;
+        background-color: var(--color-tile);
+      }
+
+      &[data-contribution="ai"]::before {
+        background-color: transparent;
+      }
+    }
+  }
+
+  .master-answer {
+    line-height: 1.45;
+
+    h3 {
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    a {
+      font-weight: 600;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .master-capability[data-shown="false"] {
+    display: none;
+  }
+
+  .master-lead {
+    margin-top: 0.375rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .master-proofs,
+  .master-uses {
+    display: grid;
+    gap: 0.875rem 2rem;
+    margin-top: 0.875rem;
+
+    > * {
+      padding-top: 0.5rem;
+      border-top: 2px solid var(--color-tile);
+    }
+  }
+
+  .master-source,
+  .master-uses > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+
+  .master-source {
+    justify-content: space-between;
+
+    > span {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .master-uses {
+    gap: 0.625rem 2rem;
+
+    > div {
+      align-content: start;
+    }
+
+    dt {
+      width: 100%;
+      font-size: 0.8125rem;
+    }
+  }
+
+  .master-with {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.875rem;
+    font-size: 0.9375rem;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .master-technologies {
+    h4 {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Labels, not buttons: a thin border, and no underline. */
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3125rem;
+      margin-block: 0.25rem 0.125rem;
+    }
+
+    li {
+      padding: 0.0625rem 0.4375rem;
+      border: 1px solid color-mix(in srgb, var(--color-tile) 60%, transparent);
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+  }
+
+  .master-certificates {
+    summary {
+      display: block;
+      width: fit-content;
+      min-height: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &::before {
+        content: "+ " / "";
+      }
+    }
+
+    &[open] > summary::before {
+      content: "− " / "";
+    }
+
+    ul {
+      margin-block: 0.25rem;
+    }
+
+    li {
+      padding-block: 0.125rem;
+    }
+  }
+
+  /* One group at a time. The names of the groups are always there. */
+  .catalog {
+    margin-top: 1.125rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-tile) 45%, transparent);
+  }
+
+  .catalog-title {
+    font-size: 0.9375rem;
+
+    > b {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .catalog-groups {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+
+    button {
+      min-height: 2.25rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-underline-offset: 0.3em;
+
+      &[aria-expanded="true"] {
+        color: var(--color-accent);
+        text-decoration: underline 3px;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-line: underline;
+        }
+      }
+    }
+  }
+
+  .catalog-group {
+    &[data-open="false"] {
+      display: none;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 1.25rem;
+    }
+
+    button {
+      min-height: 2.25rem;
+      text-decoration: underline 1px color-mix(in srgb, currentColor 60%, transparent);
+      text-underline-offset: 0.28em;
+
+      &[aria-pressed="true"] {
+        color: var(--color-accent);
+        font-weight: 700;
+        text-decoration: underline 3px;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline 2px;
+        }
+      }
+    }
+  }
+
+  /* A column: capabilities on one side, places on the other. */
+  @media (20rem <= width < 78rem) {
+    .master-chain {
+      --unit: 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) calc(var(--unit) * 6) minmax(0, 1fr);
+      grid-template-rows: repeat(var(--length), var(--unit));
+      margin-top: 1.25rem;
+    }
+
+    .master-link {
+      --tile-unit: var(--unit);
+      grid-column: 2;
+      grid-row: var(--at) / span var(--size);
+      justify-self: center;
+      width: var(--unit);
+
+      .tile[data-orientation] > .tile-face {
+        flex-direction: column;
+      }
+
+      .master-end + .master-end::before {
+        inset: -1px 13% auto;
+        height: 2px;
+      }
+
+      &:is([data-double="true"], [data-arm]) {
+        width: calc(var(--unit) * 2);
+
+        .tile[data-orientation] > .tile-face {
+          flex-direction: row;
+        }
+
+        svg {
+          rotate: 90deg;
+        }
+
+        .master-end + .master-end::before {
+          inset: 13% auto 13% -1px;
+          width: 2px;
+          height: auto;
+        }
+      }
+
+      &[data-arm] {
+        grid-row: var(--length);
+      }
+
+      &[data-arm="before"] {
+        justify-self: start;
+      }
+
+      &[data-arm="after"] {
+        justify-self: end;
+      }
+    }
+
+    .master-name {
+      top: 50%;
+      left: calc(100% + 0.75rem);
+      width: calc(50vw - var(--unit) / 2 - 1.5rem);
+      translate: 0 -50%;
+    }
+
+    .master-link[data-double="true"] .master-name {
+      width: calc(50vw - var(--unit) - 1.5rem);
+    }
+
+    /* The key right below says how these three were made. */
+    .master-link:is([data-arm], [data-last="true"]) {
+      .master-name {
+        top: calc(100% + 0.75rem);
+        left: 0;
+        width: 100%;
+        text-align: center;
+        translate: none;
+
+        > b {
+          font-size: 0.78125rem;
+          letter-spacing: -0.01em;
+        }
+      }
+
+      .master-role {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    /* The longest name grows away from the others. */
+    .master-link[data-arm="before"] .master-name {
+      right: 0.375rem;
+      left: auto;
+      width: max-content;
+      min-width: calc(100% - 0.375rem);
+    }
+
+    .master-numbers > li {
+      display: grid;
+      grid-column: 1 / 3;
+      grid-row: var(--at) / span var(--size);
+      align-items: center;
+      width: calc(50% - var(--unit) / 2 - 0.375rem);
+      padding-right: 0.875rem;
+      text-align: right;
+
+      &::after {
+        inset: 0.25rem 0 0.25rem auto;
+        width: 0.375rem;
+        border-left-width: 0 !important;
+      }
+
+      &[data-over-double="true"]:not([data-last="true"]) {
+        width: calc(50% - var(--unit) - 0.375rem);
+      }
+
+      /* Its double is under the tiles of the sides. */
+      &[data-last="true"] {
+        grid-row: var(--at) / span 1;
+
+        &::after {
+          inset-block: 0;
+        }
+
+        button {
+          justify-self: end;
+          /* Room for two lines: a third one would touch the tiles below. */
+          margin-left: -0.75rem;
+          font-size: 0.875rem;
+          line-height: 1.05;
+
+          @media (width < 23.4375rem) {
+            font-size: 0.8125rem;
+          }
+        }
+
+        /* Between two close lines, a thick one would cross the next. */
+        [data-picked="true"] {
+          text-decoration-thickness: 2px;
+          text-underline-offset: 0.08em;
+        }
+      }
+    }
+
+    .master-key {
+      margin-top: 3.375rem;
+    }
+
+    .master-answer {
+      margin-top: 1.25rem;
+    }
+  }
+
+  /* Phones with letters twice as large: two names do not fit beside a tile, so there are
+     two lists, one of capabilities and one of places. */
+  @media (width < 20rem) {
+    .master-chain,
+    .master-numbers,
+    .master-links {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .master-chain {
+      --unit: 1.75rem;
+      gap: 2.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .master-numbers > li::after {
+      content: none;
+    }
+
+    .master-link {
+      --tile-unit: var(--unit);
+      width: var(--unit);
+      height: calc(var(--unit) * 2);
+
+      .tile[data-orientation] > .tile-face {
+        flex-direction: column;
+      }
+
+      .master-end + .master-end::before {
+        inset: -1px 13% auto;
+        height: 2px;
+      }
+    }
+
+    .master-name {
+      top: 50%;
+      left: calc(100% + 0.75rem);
+      width: calc(100vw - 2 * var(--gutter) - var(--unit) - 0.75rem);
+      translate: 0 -50%;
+    }
+
+    .master-key {
+      margin-top: 2rem;
+    }
+
+    .master-answer {
+      margin-top: 1.25rem;
+    }
+  }
+
+  @media (48rem <= width < 78rem) {
+    .master-chain {
+      --unit: 3.5rem;
+    }
+
+    .master-name {
+      width: 12rem !important;
+      font-size: 0.9375rem;
+
+      > b {
+        font-size: 1.0625rem;
+      }
+    }
+
+    .master-link:is([data-arm], [data-last="true"]) .master-name {
+      width: 100% !important;
+
+      > b {
+        font-size: 0.9375rem;
+      }
+    }
+
+    .master-link[data-arm="before"] .master-name {
+      width: max-content !important;
+    }
+
+    .master-numbers > li button {
+      font-size: 1.375rem;
+    }
+
+    .master-numbers > [data-last="true"] button {
+      font-size: 1.1875rem;
+    }
+
+    .master-key {
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+    }
+
+    .master-proofs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .master-uses {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* A row. The last double stands at the end, with a tile above and another below. */
+  @media (width >= 78rem) {
+    .master {
+      padding-block: 4.5rem 5rem;
+    }
+
+    .master-intro {
+      grid-column: 1 / var(--length);
+      grid-row: 1 / 4;
+
+      h2 {
+        font-size: 5rem;
+      }
+
+      p {
+        margin-top: 0.75rem;
+        font-size: 1.125rem;
+      }
+    }
+
+    /* The names of the last three tiles take the room of 1.9 halves. */
+    .master-stage {
+      --unit: calc((min(100vw, 90rem) - 5rem) / (var(--length) + 1.9));
+      display: grid;
+      grid-template-columns: repeat(var(--length), var(--unit)) minmax(0, 1fr);
+      grid-template-rows: 4.75rem repeat(12, calc(var(--unit) / 2)) auto;
+    }
+
+    .master-chain {
+      display: contents;
+    }
+
+    .master-link {
+      --tile-unit: var(--unit);
+      display: grid;
+      grid-column: var(--at) / span var(--size);
+      grid-row: 7 / span 2;
+
+      .master-end + .master-end::before {
+        inset: 13% auto 13% -1.25px;
+        width: 2.5px;
+      }
+
+      &:not([data-double="true"], [data-arm]) svg {
+        rotate: 90deg;
+      }
+
+      &:is([data-double="true"], [data-arm]) {
+        grid-row: 6 / span 4;
+
+        .tile[data-orientation] > .tile-face {
+          flex-direction: column;
+        }
+
+        .master-end + .master-end::before {
+          inset: -1.25px 13% auto;
+          width: auto;
+          height: 2.5px;
+        }
+      }
+
+      &[data-arm] {
+        grid-column: var(--length) / span 1;
+      }
+
+      &[data-arm="before"] {
+        grid-row: 2 / span 4;
+      }
+
+      &[data-last="true"] {
+        z-index: 1;
+      }
+
+      &[data-arm="after"] {
+        z-index: 2;
+        grid-row: 10 / span 4;
+      }
+    }
+
+    .master-name {
+      top: calc(100% + 1.125rem);
+      left: 0.375rem;
+      width: max-content;
+      max-width: calc(var(--unit) * 1.95);
+
+      > b {
+        font-size: 1.0625rem;
+      }
+    }
+
+    .master-others {
+      display: block;
+    }
+
+    .master-link[data-arm] .master-name {
+      top: 0.375rem;
+      left: calc(100% + 0.875rem);
+      max-width: calc(var(--unit) * 1.75);
+    }
+
+    .master-link[data-arm="after"] .master-name {
+      top: auto;
+      bottom: 0.375rem;
+    }
+
+    .master-link[data-last="true"] .master-name {
+      top: auto;
+      bottom: 0.25rem;
+      left: calc(100% + 1.75rem);
+      max-width: calc(var(--unit) * 1.6);
+    }
+
+    .master-numbers > li {
+      grid-column: var(--at) / span var(--size);
+      grid-row: 4 / 7;
+      align-self: end;
+      margin-bottom: 0.5rem;
+      padding: 0 0.875rem 0.875rem 0.125rem;
+
+      &::after {
+        inset: auto 0.25rem 0 0;
+        height: 0.375rem;
+        border-bottom-width: 0 !important;
+      }
+
+      button {
+        font-size: calc(var(--unit) * 0.215);
+        text-align: left;
+      }
+
+      &[data-over-double="true"] {
+        grid-row: 3 / 6;
+      }
+
+      /* Beside the double, and as tall as the halves above and below it. */
+      &[data-last="true"] {
+        grid-column: -2 / -1;
+        grid-row: 4 / 12;
+        align-self: stretch;
+        margin: 0.25rem 0 0.25rem 0.625rem;
+        padding: 0 0 0 1.125rem;
+
+        &::after {
+          inset: 0 auto 0 0;
+          width: 0.375rem;
+          height: auto;
+          border-bottom-width: 2px !important;
+          border-left-width: 0 !important;
+        }
+
+        button {
+          position: relative;
+          top: calc(var(--unit) * 1.05);
+        }
+      }
+    }
+
+    .master-key {
+      grid-column: 1 / -1;
+      grid-row: 15;
+      grid-template-columns: auto 1fr;
+      gap: 1.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .master-answer {
+      grid-column: 1 / var(--length);
+      grid-row: 11 / 15;
+      padding: 1.75rem 2rem 0 0;
+    }
+
+    .master-proofs,
+    .master-uses {
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      font-size: 0.9375rem;
+    }
+
+    .master-source > span {
+      width: 100%;
+    }
+
+    .master-with {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .catalog {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 0.25rem 2rem;
+    }
+
+    .catalog-title {
+      grid-row: span 2;
+      padding-top: 0.5rem;
+
+      > * {
+        display: block;
+      }
+    }
+
+    .catalog-groups {
+      column-gap: 2rem;
+
+      button {
+        font-size: 1.0625rem;
+      }
+    }
+
+    .catalog-group {
+      grid-column: 2;
+    }
+
+    /* The first group is open until the visitor chooses. It is here too, so nothing
+       moves when the script arrives. */
+    [data-untouched="true"] > .catalog-groups + .catalog-group {
+      display: block;
+    }
+  }
+
+  /* Without scripts nothing can be picked: no mark on the chain, and everything is read
+     in order. The buttons are disabled, and the catalog has its evidence written. */
+  @media (scripting: none) {
+    .master-capability[data-shown="false"] {
+      display: block;
+    }
+
+    .master-capability + .master-capability {
+      margin-top: 2rem;
+    }
+
+    .catalog-title > span,
+    .catalog-groups,
+    .catalog .catalog-group {
+      display: none !important;
+    }
+
+    .master button {
+      cursor: auto;
+    }
+
+    .master-numbers button,
+    .master-name > b {
+      color: inherit !important;
+      text-decoration-line: none !important;
+    }
+
+    .master-numbers > li:has([data-picked="true"], [data-connected="true"])::after {
+      border-color: var(--color-tile);
+      border-width: 2px;
+    }
+
+    .master-end[data-lit="true"] {
+      background-color: transparent;
+    }
+
+    [data-contribution="own"] .master-end {
+      --color-pip: inherit !important;
+    }
+
+    .master-end + .master-end::before {
+      display: block !important;
+    }
+
+    .catalog-static {
+      summary {
+        width: fit-content;
+        min-height: 2.25rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      details[open] {
+        margin-bottom: 1rem;
+      }
+
+      dl > div {
+        margin-top: 0.5rem;
+      }
+
+      dt {
+        font-weight: 700;
+      }
+
+      a {
+        font-weight: 600;
+        text-underline-offset: 0.2em;
+      }
+
+      details > p {
+        margin-top: 0.5rem;
+      }
+    }
+
+    @media (width >= 64rem) {
+      .catalog noscript {
+        grid-column: 2;
+      }
+    }
+  }
+}

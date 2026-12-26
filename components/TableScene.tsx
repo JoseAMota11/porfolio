@@ -1,3 +1,5 @@
+import { getLocale } from "next-intl/server";
+import { profile } from "../data/profile";
 import { ScoreSheet } from "./ScoreSheet";
 
 // Drawn as lines with round ends: four fingers, thumb, palm and wrist.
@@ -51,9 +53,12 @@ function FaceDownTile() {
 
 /**
  * The table seen from above: one hand holds the score sheet and the other plays
- * a tile. Only the sheet has content. The rest is a still drawing.
+ * a tile. Only the sheet and the line beside the flag have content. The rest is a
+ * still drawing.
  */
-export function TableScene() {
+export async function TableScene() {
+  const locale = await getLocale();
+
   return (
     <div className="table-scene">
       <div className="scene-sheet">
@@ -93,6 +98,11 @@ export function TableScene() {
           </g>
           <Hand />
         </svg>
+      </div>
+
+      <div className="scene-origin">
+        <span className="scene-flag" aria-hidden="true" />
+        <p>{profile.origin[locale]}</p>
       </div>
     </div>
   );

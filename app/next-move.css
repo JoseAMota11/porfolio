@@ -1,0 +1,101 @@
+/* "The next move", between About and Contact. Two tiles face down come in from the sides,
+   and the edge of the screen cuts them off. It is quieter than the section after it. */
+@layer components {
+  .next-move {
+    display: grid;
+    gap: 1.25rem;
+    /* On phones the flag of About hangs below its section. */
+    padding-top: 7.1875rem;
+    overflow-x: clip;
+
+    h2 {
+      font-size: 2.25rem;
+      line-height: 0.95;
+    }
+
+    ul {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 1.125rem;
+
+      &:last-child {
+        flex-direction: row-reverse;
+      }
+    }
+
+    h3 {
+      font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    p {
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+  }
+
+  .next-tile {
+    --tile-unit: 3.25rem;
+    flex: none;
+    width: calc(var(--tile-unit) * 2);
+    margin-left: calc(var(--tile-unit) * -1.1);
+
+    li:last-child > & {
+      margin-inline: 0 calc(var(--tile-unit) * -1.1);
+    }
+
+    .tile-face {
+      aspect-ratio: 2;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .next-move {
+      padding-top: 0;
+
+      p {
+        max-width: 60ch;
+      }
+    }
+  }
+
+  @media (width >= 64rem) {
+    .next-move {
+      gap: 2.5rem;
+
+      h2 {
+        font-size: 3.5rem;
+      }
+
+      ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
+      }
+
+      li {
+        gap: 2rem;
+      }
+
+      h3 {
+        margin-bottom: 0.25rem;
+        font-size: 1.375rem;
+      }
+
+      p {
+        max-width: 38ch;
+        font-size: 1.125rem;
+        line-height: 1.5;
+      }
+    }
+
+    .next-tile {
+      --tile-unit: 5.5rem;
+    }
+  }
+}

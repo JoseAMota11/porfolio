@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { profile } from "../data/profile";
 import { projects, tileTechnologies } from "../data/projects";
 import type { TileEnds } from "../data/types";
 import { Tile } from "./Tile";
@@ -40,28 +41,24 @@ const SIDES: Side[] = [
 ];
 
 export async function ProjectRing() {
-  const t = await getTranslations("hero");
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("hero")]);
 
   return (
     // RingEntrance adds an attribute before React hydrates.
     <div className="ring-loop" suppressHydrationWarning>
-      <p
-        id="ring-title"
-        className="ring-center ring-hint"
-      >
-        {t("pickProject")}
-      </p>
-      <ul aria-labelledby="ring-title" className="contents">
+      {/* The four pieces close around the line. Pointing at one says its purpose. */}
+      <p className="ring-center ring-motto">{profile.motto[locale]}</p>
+      <ul aria-label={t("pickProject")} className="contents">
         {SIDES.map((side, index) => {
-          const { id, shortName, tile } = projects[index];
-          const technologiesId = `${id}-technologies`;
+          const { id, shortName, tile, purpose } = projects[index];
+          const purposeId = `${id}-purpose`;
           const ends: TileEnds = side.isReversed ? [tile[1], tile[0]] : tile;
 
           return (
             <li key={id} className={side.cell} style={{ "--order": index } as CSSProperties}>
               <Tile
                 href={`#${id}`}
-                aria-describedby={technologiesId}
+                aria-describedby={purposeId}
                 orientation={side.orientation}
                 ends={ends}
                 caption={
@@ -70,8 +67,12 @@ export async function ProjectRing() {
                   </span>
                 }
               />
-              <p id={technologiesId} aria-hidden="true" className="ring-center ring-technologies">
-                {`${tileTechnologies[tile[0]]}\u00a0+ ${tileTechnologies[tile[1]]}`}
+              <p id={purposeId} aria-hidden="true" className="ring-center ring-purpose">
+                {purpose[locale]}
+                <span className="sr-only">. </span>
+                <span className="ring-technologies">
+                  {`${tileTechnologies[tile[0]]}\u00a0+ ${tileTechnologies[tile[1]]}`}
+                </span>
               </p>
             </li>
           );

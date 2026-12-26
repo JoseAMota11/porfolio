@@ -1,6 +1,7 @@
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { skills } from "../data/skills";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Experience } from "../data/types";
+import { getTechnologiesOf } from "../lib/capabilities";
+import { JobDates } from "./JobDates";
 import { KeyPhrase } from "./KeyPhrase";
 import { Tile } from "./Tile";
 import { UnbrokenHyphens } from "./UnbrokenHyphens";
@@ -12,21 +13,9 @@ type JobEntryProps = {
 };
 
 export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
-  const [locale, format, t] = await Promise.all([
-    getLocale(),
-    getFormatter(),
-    getTranslations("experience"),
-  ]);
-  const stack = skills
-    .flatMap(({ items }) => items)
-    .filter(({ evidence }) => evidence?.jobs?.includes(job.id));
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("experience")]);
+  const stack = getTechnologiesOf(job.id);
   const isDouble = job.tile[0] === job.tile[1];
-  const formatMonth = (value: string) =>
-    format.dateTime(new Date(`${value}-01T00:00:00Z`), {
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC",
-    });
 
   return (
     <li id={job.id} className="job">
@@ -36,9 +25,7 @@ export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
           <UnbrokenHyphens>{job.role[locale]}</UnbrokenHyphens>
         </p>
         <p className="job-dates">
-          <time dateTime={job.start}>{formatMonth(job.start)}</time>
-          {" – "}
-          {job.end ? <time dateTime={job.end}>{formatMonth(job.end)}</time> : t("present")}
+          <JobDates job={job} />
         </p>
       </div>
 
@@ -71,7 +58,7 @@ export async function JobEntry({ job, isPastCorner }: JobEntryProps) {
             ))}
           </ul>
           <ul aria-label={t("stackLabel")} className="job-stack">
-            {stack.map(({ name }) => (
+            {stack.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>

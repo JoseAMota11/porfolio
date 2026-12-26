@@ -1,22 +1,26 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileNav, type NavItem } from "./MobileNav";
 
 export async function Navbar() {
-  const [t, tA11y] = await Promise.all([
+  const [locale, t, tA11y] = await Promise.all([
+    getLocale(),
     getTranslations("nav"),
     getTranslations("a11y"),
   ]);
 
+  // Whole addresses, so they work from any page. On the home page the browser
+  // only sees a new hash and scrolls.
+  const home = `/${locale}`;
   const items: NavItem[] = [
-    { href: "#projects", label: t("projects") },
-    { href: "#experience", label: t("experience") },
-    { href: "#game", label: t("game") },
-    { href: "#skills", label: t("skills") },
-    { href: "#certifications", label: t("certifications") },
-    { href: "#about", label: t("about") },
-    { href: "#contact", label: t("contact") },
+    { href: `${home}#projects`, label: t("projects") },
+    { href: `${home}#experience`, label: t("experience") },
+    { href: `${home}#skills`, label: t("skills") },
+    { href: `${home}#game`, label: t("game") },
+    { href: `${home}#certifications`, label: t("certifications") },
+    { href: `${home}#about`, label: t("about") },
+    { href: `${home}#contact`, label: t("contact") },
   ];
 
   return (
@@ -29,7 +33,7 @@ export async function Navbar() {
 
       <div className="header-name-track page-width">
         <div className="header-name-window">
-          <a href="#top" className="header-name">
+          <a href={`${home}#top`} className="header-name">
             {profile.name}
           </a>
         </div>

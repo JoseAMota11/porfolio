@@ -1,14 +1,24 @@
 {
   "metadata": {
     "defaultTitle": "{name} — {role}",
-    "openGraphAlt": "Portafolio de {name}, {role}"
+    "openGraphAlt": "Portafolio de {name}, {role}",
+    "certificationsTitle": "Certificaciones — {name}",
+    "certificationsDescription": "Los {count} certificados de {name}, desarrollador de software, con filtros por plataforma y área: frontend, JavaScript, backend, seguridad, IA y más.",
+    "behindTitle": "Detrás del portafolio — {name}",
+    "behindDescription": "Cómo está hecho este portafolio, quién decide y quién escribe el código, qué se midió en cada proyecto, y un laboratorio con experimentos que se pueden usar.",
+    "numbersTitle": "Ingeniería en números — {name}",
+    "numbersDescription": "Ingeniería en números: qué se midió en Devengo, ReadStack, Forma y VerificaMente, cómo repetir cada cifra y lo que ninguna alcanza a decir.",
+    "experimentTitle": "{title}, un experimento — {name}",
+    "noteTitle": "{title} — {name}",
+    "recruiterTitle": "Resumen para reclutadores — {name}",
+    "recruiterDescription": "{name}, desarrollador de software especializado en frontend: experiencia, cuatro proyectos, tecnologías, CV y contacto en una sola página."
   },
   "nav": {
     "about": "Sobre mí",
     "projects": "Proyectos",
     "experience": "Experiencia",
-    "game": "La partida",
     "skills": "Habilidades",
+    "game": "La partida",
     "certifications": "Certificaciones",
     "contact": "Contacto",
     "menu": "Menú"
@@ -23,6 +33,7 @@
   },
   "about": {
     "title": "Sobre mí",
+    "methodTitle": "Cómo trabajo",
     "languagesTitle": "Idiomas",
     "educationTitle": "Educación",
     "score": {
@@ -31,7 +42,8 @@
       "projects": "{count, plural, one {Proyecto} other {Proyectos}}",
       "jobs": "{count, plural, one {Empleo} other {Empleos}}",
       "certificates": "{count, plural, one {Certificado} other {Certificados}}"
-    }
+    },
+    "assistants": "asistentes de IA"
   },
   "projects": {
     "title": "Proyectos",
@@ -40,7 +52,256 @@
     "stackLabel": "Tecnologías",
     "viewDemo": "Demo",
     "viewRepo": "Código fuente",
-    "previewAlt": "Captura de pantalla de {name}"
+    "previewAlt": "Captura de pantalla de {name}",
+    "viewCase": "Cómo se hizo"
+  },
+  "caseStudy": {
+    "metaTitle": "{project}: caso de estudio — {name}",
+    "imageAlt": "Caso de estudio de {project}, por {name}",
+    "back": "Proyectos",
+    "contents": "En esta página",
+    "evidence": "Archivos que lo respaldan",
+    "version": "Versión",
+    "versionText": "El código del {date}. Los enlaces junto al texto llevan a los archivos que lo respaldan.",
+    "tradeOff": "A cambio:",
+    "nextTitle": "Siguiente proyecto",
+    "nextShared": "{technology} une {project} con {next}.",
+    "allProjects": "Todos los proyectos",
+    "slip": {
+      "caption": "Un sueldo de {gross}, con fecha del {date}",
+      "concept": "Concepto",
+      "source": "Fuente oficial",
+      "amount": "Monto",
+      "note": "Sueldo inventado. Puedes repetirlo en la <demo>calculadora</demo>."
+    },
+    "caps": {
+      "caption": "El mismo bruto, {gross}. El tope de salud pasó de {before} a {after}, y el neto bajó {difference}.",
+      "net": "Neto al {date}"
+    },
+    "steps": {
+      "caption": "Neto por cada centavo de bruto, de {from} a {to}, con las reglas de febrero de 2026.",
+      "gross": "Bruto",
+      "net": "Neto"
+    },
+    "readers": {
+      "caption": "Lo que recibe cada uno de la API, en códigos HTTP",
+      "request": "Petición",
+      "owner": "Ana, la dueña",
+      "other": "Luis, otra cuenta",
+      "missing": "Un libro que no existe",
+      "note": "Respuestas reales de la API, ejecutada en mi computadora con dos cuentas inventadas. Un 200 o un 201 significa que funcionó."
+    },
+    "versions": {
+      "caption": "La misma aplicación, con dos años de diferencia",
+      "part": "Parte",
+      "before": "2024",
+      "after": "2026"
+    },
+    "squat": {
+      "knee": "Rodilla a {angle}°",
+      "note": "Sentadilla trasera con barra, con las coordenadas y el ángulo que usa Forma. El muslo está marcado porque este ejercicio trabaja los cuádriceps y los glúteos."
+    },
+    "muscles": {
+      "front": "Delante",
+      "back": "Detrás",
+      "routine": "La rutina",
+      "sets": "{count} series",
+      "muscle": "Músculo",
+      "received": "Series que recibe",
+      "note": "La plantilla «{name}» de Forma. Cuanto más oscuro el músculo, más series recibe.",
+      "template": "Cuerpo completo base A"
+    },
+    "claims": {
+      "supported": "Respaldada",
+      "partial": "Parcialmente respaldada",
+      "unsupported": "Sin respaldo",
+      "insufficient": "Evidencia insuficiente",
+      "note": "Fragmentos de un <demo>caso preparado</demo>. Fuente: <source>{organization}</source>. Las conclusiones son borradores sin revisión profesional, y no son un consejo médico."
+    },
+    "gap": {
+      "part": "Parte",
+      "message": "El mensaje dice",
+      "study": "Lo que se estudió",
+      "note": "Fuente: <source>{organization}</source>."
+    }
+  },
+  "metrics": {
+    "says": "Lo que dice",
+    "leavesOut": "Lo que no dice",
+    "trace": "{count, plural, one {Medida} other {Medidas}} el {measured} en la <version>versión {commit}</version>, del {date}.",
+    "sources": "Archivos de donde sale",
+    "repeat": "Cómo repetirla",
+    "howMeasured": "Cómo se midió",
+    "environment": "Con {tools}.",
+    "ci": "En la <run>integración continua del {date}</run>, sobre {commit}, el resultado fue {figure}. GitHub pide iniciar sesión para leer el registro."
+  },
+  "behind": {
+    "title": "Detrás del portafolio",
+    "backHome": "Volver al inicio",
+    "lead": "Qué sostiene lo que ves: las reglas, el método, las cifras y lo que todavía se puede probar.",
+    "index": "En esta página",
+    "site": {
+      "title": "Cómo está hecho",
+      "hint": "Qué impide que el sitio se contradiga",
+      "text": "Páginas estáticas en dos idiomas, con Next.js y TypeScript. El contenido vive en datos con tipos, y las páginas solo lo dibujan. Si una pieza no encaja, el sitio no se publica.",
+      "when": "Si…",
+      "then": "Entonces…",
+      "compile": "No compila",
+      "build": "El build se detiene",
+      "limit": "Esto evita contradicciones, no errores: una afirmación falsa y bien escrita también compila. Por eso alguien la revisa antes."
+    },
+    "method": {
+      "title": "Quién decide",
+      "hint": "Mi trabajo y el de los asistentes de IA",
+      "examples": "Dos veces en que el método sirvió",
+      "evidence": "Ver las evidencias"
+    },
+    "numbers": {
+      "title": "Ingeniería en números",
+      "hint": "Las {count} cifras que se midieron en los proyectos",
+      "text": "Cada proyecto se mide con lo suyo, y cada cifra dice también lo que deja fuera.",
+      "allUnit": "cifras",
+      "allLabel": "Ver las {count} cifras, sus fuentes y cómo repetirlas",
+      "allText": "Con sus fuentes, lo que dejan fuera y cómo repetirlas.",
+      "idea": "Una cifra tiene dos extremos, como una ficha: lo que dice y lo que no dice. Aquí van siempre juntos.",
+      "reading": "Cada proyecto se mide con lo suyo, así que estas cifras no sirven para compararlos.",
+      "authorship": "Estas cifras describen los proyectos, no mi contribución individual. Cada caso de estudio explica cuál fue mi papel y cómo utilicé asistentes de IA durante su desarrollo.",
+      "key": "En los dibujos, <mark>lo amarillo</mark> es lo que la cifra principal deja fuera.",
+      "projects": "Proyectos medidos",
+      "caseLink": "Leer el caso de {project}",
+      "absentTitle": "Lo que no está aquí",
+      "absent": "Usuarios, ingresos o mejoras de eficiencia. Ninguno de estos proyectos tiene una fuente pública que respalde una cifra así, y sin fuente no hay cifra."
+    },
+    "lab": {
+      "title": "Laboratorio",
+      "hint": "Preguntas que se responden probando",
+      "text": "Experimentos con piezas reales de este sitio. Puedes usarlos y leer cómo funcionan.",
+      "open": "Abrir",
+      "openLabel": "Abrir el experimento: {title}",
+      "games": "Las {count} partidas posibles del primer reparto. Las llenas terminan en tu victoria.",
+      "fall": "El nombre del final de la página, con los ángulos calculados."
+    },
+    "notes": {
+      "title": "Notas de ingeniería",
+      "hint": "Problemas reales y lo que costó resolverlos",
+      "text": "Decisiones de este portafolio: el problema, lo elegido, el código y lo que costó."
+    },
+    "poses": {
+      "own": "{count} con pose propia",
+      "shared": "{count} con la pose de su tipo de movimiento",
+      "note": "Dibujadas con las coordenadas del código de Forma, sin bancos, barras ni pesas."
+    },
+    "door": {
+      "open": "No piden sesión",
+      "closed": "Piden sesión"
+    },
+    "field": {
+      "note": "Cada cuadro son {unit} sentencias de código. Los llenos los ejecutan las pruebas unitarias; los huecos, no. Un bloque más grande es una parte con más código, no una mejor probada.",
+      "caption": "Sentencias de código que ejecutan las pruebas unitarias, por parte",
+      "part": "Parte",
+      "run": "Sentencias ejecutadas",
+      "total": "Sentencias en total",
+      "share": "Porcentaje",
+      "all": "Las tres partes juntas"
+    },
+    "claims": {
+      "supported": "Respaldada",
+      "partial": "Respaldada en parte",
+      "unsupported": "Sin respaldo",
+      "insufficient": "Evidencia insuficiente",
+      "decided": "Con criterio aplicable"
+    }
+  },
+  "lab": {
+    "how": "Cómo funciona",
+    "limits": "Lo que no dice",
+    "code": "El código",
+    "codeNote": "En la versión publicada de este sitio.",
+    "needsScript": "Para probarlo hace falta JavaScript. Todo lo demás se puede leer sin él.",
+    "next": "Otro experimento",
+    "games": {
+      "deals": "Repartos",
+      "deal": "Reparto {number}",
+      "random": "Uno al azar",
+      "left": "{games, plural, one {Queda 1 partida posible} other {Quedan # partidas posibles}}. {wins, plural, =0 {Ninguna termina en tu victoria.} one {1 termina en tu victoria.} other {# terminan en tu victoria.}}",
+      "won": "Ganaste. Es una de las {wins} victorias entre {games} partidas posibles.",
+      "lost": "Ganó la mesa. Era una de {games} partidas posibles.",
+      "blocked": "Nadie puede seguir. Era una de {games} partidas posibles.",
+      "counting": "Cada ficha pequeña es una partida posible completa. Se cuentan partidas, no probabilidades.",
+      "win": "Termina en tu victoria",
+      "lose": "Gana la mesa",
+      "block": "Se bloquea",
+      "hand": "Tu mano",
+      "answer": "Ya salió tu doble seis. La mesa responde: {tiles}.",
+      "answerLater": "Jugaste {tile}. La mesa responde: {tiles}.",
+      "pass": "pasa",
+      "tile": "Ficha de {first} y {second}.",
+      "choice": "Victoria en {wins} de {games} partidas",
+      "noFit": "No encaja",
+      "undo": "Volver atrás",
+      "restart": "Empezar de nuevo",
+      "checks": "Las tres condiciones",
+      "yes": "Sí",
+      "no": "No",
+      "neverBlocks": "Ninguna partida se bloquea",
+      "canWin": "Al menos una termina en tu victoria",
+      "alwaysFits": "La cadena siempre cabe en la mesa",
+      "checksNote": "Cumplirlas no hace que un reparto sea justo.",
+      "sampleTitle": "¿Y si los repartos fueran al azar?",
+      "sampleText": "En La partida utilizo cuatro repartos seleccionados previamente. Genera mil repartos al azar y comprueba cuántos cumplirían las mismas condiciones del juego del portafolio.",
+      "seed": "Semilla",
+      "seedHint": "La misma da siempre los mismos repartos.",
+      "run": "Probar mil repartos",
+      "stop": "Detener",
+      "running": "Probando mil repartos…",
+      "progress": "Repartos probados",
+      "tried": "{count} de {total}",
+      "result": "{meet} de {tried} cumplen las tres",
+      "stopped": "Detenido antes de terminar.",
+      "resultDetail": "Repartos con alguna partida bloqueada: {block}. Sin ninguna victoria posible: {cannotWin}. Con alguna cadena que no cabe: {doNotFit}. Un reparto puede fallar por varias razones.",
+      "table": "Los cuatro repartos de este sitio",
+      "possible": "Partidas posibles"
+    },
+    "fall": {
+      "name": "Nombre",
+      "privacy": "Lo que escribes no sale de esta página.",
+      "gap": "Separación entre fichas",
+      "height": "Altura de la ficha",
+      "unit": "{value} anchos de ficha",
+      "push": "Empujar",
+      "stand": "Levantar",
+      "reset": "Volver a las medidas del sitio",
+      "standing": "Estado inicial: {count, plural, one {1 ficha en pie} other {# fichas en pie}}.",
+      "fallen": "Resultado calculado: {count, plural, one {cae la única ficha} other {caen las # fichas}}.",
+      "cut": "Resultado calculado: la cadena se corta. {fallen, plural, one {Cae 1} other {Caen #}} de {count}, porque la separación iguala o supera la altura.",
+      "cutBetweenWords": "La cadena se corta entre dos palabras: {fallen, plural, one {cae 1} other {caen #}} de {count} fichas porque el espacio entre palabras es igual o mayor que la altura de una ficha.",
+      "table": "Ángulo de cada ficha",
+      "letter": "Ficha",
+      "before": "Estado inicial",
+      "after": "Resultado calculado",
+      "up": "0°, en pie",
+      "degrees": "{value}°",
+      "still": "Sin JavaScript no se puede empujar. Estas fichas están como quedarían según el cálculo, con las medidas del sitio."
+    }
+  },
+  "note": {
+    "problem": "El problema",
+    "decision": "La decisión",
+    "excerpt": "En el código",
+    "cost": "Lo que cuesta",
+    "code": "Archivos",
+    "written": "Escrita el {date}",
+    "next": "La siguiente nota"
+  },
+  "recruiter": {
+    "backHome": "Volver al inicio",
+    "contactTitle": "CV y contacto",
+    "email": "Escríbeme",
+    "yearsLabel": "Experiencia",
+    "years": "{years} años, sobre todo en frontend",
+    "statusLabel": "Situación actual",
+    "fullExperience": "Experiencia completa",
+    "evidence": "Ver las evidencias"
   },
   "experience": {
     "title": "Experiencia",
@@ -72,27 +333,40 @@
     "restart": "Nueva partida"
   },
   "skills": {
-    "title": "Habilidades",
-    "hint": "Elige una habilidad para ver qué la respalda.",
-    "also": "También {skills}",
-    "projectCount": "{count, plural, one {# proyecto} other {# proyectos}}",
-    "jobCount": "{count, plural, one {# empleo} other {# empleos}}",
-    "certificateCount": "{count, plural, one {# certificado} other {# certificados}}",
-    "project": "Proyecto",
-    "job": "Empleo",
-    "certificate": "Certificado, {issuer}",
-    "result": "{skill}: {evidence}",
-    "namedCount": "{count} ({names})",
-    "showAll": "Ver los {count}",
-    "showFewer": "Ver menos",
-    "certificates": "certificados"
+    "title": "Lo que sé hacer",
+    "hint": "Cada ficha es un empleo o un proyecto. Sus números, las capacidades que demuestra.",
+    "capabilities": "Capacidades",
+    "places": "Empleos y proyectos",
+    "contribution": {
+      "job": "Empleo",
+      "internship": "Pasantía",
+      "training": "Formación",
+      "own": "Implementación propia",
+      "ai": "Implementación con IA",
+      "environment": "Solo como entorno"
+    },
+    "keyAi": "Implementación con IA: proyectos que dirigí, con el código escrito por asistentes de IA",
+    "also": "También {names}",
+    "technologies": "Tecnologías",
+    "certificateCount": "{count, plural, one {# certificado} other {# certificados}}",
+    "certificate": "Certificado: {title}, {issuer}",
+    "viewCertificates": "Ver las certificaciones",
+    "viewJob": "Ver el empleo",
+    "viewCase": "Cómo se hizo",
+    "announce": "{name}: {evidence}",
+    "announcePlace": "{name} ({contribution})",
+    "catalogTitle": "{count} tecnologías",
+    "catalogHint": "Elige grupo y tecnología."
   },
   "certifications": {
     "title": "Certificaciones",
+    "homeSummary": "{featured} de mis {count} certificados. Abre uno para verlo.",
     "summary": "{count} certificados de {platforms} plataformas, de {from} a {to}.",
     "hint": "Voltea una ficha para leerla. Abre una que esté boca arriba para ver el certificado.",
     "featured": "Certificados destacados",
     "more": "Más certificados",
+    "viewAll": "Ver los {count} certificados",
+    "backHome": "Volver al inicio",
     "platform": "Plataforma",
     "area": "Área",
     "date": "Fecha",
@@ -112,6 +386,9 @@
     "imageAlt": "Certificado: {title}",
     "viewCredential": "Ver credencial",
     "close": "Cerrar"
+  },
+  "nextMove": {
+    "title": "La próxima jugada"
   },
   "contact": {
     "title": "Te toca jugar",
@@ -138,7 +415,8 @@
     "copyFailed": "El navegador no lo copió. Selecciónalo aquí: <email></email>"
   },
   "common": {
-    "downloadCv": "Descargar CV"
+    "downloadCv": "Descargar CV",
+    "recruiters": "Para reclutadores"
   },
   "languages": {
     "en": "English",
@@ -148,7 +426,8 @@
     "rights": "© {year} {name}. Todos los derechos reservados.",
     "backToTop": "Volver arriba",
     "knockOver": "Tumbar las fichas de {name}",
-    "standUp": "Levantar las fichas de {name}"
+    "standUp": "Levantar las fichas de {name}",
+    "behind": "Detrás del portafolio"
   },
   "notFound": {
     "metaTitle": "Página no encontrada (404)",

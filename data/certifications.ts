@@ -7,10 +7,14 @@ export const areas: Record<CertificationArea, Localized> = {
   javascript: { en: "JavaScript", es: "JavaScript" },
   backend: { en: "Backend & DB", es: "Backend y BD" },
   python: { en: "Python", es: "Python" },
-  "oop-languages": { en: "Java / .NET / C++", es: "Java / .NET / C++" },
+  "oop-languages": { en: "OOP & languages", es: "POO y lenguajes" },
+  tools: { en: "Tools", es: "Herramientas" },
   ai: { en: "AI", es: "IA" },
   career: { en: "Career", es: "Carrera" },
 };
+
+// The largest of the featured ones: the one that says what I specialize in.
+export const leadCertificationId = "cert-05";
 
 export const certifications: Certification[] = [
   {
@@ -22,7 +26,7 @@ export const certifications: Certification[] = [
     credentialId: "UC-383bdf1a-11e3-4f84-9f79-d1ebe9f07c50",
     credentialUrl: "https://www.udemy.com/certificate/UC-383bdf1a-11e3-4f84-9f79-d1ebe9f07c50/",
     image: "/certificates/cert-01.webp",
-    featured: true,
+    featured: false,
     urlStatus: "verified",
   },
   {
@@ -42,7 +46,7 @@ export const certifications: Certification[] = [
     title: "Git y GitHub: controle y comparta su código",
     issuer: "Alura Latam",
     date: "2022-12",
-    area: "security",
+    area: "tools",
     credentialId: "6a65c6a4-b761-45c6-bfbc-b588b721f28e",
     image: "/certificates/cert-03.webp",
     featured: false,
@@ -52,7 +56,7 @@ export const certifications: Certification[] = [
     title: "Curso de Programación Orientada a Objetos: POO",
     issuer: "Platzi",
     date: "2022-08",
-    area: "security",
+    area: "oop-languages",
     credentialId: "0980a510-0121-4599-aa05-24f333239279",
     linkedinCredentialId: "52a7f4da-df39-449f-9f7e-2a59645ab447",
     credentialUrl: "https://platzi.com/p/jose.a.mota11/curso/1474-course/diploma/detalle/",
@@ -108,7 +112,7 @@ export const certifications: Certification[] = [
     linkedinCredentialId: "005b39ff-2f7e-4778-90dc-407d2e88ba8a",
     credentialUrl: "https://platzi.com/p/jose.a.mota11/curso/2229-course/diploma/detalle/",
     image: "/certificates/cert-08.webp",
-    featured: false,
+    featured: true,
     urlStatus: "verified",
   },
   {
@@ -262,7 +266,7 @@ export const certifications: Certification[] = [
     credentialId: "0e8937438e78ff75f9326d29da50cf226ead8416",
     credentialUrl: "https://www.datacamp.com/statement-of-accomplishment/course/0e8937438e78ff75f9326d29da50cf226ead8416",
     image: "/certificates/cert-20.webp",
-    featured: true,
+    featured: false,
     urlStatus: "verified",
   },
   {
@@ -466,7 +470,7 @@ export const certifications: Certification[] = [
     credentialId: "36cc5858-9499-4767-92c0-21ec28b22e67",
     credentialUrl: "https://platzi.com/p/jose.a.mota11/curso/1798-course/diploma/detalle/",
     image: "/certificates/cert-36.webp",
-    featured: false,
+    featured: true,
     urlStatus: "verified",
   },
   {

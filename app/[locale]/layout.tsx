@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { Figtree, Lilita_One } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ChainEntrance } from "../../components/ChainEntrance";
-import { Footer } from "../../components/Footer";
 import { Navbar } from "../../components/Navbar";
 import { RingEntrance } from "../../components/RingEntrance";
 import { SkipLink } from "../../components/SkipLink";
-import { profile } from "../../data/profile";
 import { routing } from "../../i18n/routing";
 import { siteUrl } from "../../lib/site";
 import "../globals.css";
@@ -30,42 +27,12 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { locale } = await params;
-
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
-  const t = await getTranslations({ locale, namespace: "metadata" });
-  const title = t("defaultTitle", { name: profile.name, role: profile.title[locale] });
-  const description = profile.summary[locale].length > 160
-    ? profile.tagline[locale]
-    : profile.summary[locale];
-
-  return {
-    metadataBase: siteUrl,
-    title,
-    description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { en: "/en", es: "/es", "x-default": "/en" },
-    },
-    openGraph: {
-      type: "website",
-      locale,
-      url: `/${locale}`,
-      title,
-      description,
-    },
-    twitter: { card: "summary_large_image", title, description },
-  };
-}
+// The rest is in each page, through `lib/metadata.ts`.
+export const metadata: Metadata = { metadataBase: siteUrl };
 
 export default async function LocaleLayout({
   children,
+  footer,
   params,
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -84,7 +51,7 @@ export default async function LocaleLayout({
           <SkipLink />
           <Navbar />
           <main id="main" className="page-main">{children}</main>
-          <Footer />
+          {footer}
           <RingEntrance />
           <ChainEntrance />
         </NextIntlClientProvider>

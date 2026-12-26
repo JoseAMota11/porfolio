@@ -28,6 +28,8 @@
 @layer base {
   html {
     --header-height: 3.5rem;
+    /* The margins of a phone. They follow the letters only while the screen has room. */
+    --gutter: min(1.25rem, 6.25vw);
     scroll-behavior: smooth;
     /* Keep anchors and focused elements clear of the sticky header. */
     scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -47,6 +49,13 @@
 
   a {
     text-decoration-line: underline;
+
+    /* A link that is already underlined answers with a thicker line. */
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-thickness: max(2px, 0.14em);
+      }
+    }
   }
 
   ::selection {
@@ -71,7 +80,7 @@
     width: 100%;
     max-width: 90rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--gutter);
 
     @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
       padding-inline: 2.5rem;
@@ -81,7 +90,7 @@
   /* Rows: header, hero, sections, footer. The header spans all of them, so its
      bar can stick for the whole page. */
   .page-grid {
-    --hero-name-size: calc((100vw - 2.5rem) * 0.222);
+    --hero-name-size: calc((100vw - 2 * var(--gutter)) * 0.222);
     --hero-name-leading: 0.95;
     --hero-padding-bottom: 0rem;
     display: grid;
@@ -181,7 +190,7 @@
     margin-top: calc(var(--header-height) * -1);
     padding-inline: 0.625rem;
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-    font-size: 1.1875rem;
+    font-size: min(1.1875rem, 7.5vw);
     text-decoration-line: none;
     pointer-events: auto;
 
@@ -207,13 +216,13 @@
   .hero-actions .tile-face,
   .hero-slot .tile-face,
   .ring-center,
+  .boneyard-link .tile-face,
   .tile-caption,
   .tile-label,
   .job-head h3,
   .job-years,
-  .skill-group h3,
-  .skill-board-title,
-  .evidence-name,
+  .master-numbers button,
+  .master-answer h3,
   .certificate-action .tile-face,
   .certificate-empty .tile-face,
   .certificate-title {
@@ -230,10 +239,9 @@
     .tile-label,
     .job-head h3,
     .job-years,
-    .skill-group h3,
-    .skill-board-title,
-    .evidence-text .evidence-name,
-    .certificate-hand .certificate-title {
+    .master-numbers button,
+    .master-answer h3,
+      .certificate-hand .certificate-title {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
       text-rendering: geometricPrecision;
@@ -249,8 +257,7 @@
 
   /* Halves of more than 160px. */
   @container (width > 480px) {
-    .ring-loop .tile-caption,
-    .ring-technologies {
+    .ring-loop .tile-caption {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
       letter-spacing: -0.02em;
@@ -273,7 +280,7 @@
 
   /* Halves of more than 120px. */
   @container (width > 360px) {
-    .ring-hint {
+    :is(.ring-motto, .ring-purpose) {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
       font-weight: 400;
       letter-spacing: -0.02em;
@@ -434,7 +441,7 @@
   /* One small tile with a language on each half. The dark mark is on the current
      one. It stays still when pressed. */
   .locale-switcher {
-    --tile-unit: 2.5rem;
+    --tile-unit: min(2.5rem, 15vw);
 
     /* The edge hangs below the face, so half of it centers the whole tile. */
     .tile {
@@ -459,7 +466,7 @@
     z-index: 0;
     width: var(--tile-unit);
     height: var(--tile-unit);
-    font-size: 0.9375rem;
+    font-size: min(0.9375rem, var(--tile-unit) * 0.5);
     font-weight: 700;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -511,7 +518,7 @@
 
   .tile-caption {
     color: var(--color-tile);
-    font-size: max(1.0625rem, calc(var(--tile-unit) * 0.15));
+    font-size: max(min(1.0625rem, 5.4vw), calc(var(--tile-unit) * 0.15));
     line-height: 1;
     white-space: nowrap;
 
@@ -619,44 +626,63 @@
     line-height: 1.05;
     text-align: center;
     text-wrap: balance;
+    /* Without it, letters this small are rounded wider and reach the tiles. */
+    text-rendering: geometricPrecision;
   }
 
-  .ring-hint {
-    padding-inline: 8%;
-  }
-
-  /* The center names the technologies of the tile being pointed at or focused.
-     Hover wins, so two answers never overlap. */
-  .ring-technologies {
+  .ring-motto {
+    /* Clear of the tiles on both sides. */
     padding-inline: 5%;
-    font-size: calc(var(--tile-unit) * 0.15);
+    font-size: max(min(0.71875rem, 3.6vw), calc(var(--tile-unit) * 0.18));
+  }
+
+  /* The center says the purpose of the tile being pointed at or focused, and the
+     technologies that its pips mean where they fit. Hover wins, so two answers
+     never overlap. */
+  .ring-purpose {
+    gap: 0.4em;
+    padding-inline: 3%;
+    font-size: calc(var(--tile-unit) * 0.16);
     visibility: hidden;
   }
 
-  .ring-loop:has(.tile:focus-visible) .ring-hint {
+  .ring-technologies {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0;
+
+    /* Too small to be read there. Screen readers still get them. */
+    @container (width <= 360px) {
+      display: none;
+    }
+  }
+
+  .ring-loop:has(.tile:focus-visible) .ring-motto {
     visibility: hidden;
   }
 
-  .ring-loop:not(:has(.tile:hover)) .tile:focus-visible + .ring-technologies {
+  .ring-loop:not(:has(.tile:hover)) .tile:focus-visible + .ring-purpose {
     visibility: visible;
   }
 
   @media (hover: hover) {
-    .ring-loop:has(.tile:hover) .ring-hint {
+    .ring-loop:has(.tile:hover) .ring-motto {
       visibility: hidden;
     }
 
-    .tile:hover + .ring-technologies {
+    .tile:hover + .ring-purpose {
       visibility: visible;
     }
   }
 
   /* As tall as the language switcher. Neither of them moves when pressed. */
   .menu-toggle.tile {
-    --tile-unit: 2.5rem;
+    --tile-unit: min(2.5rem, 15vw);
     top: calc(var(--tile-depth) / -2);
     width: var(--tile-unit);
-    margin-left: 0.75rem;
+    margin-left: min(0.75rem, 3.75vw);
 
     &:is(:hover, :active) {
       --y: 0px;
@@ -678,8 +704,8 @@
   }
 
   .menu-icon {
-    width: 1.375rem;
-    height: 1.375rem;
+    width: min(1.375rem, 8.25vw);
+    height: min(1.375rem, 8.25vw);
     overflow: visible;
     stroke: var(--color-pip);
     stroke-width: 4;
@@ -760,8 +786,9 @@
     display: grid;
     width: 100%;
     max-width: 90rem;
+    grid-template-columns: minmax(0, 1fr);
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--gutter);
     row-gap: 0.75rem;
   }
 
@@ -772,10 +799,14 @@
   }
 
   .hero-role {
-    font-size: 1.5rem;
+    font-size: min(1.5rem, 13.5vw);
     line-height: 1.05;
     text-wrap: balance;
     margin-bottom: 0.375rem;
+  }
+
+  .hero-intro {
+    line-height: 1.4;
   }
 
   .hero-ring {
@@ -786,7 +817,7 @@
   .hero-actions {
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
       gap: 1rem 0.75rem;
     }
 
@@ -814,11 +845,43 @@
   .hero-facts {
     margin-top: 0.75rem;
     font-weight: 500;
+
+    /* Phones: side by side, so availability stays on the first screen. */
+    @media (width < 48rem) and (orientation: portrait) {
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+
+      /* As tall as the slot, so the link takes no room from the first screen. */
+      p {
+        max-width: 8rem;
+        margin-top: -0.25rem;
+      }
+
+      .hero-recruiters {
+        margin-bottom: -0.25rem;
+      }
+
+      .hero-slot {
+        flex: none;
+        margin-top: 0;
+      }
+    }
+  }
+
+  .hero-recruiters {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    text-underline-offset: 0.3em;
   }
 
   /* The place of a tile that has not been played yet. */
   .hero-slot {
-    --tile-unit: 5.25rem;
+    --tile-unit: min(5.25rem, 42vw);
     position: relative;
     display: grid;
     place-items: center;
@@ -897,6 +960,7 @@
 
     .hero {
       --tile-unit: min(20vw, max(14.2svh, 5.5rem));
+      position: relative;
       grid-template: auto auto auto / 1fr 1fr;
       gap: 1.5rem 2.5rem;
       padding: 2.5rem 2.5rem var(--hero-padding-bottom);
@@ -960,6 +1024,13 @@
       margin-top: 0;
       padding-bottom: 9rem;
     }
+
+    /* Under the three tiles, in the room that the hero leaves below them. */
+    .hero-recruiters {
+      position: absolute;
+      bottom: calc(var(--hero-padding-bottom) - 3.75rem);
+      left: 2.5rem;
+    }
   }
 
   @media (width >= 64rem) {
@@ -988,7 +1059,8 @@
 
     .hero-intro {
       grid-area: 1 / 3;
-      font-size: 1.25rem;
+      /* Small enough for the last name to end near the bottom of the ring. */
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
     }
 
     .hero-role {
@@ -1044,7 +1116,7 @@
   }
 
   .projects {
-    --margin: 1.25rem;
+    --margin: var(--gutter);
     padding-block: 4rem 5rem;
 
     @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
@@ -1058,7 +1130,7 @@
     gap: 0.5rem;
     margin-bottom: 3rem;
 
-    h2 {
+    :is(h1, h2) {
       font-size: 3.25rem;
       line-height: 0.95;
 
@@ -1103,6 +1175,7 @@
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: 0;
+    text-wrap: balance;
   }
 
   /* The chain runs off the right edge of the screen: the game goes on. */
@@ -1212,6 +1285,13 @@
     align-items: center;
     gap: 0.5rem 1.5rem;
     margin-top: 1.25rem;
+
+    /* The link to the case fits in the same line of a phone. */
+    @media (width < 40rem) {
+      &:has(li:nth-child(3)) {
+        column-gap: 1rem;
+      }
+    }
   }
 
   .project-demo,
@@ -1221,6 +1301,15 @@
     align-items: center;
     font-weight: 700;
     text-underline-offset: 0.3em;
+  }
+
+  .project-note {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+
+    a {
+      text-underline-offset: 0.2em;
+    }
   }
 
   /* Flat on purpose: only tiles have a body. */
@@ -1394,7 +1483,7 @@
     .section-intro {
       margin-bottom: 4rem;
 
-      h2 {
+      :is(h1, h2) {
         font-size: 5.5rem;
       }
     }
@@ -1570,25 +1659,31 @@
     display: grid;
     gap: 0.625rem;
 
+    /* What the job was about comes first, and it is what gets read. */
+    li:first-child {
+      font-size: 1.1875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-wrap: pretty;
+    }
+
     strong {
       font-weight: 800;
     }
   }
 
-  /* Labels, not buttons: small and with no pointer. */
+  /* One quiet line: the technologies back the work, they are not the headline. */
   .job-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-    margin-top: 0.875rem;
+    margin-top: 0.75rem;
     font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.45;
 
     li {
-      padding: 0.1875rem 0.5rem;
-      border-radius: 0.25rem;
-      background-color: var(--color-table-shade);
+      display: inline;
+
+      &:not(:last-child)::after {
+        content: ", ";
+      }
     }
   }
 
@@ -1750,10 +1845,18 @@
 
       .job-highlights {
         gap: 0.375rem;
+
+        li:first-child {
+          font-size: 1.125rem;
+
+          @media (width >= 90rem) {
+            font-size: 1.25rem;
+          }
+        }
       }
 
       .job-stack {
-        margin-top: 0.625rem;
+        margin-top: 0.5rem;
       }
     }
   }
@@ -1777,8 +1880,9 @@
     /* Keeps the layers of the tiles inside the board, below the header. */
     isolation: isolate;
     justify-self: center;
-    width: min(100% + 1.5rem, 100svh - var(--header-height) - 2rem);
-    margin-inline: -0.75rem;
+    --rim: min(0.75rem, var(--gutter) * 0.6);
+    width: min(100% + 2 * var(--rim), 100svh - var(--header-height) - 2rem);
+    margin-inline: calc(var(--rim) * -1);
     aspect-ratio: 1;
     border-radius: 4%;
     background-color: var(--color-tile-side);
@@ -1992,6 +2096,7 @@
 
   .game-panel {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 1.5rem;
   }
@@ -2110,273 +2215,6 @@
     }
   }
 
-  .skills {
-    padding-block: 4rem 5rem;
-  }
-
-  .skill-groups {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .skill-group {
-    display: grid;
-    gap: 0.875rem;
-
-    h3 {
-      font-size: 1.5rem;
-      line-height: 1.1;
-    }
-  }
-
-  /* The result takes a whole row right after the selected skill, and "dense"
-     lets the next skills fill the row it left. */
-  .skill-list {
-    display: grid;
-    grid-auto-flow: dense;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-
-    > li {
-      display: grid;
-    }
-  }
-
-  /* Flat, like every button that is not a domino. */
-  .skill {
-    display: grid;
-    min-height: 3.5rem;
-    align-content: center;
-    padding: 0.5rem 0.625rem;
-    border-radius: 0.375rem;
-    background-color: var(--color-table-shade);
-    text-align: left;
-    line-height: 1.25;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-
-    &:active {
-      background-color: var(--color-pip);
-    }
-
-    &[aria-pressed="true"] {
-      background-color: var(--color-accent);
-      color: var(--color-pip);
-    }
-
-    @media (hover: hover) {
-      &:hover .skill-name {
-        text-decoration-line: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 0.2em;
-      }
-    }
-  }
-
-  .skill-name {
-    font-weight: 700;
-  }
-
-  .skill-proof {
-    font-size: 0.8125rem;
-    text-wrap: balance;
-  }
-
-  .skill-others {
-    font-weight: 500;
-  }
-
-  .skill-list > .skill-result {
-    grid-column: 1 / -1;
-    padding-block: 1rem 1.25rem;
-    scroll-margin-block: 5rem 1rem;
-  }
-
-  .skill-board {
-    display: none;
-  }
-
-  /* Projects and jobs are full dominoes. Certificates are small blank tiles. */
-  .evidence-lists {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .evidence-certificates {
-    --tile-unit: 1.75rem;
-    display: grid;
-    gap: 0.625rem 0.75rem;
-  }
-
-  .certificate-list {
-    scroll-margin-bottom: 1rem;
-  }
-
-  .show-all {
-    min-height: 2.75rem;
-    font-weight: 700;
-    text-decoration-line: underline;
-    text-underline-offset: 0.3em;
-    cursor: pointer;
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--color-accent);
-      }
-    }
-  }
-
-  .evidence-tiles {
-    --tile-unit: 3rem;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem 0.75rem;
-  }
-
-  .evidence {
-    line-height: 1.2;
-
-    .tile-face {
-      transition-property: transform, box-shadow, background-color;
-    }
-
-    /* Raised off the table: the shadow stays behind. */
-    &[data-state="lifted"]:not([data-kind="certificate"]) .tile {
-      --y: calc(var(--tile-unit) * -0.13);
-    }
-
-    /* Pressed flat into the table. The text next to it stays readable. */
-    &[data-state="lowered"] {
-      .tile {
-        --y: var(--tile-depth);
-        --body: 0px;
-        --tile-side: var(--color-table-shade);
-        --color-pip: var(--color-table);
-      }
-
-      .tile-face {
-        background-color: var(--color-table-shade);
-      }
-
-      /* 5:1 against the table. */
-      .evidence-text {
-        opacity: 0.75;
-      }
-    }
-  }
-
-  .evidence-text {
-    display: grid;
-    margin-top: calc(var(--tile-depth) * 1.5 + 0.375rem);
-    color: var(--color-tile);
-    font-size: 0.875rem;
-
-    .evidence-name {
-      font-size: 0.9375rem;
-      line-height: 1.1;
-    }
-  }
-
-  .evidence-certificate {
-    display: grid;
-    width: 100%;
-    padding: 0.375rem 0.75rem;
-    font-size: 0.8125rem;
-
-    .evidence-name {
-      font-weight: 600;
-      font-size: 0.875rem;
-    }
-  }
-
-  @media (width >= 48rem) {
-    .skill-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.625rem;
-    }
-
-    .skill {
-      padding-inline: 0.75rem;
-    }
-
-    .skill-proof {
-      font-size: 0.875rem;
-    }
-
-    .evidence-certificates {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    /* Four projects or five jobs fill a row each, so both rows end together
-       and the projects are the larger tiles. */
-    .evidence-tiles {
-      --tile-unit: 4.5rem;
-      grid-template-columns: repeat(20, minmax(0, 1fr));
-
-      > .evidence[data-kind="project"] {
-        grid-column-end: span 5;
-      }
-
-      > .evidence[data-kind="job"] {
-        --tile-unit: 3.625rem;
-        grid-column-end: span 4;
-
-        .evidence-name {
-          font-size: 1rem;
-        }
-      }
-
-      > [data-kind="project"] + [data-kind="job"] {
-        grid-column-start: 1;
-      }
-    }
-
-    .evidence-text {
-      font-size: 1rem;
-
-      .evidence-name {
-        font-size: 1.125rem;
-      }
-    }
-  }
-
-  @media (width >= 78rem) {
-    .skills-hint,
-    .skill-list > .skill-result {
-      display: none;
-    }
-
-    .skill-picker {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      align-items: start;
-      column-gap: 4rem;
-    }
-
-    /* The space below the section belongs to the skills, so the board can stay
-       in place until the last of them. */
-    .skills {
-      padding-bottom: 0;
-    }
-
-    .skill-groups {
-      padding-bottom: 5rem;
-    }
-
-    .skill-board {
-      position: sticky;
-      top: calc(var(--header-height) + 1rem);
-      display: block;
-      scroll-margin-bottom: 1.5rem;
-    }
-
-    .skill-board-title {
-      margin-bottom: 1.5rem;
-      font-size: 1.5rem;
-      line-height: 1.1;
-    }
-  }
-
   /* A tile with two sides. Turning it over only moves and rotates one element,
      so many tiles can turn at once without repainting. */
   .tile[data-side] {
@@ -2429,7 +2267,7 @@
   }
 
   .certifications {
-    --margin: 1.25rem;
+    --margin: var(--gutter);
     padding-block: 4rem 5rem;
 
     @media (width >= 48rem) and (height > 30rem), (width >= 64rem) {
@@ -2478,7 +2316,7 @@
     }
 
     .tile-face {
-      min-width: 10rem;
+      min-width: min(10rem, 100vw - 2 * var(--gutter));
       white-space: nowrap;
     }
   }
@@ -2494,6 +2332,7 @@
     --tile-unit: 5.25rem;
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
 
     .tile,
     .tile-face {
@@ -2543,6 +2382,7 @@
   /* The featured certificates stay face up. */
   .certificate-hand {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 
     /* Larger, but as thick as the rest of the set. */
@@ -2586,12 +2426,82 @@
       }
 
       .certificate-title {
-        font-size: 2.125rem;
+        font-size: min(2.125rem, 10.7vw);
       }
 
       .certificate-meta {
         font-size: 1rem;
       }
+    }
+  }
+
+  /* On the home page: the featured ones and the door to the rest, which is a row
+     of tiles face down. The whole row is the link. */
+  .boneyard-door {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    margin: 1.75rem calc(var(--margin) * -1) 0;
+    padding-inline: var(--margin);
+    overflow-x: clip;
+  }
+
+  .boneyard-pile {
+    --tile-unit: 5.25rem;
+    display: grid;
+    grid-area: 1 / 1;
+    grid-auto-columns: 9.5rem;
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    padding-block: 0.75rem 1.5rem;
+
+    .tile {
+      height: 6.25rem;
+
+      &:nth-child(3n + 1) {
+        --angle: -5deg;
+      }
+
+      &:nth-child(3n + 2) {
+        --angle: 4deg;
+        translate: 0 0.375rem;
+      }
+
+      &:nth-child(3n) {
+        --angle: -9deg;
+        translate: 0 -0.25rem;
+      }
+    }
+
+    .tile-face {
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .boneyard-link.tile {
+    --tile-unit: 4rem;
+    grid-area: 1 / 1;
+    z-index: 1;
+    justify-self: center;
+    width: max-content;
+    max-width: 100%;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2rem -100vw;
+    }
+
+    .tile-face {
+      min-height: var(--tile-unit);
+      padding-inline: 1.25rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
     }
   }
 
@@ -2742,7 +2652,7 @@
   }
 
   .details-text {
-    h3 {
+    h2 {
       font-size: 1.625rem;
       line-height: 1.05;
     }
@@ -2885,7 +2795,7 @@
     .details-text {
       grid-area: text;
 
-      h3 {
+      h2 {
         font-size: 2.125rem;
         line-height: 1;
       }
@@ -2910,6 +2820,30 @@
     .certificate-action {
       grid-area: 1 / 2;
       margin-top: 0;
+    }
+
+    /* Home page: the lead takes two rows, and the door closes the third. */
+    .certificate-picks {
+      display: grid;
+      grid-auto-rows: minmax(12.5rem, auto);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+
+      > .certificate-hand > .certificate:nth-child(n) {
+        grid-column: span 1;
+        grid-row: span 1;
+
+        &[data-lead="true"] {
+          grid-column: span 2;
+          grid-row: span 2;
+        }
+      }
+    }
+
+    .boneyard-door {
+      grid-column: 2 / -1;
+      margin: 0 calc(var(--margin) * -1) 0 0;
+      padding-inline: 1rem 0;
     }
 
     /* One table: the tiles lie around the featured ones. */
@@ -3021,6 +2955,40 @@
     text-wrap: pretty;
   }
 
+  /* Four short facts, each one with the project that backs it. */
+  .about-method {
+    display: grid;
+    gap: 1rem;
+
+    h3 {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    dl {
+      display: grid;
+      gap: 1.25rem 3rem;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    dt {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    dd {
+      max-width: 40ch;
+      text-wrap: pretty;
+    }
+
+    a {
+      text-underline-offset: 0.2em;
+    }
+  }
+
   .about-facts {
     display: grid;
     gap: 1.5rem 3rem;
@@ -3075,7 +3043,7 @@
   .game-sheet {
     max-width: 32rem;
     margin-bottom: 0.75rem;
-    padding: 1.25rem 1.25rem 0.75rem;
+    padding: 1.25rem var(--gutter) 0.75rem;
     rotate: -1deg;
 
     .game-sheet-head {
@@ -3133,6 +3101,7 @@
 
   .table-scene {
     display: grid;
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     margin-top: 1rem;
@@ -3170,6 +3139,57 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  /* In room that the scene already has, so it adds no height: below the coffee on
+     phones, above the tiles on tablets and under the sheet on larger screens. */
+  .scene-origin {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0.75rem;
+    align-items: center;
+    gap: 1.25rem;
+
+    p {
+      max-width: 11em;
+      font-weight: 600;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+  }
+
+  /* A paper flag on a stick, lying on the table. It keeps the colors and proportions
+     of the Dominican flag: 2 by 3, and a cross as wide as a fifth of its height. */
+  .scene-flag {
+    --flag-height: 3.5rem;
+    --flag-blue: #002d62;
+    --flag-red: #ce1126;
+    --cross: linear-gradient(var(--color-tile), var(--color-tile)) no-repeat;
+
+    flex: none;
+    position: relative;
+    width: calc(var(--flag-height) * 1.5);
+    height: var(--flag-height);
+    margin-bottom: 0.75rem;
+    rotate: -6deg;
+    background:
+      var(--cross) center / 100% 20%,
+      var(--cross) center / calc(100% / 7.5) 100%,
+      conic-gradient(var(--flag-red) 25%, var(--flag-blue) 0 50%, var(--flag-red) 0 75%, var(--flag-blue) 0);
+    box-shadow: 0.25rem 0.375rem 0 var(--color-cast-shadow);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -0.375rem;
+      right: 100%;
+      width: 0.375rem;
+      height: calc(var(--flag-height) * 1.3);
+      border-radius: 1rem;
+      background: linear-gradient(90deg, var(--color-accent) 60%, var(--color-accent-side) 0);
+      box-shadow: 0.25rem 0.375rem 0 var(--color-cast-shadow);
+    }
   }
 
   .scene-coffee {
@@ -3242,8 +3262,13 @@
 
   .contact {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    padding-block: 5rem;
+    padding-block: 5rem 4rem;
+
+    @media (width >= 48rem) {
+      padding-bottom: 5rem;
+    }
   }
 
   .contact-intro {
@@ -3265,6 +3290,7 @@
     li:first-child {
       flex-basis: 100%;
       font-size: 1.25rem;
+      overflow-wrap: anywhere;
     }
 
     a {
@@ -3391,11 +3417,11 @@
      last one falls past the margin and the edge of the screen cuts it off. */
   .closing-name {
     container-type: inline-size;
-    padding: 1.5rem 1.25rem 2rem;
+    padding: 0 var(--gutter) 0.125rem;
     overflow-x: clip;
 
     @media (width >= 48rem) {
-      padding: 1.5rem 2.5rem 3rem;
+      padding-inline: 2.5rem;
     }
 
     button {
@@ -3405,10 +3431,86 @@
       display: block;
       width: 100%;
       /* A tile is taller while it turns on its corner. Below, its body. */
-      padding-block: calc(var(--tile) * 0.32) calc(var(--tile) * 0.16);
+      padding-block: calc(var(--tile) * 0.32) calc(var(--tile) * 0.14);
       border-radius: calc(var(--tile) * 0.13);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* It is as wide as the name, not as the text of the page. */
+  .footer-edge {
+    padding: 0.5rem var(--gutter) 0.875rem;
+    border-top: 2px solid var(--color-pip);
+    background-color: var(--color-table-shade);
+
+    p {
+      font-size: 0.875rem;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    @media (width >= 40rem) {
+      padding-bottom: 1.25rem;
+    }
+
+    @media (width >= 48rem) {
+      padding-inline: 2.5rem;
+    }
+
+    @media (width >= 64rem) {
+      display: flex;
+      flex-direction: row-reverse;
+      min-height: 4.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 0.5rem;
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  /* With large letters the links wrap, and nothing leaves the screen. */
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    column-gap: 1rem;
+
+    @media (width >= 40rem) {
+      ul {
+        display: flex;
+        column-gap: 2.5rem;
+      }
+    }
+
+    @media (width >= 64rem) {
+      column-gap: 2.5rem;
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      padding-inline: min(0.75rem, var(--gutter));
+      margin-inline: calc(min(0.75rem, var(--gutter)) * -1);
+      border-radius: 0.375rem;
+
+      &:active {
+        background-color: var(--color-pip);
+      }
+    }
+  }
+
+  .footer-links a[aria-current] {
+    text-decoration-line: underline;
+
+    &:not(:hover) {
+      text-decoration-thickness: 1px;
     }
   }
 
@@ -3562,6 +3664,22 @@
       width: 8rem;
     }
 
+    .scene-origin {
+      top: auto;
+      right: 0;
+      bottom: 9.25rem;
+      left: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .scene-flag {
+      --flag-height: 4rem;
+
+      margin-left: 0.5rem;
+    }
+
     .scene-playing-hand {
       width: 17rem;
     }
@@ -3620,6 +3738,19 @@
       padding-left: 7rem;
     }
 
+    .scene-origin {
+      right: 1rem;
+      bottom: 12rem;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 1.125rem;
+    }
+
+    .scene-flag {
+      --flag-height: 5rem;
+    }
+
     .scene-playing-hand {
       width: 21rem;
     }
@@ -3628,7 +3759,7 @@
     @media (width >= 78rem) {
       .about {
         grid-template-columns: 1fr minmax(0, 44rem);
-        grid-template-rows: auto auto 1fr;
+        grid-template-rows: auto auto auto 1fr;
       }
 
       .about > .table-scene {
@@ -3636,16 +3767,28 @@
       }
 
       .scene-sheet {
-        grid-area: 2 / 1 / span 2;
+        grid-area: 2 / 1 / span 3;
         align-self: start;
         width: 20rem;
         margin-top: 1rem;
       }
 
       .scene-play {
-        grid-area: 3 / 2;
+        grid-area: 4 / 2;
         align-self: end;
         padding-left: 0;
+      }
+
+      .scene-origin {
+        position: static;
+        grid-area: 4 / 1;
+        align-self: center;
+        margin-left: 2.5rem;
+        font-size: 1.25rem;
+      }
+
+      .scene-flag {
+        --flag-height: 5.5rem;
       }
 
       .scene-playing-hand {
@@ -3677,6 +3820,129 @@
       li:first-child {
         font-size: 1.5rem;
       }
+    }
+  }
+
+  /* The home page on phones, where its sections go one under the other. What is apart keeps
+     its order: 7rem between sections, 4rem between projects and 3rem between jobs. */
+  @media (width < 48rem) {
+    :is(.projects, .experience, .game, .about),
+    .certifications:not(.catalog) {
+      padding-block: 3.5rem;
+    }
+
+    :not(.catalog) > :is(.projects-intro, .section-intro) {
+      margin-bottom: 2.25rem;
+    }
+
+    .project + .project {
+      margin-top: 4rem;
+    }
+
+    .jobs {
+      gap: 3rem;
+    }
+
+    .contact {
+      gap: 1.5rem;
+      padding-block: 7rem 2.75rem;
+    }
+
+    .play-status {
+      min-height: 1.5rem;
+      margin-top: calc(7cqi + 0.25rem);
+    }
+  }
+
+  /* Phones with the letters of the browser about twice as large: a screen of 320 px and up
+     has 20rem at the usual size. What goes side by side goes one under the other. */
+  @media (width < 20rem) {
+    main {
+      hyphens: auto;
+      hyphenate-limit-chars: 10 4 4;
+      overflow-wrap: break-word;
+    }
+
+    /* A hyphen would be read as part of them. */
+    code,
+    a[href^="mailto:"] {
+      hyphens: none;
+    }
+
+    .scene-sheet {
+      margin-left: 0;
+    }
+
+    .score-sheet {
+      padding-inline: var(--gutter);
+
+      dl > div {
+        gap: 0.5rem;
+      }
+
+      dt {
+        min-width: 0;
+      }
+    }
+
+    /* The flag hangs from the table, and what it says goes below it. */
+    .scene-origin {
+      position: static;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      gap: 0.75rem 1.25rem;
+
+      p {
+        font-size: min(1rem, 8.5vw);
+      }
+    }
+
+    .next-move {
+      padding-top: 3.5rem;
+
+      li {
+        flex-wrap: wrap;
+      }
+
+      li > div {
+        flex-basis: 100%;
+      }
+    }
+
+    .hero-facts {
+      flex-direction: column;
+      align-items: flex-start;
+
+      p {
+        max-width: none;
+      }
+    }
+
+    .job {
+      grid-template: none / minmax(0, 1fr);
+      row-gap: 1rem;
+    }
+
+    .job-head,
+    .job-tile,
+    .job-place {
+      grid-area: auto;
+    }
+
+    .certificate-tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .certificate-action {
+      flex-wrap: wrap;
+    }
+
+    .certificate-hand .certificate {
+      width: 100%;
+    }
+
+    .game-actions {
+      flex-wrap: wrap;
     }
   }
 

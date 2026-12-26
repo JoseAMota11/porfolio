@@ -1,14 +1,24 @@
 {
   "metadata": {
     "defaultTitle": "{name} — {role}",
-    "openGraphAlt": "Portfolio of {name}, {role}"
+    "openGraphAlt": "Portfolio of {name}, {role}",
+    "certificationsTitle": "Certifications — {name}",
+    "certificationsDescription": "The {count} certificates of {name}, software developer, with filters by platform and area: frontend, JavaScript, backend, security, AI, and more.",
+    "behindTitle": "Behind the portfolio — {name}",
+    "behindDescription": "How this portfolio is built, who decides and who writes the code, what was measured in each project, and a lab with experiments you can use.",
+    "numbersTitle": "Engineering in numbers — {name}",
+    "numbersDescription": "Engineering in numbers: what was measured in Devengo, ReadStack, Forma, and VerificaMente, how to repeat it, and what no figure can say.",
+    "experimentTitle": "{title}, an experiment — {name}",
+    "noteTitle": "{title} — {name}",
+    "recruiterTitle": "Summary for recruiters — {name}",
+    "recruiterDescription": "{name}, software developer specialized in frontend: experience, four projects, technologies, CV, and contact on a single page."
   },
   "nav": {
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
-    "game": "The game",
     "skills": "Skills",
+    "game": "The game",
     "certifications": "Certifications",
     "contact": "Contact",
     "menu": "Menu"
@@ -23,6 +33,7 @@
   },
   "about": {
     "title": "About",
+    "methodTitle": "How I work",
     "languagesTitle": "Languages",
     "educationTitle": "Education",
     "score": {
@@ -31,7 +42,8 @@
       "projects": "{count, plural, one {Project} other {Projects}}",
       "jobs": "{count, plural, one {Job} other {Jobs}}",
       "certificates": "{count, plural, one {Certificate} other {Certificates}}"
-    }
+    },
+    "assistants": "AI assistants"
   },
   "projects": {
     "title": "Projects",
@@ -40,7 +52,256 @@
     "stackLabel": "Stack",
     "viewDemo": "Live demo",
     "viewRepo": "Source code",
-    "previewAlt": "Preview screenshot of {name}"
+    "previewAlt": "Preview screenshot of {name}",
+    "viewCase": "How it was built"
+  },
+  "caseStudy": {
+    "metaTitle": "{project}: case study — {name}",
+    "imageAlt": "Case study of {project}, by {name}",
+    "back": "Projects",
+    "contents": "On this page",
+    "evidence": "Files that back it",
+    "version": "Version",
+    "versionText": "The code of {date}. The links next to the text lead to the files behind it.",
+    "tradeOff": "In exchange:",
+    "nextTitle": "Next project",
+    "nextShared": "{technology} joins {project} and {next}.",
+    "allProjects": "All projects",
+    "slip": {
+      "caption": "A salary of {gross}, paid on {date}",
+      "concept": "Concept",
+      "source": "Official source",
+      "amount": "Amount",
+      "note": "Made-up salary. You can repeat it in the <demo>calculator</demo>."
+    },
+    "caps": {
+      "caption": "The same gross, {gross}. The cap for health went from {before} to {after}, and the net dropped by {difference}.",
+      "net": "Net on {date}"
+    },
+    "steps": {
+      "caption": "Net for each cent of gross, from {from} to {to}, with the rules of February 2026.",
+      "gross": "Gross",
+      "net": "Net"
+    },
+    "readers": {
+      "caption": "What each one gets from the API, as HTTP codes",
+      "request": "Request",
+      "owner": "Ana, the owner",
+      "other": "Luis, another account",
+      "missing": "A book that does not exist",
+      "note": "Real answers of the API, run on my computer with two made-up accounts. A 200 or a 201 means that it worked."
+    },
+    "versions": {
+      "caption": "The same application, two years apart",
+      "part": "Part",
+      "before": "2024",
+      "after": "2026"
+    },
+    "squat": {
+      "knee": "Knee at {angle}°",
+      "note": "Barbell back squat, with the coordinates and the angle that Forma uses. The thigh is marked because this exercise works the quads and the glutes."
+    },
+    "muscles": {
+      "front": "Front",
+      "back": "Back",
+      "routine": "The routine",
+      "sets": "{count} sets",
+      "muscle": "Muscle",
+      "received": "Sets it gets",
+      "note": "The “{name}” template of Forma. The darker the muscle, the more sets it gets.",
+      "template": "Full-Body Foundational A"
+    },
+    "claims": {
+      "supported": "Supported",
+      "partial": "Partially supported",
+      "unsupported": "Not supported",
+      "insufficient": "Insufficient evidence",
+      "note": "Fragments of a <demo>prepared case</demo>, translated from Spanish. Source: <source>{organization}</source>. The conclusions are drafts with no professional review, and they are not medical advice."
+    },
+    "gap": {
+      "part": "Part",
+      "message": "The message says",
+      "study": "What was studied",
+      "note": "Source: <source>{organization}</source>."
+    }
+  },
+  "metrics": {
+    "says": "What it says",
+    "leavesOut": "What it leaves out",
+    "trace": "Measured on {measured} in <version>version {commit}</version>, from {date}.",
+    "sources": "Files it comes from",
+    "repeat": "How to repeat it",
+    "howMeasured": "How it was measured",
+    "environment": "With {tools}.",
+    "ci": "In the <run>continuous integration of {date}</run>, on {commit}, the result was {figure}. GitHub asks you to sign in to read the log."
+  },
+  "behind": {
+    "title": "Behind the portfolio",
+    "backHome": "Back to home",
+    "lead": "What holds up what you see: the rules, the method, the figures, and what can still be tried.",
+    "index": "On this page",
+    "site": {
+      "title": "How it is built",
+      "hint": "What keeps the site from contradicting itself",
+      "text": "Static pages in two languages, built with Next.js and TypeScript. The content lives in typed data, and the pages only draw it. If a piece does not fit, the site is not published.",
+      "when": "If…",
+      "then": "Then…",
+      "compile": "It does not compile",
+      "build": "The build stops",
+      "limit": "This prevents contradictions, not mistakes: a false claim that is well written compiles too. That is why someone reviews it first."
+    },
+    "method": {
+      "title": "Who decides",
+      "hint": "My work and the work of the AI assistants",
+      "examples": "Two times the method paid off",
+      "evidence": "See the evidence"
+    },
+    "numbers": {
+      "title": "Engineering in numbers",
+      "hint": "The {count} figures measured in the projects",
+      "text": "Each project is measured on its own terms, and each figure also says what it leaves out.",
+      "allUnit": "figures",
+      "allLabel": "See the {count} figures, their sources, and how to repeat them",
+      "allText": "With their sources, what they leave out, and how to repeat them.",
+      "idea": "A figure has two ends, like a tile: what it says and what it leaves out. Here they always go together.",
+      "reading": "Each project is measured on its own terms, so these figures are not a way to compare them.",
+      "authorship": "These figures describe the projects, not my individual contribution. Each case study explains what my role was and how I used AI assistants during development.",
+      "key": "In the drawings, <mark>yellow</mark> is what the main figure leaves out.",
+      "projects": "Measured projects",
+      "caseLink": "Read the case of {project}",
+      "absentTitle": "What is not here",
+      "absent": "Users, revenue, or efficiency gains. None of these projects has a public source to back a figure like that, and without a source there is no figure."
+    },
+    "lab": {
+      "title": "Lab",
+      "hint": "Questions you answer by trying",
+      "text": "Experiments with real pieces of this site. You can use them and read how they work.",
+      "open": "Open",
+      "openLabel": "Open the experiment: {title}",
+      "games": "The {count} possible games of the first deal. The solid ones end with you winning.",
+      "fall": "The name at the end of the page, with the angles worked out."
+    },
+    "notes": {
+      "title": "Engineering notes",
+      "hint": "Real problems and what solving them cost",
+      "text": "Decisions from this portfolio: the problem, the choice, the code, and what it cost."
+    },
+    "poses": {
+      "own": "{count} with a pose of their own",
+      "shared": "{count} with the pose of their type of movement",
+      "note": "Drawn with the coordinates in the code of Forma, without benches, bars, or weights."
+    },
+    "door": {
+      "open": "No session needed",
+      "closed": "Session needed"
+    },
+    "field": {
+      "note": "Each square is {unit} statements of code. The unit tests run the solid ones, and not the hollow ones. A bigger block is a part with more code, not a better tested one.",
+      "caption": "Statements of code run by the unit tests, by part",
+      "part": "Part",
+      "run": "Statements run",
+      "total": "Statements in total",
+      "share": "Share",
+      "all": "The three parts together"
+    },
+    "claims": {
+      "supported": "Supported",
+      "partial": "Partially supported",
+      "unsupported": "Not supported",
+      "insufficient": "Insufficient evidence",
+      "decided": "With an applicable criterion"
+    }
+  },
+  "lab": {
+    "how": "How it works",
+    "limits": "What it does not say",
+    "code": "The code",
+    "codeNote": "In the published version of this site.",
+    "needsScript": "Trying it needs JavaScript. Everything else can be read without it.",
+    "next": "Another experiment",
+    "games": {
+      "deals": "Deals",
+      "deal": "Deal {number}",
+      "random": "A random one",
+      "left": "{games, plural, one {1 possible game left} other {# possible games left}}. {wins, plural, =0 {None ends with you winning.} one {1 ends with you winning.} other {# end with you winning.}}",
+      "won": "You won. It is one of the {wins} wins among {games} possible games.",
+      "lost": "The table won. It was one of {games} possible games.",
+      "blocked": "Nobody can go on. It was one of {games} possible games.",
+      "counting": "Each small tile is a whole possible game. This counts games, not odds.",
+      "win": "Ends with you winning",
+      "lose": "The table wins",
+      "block": "Gets blocked",
+      "hand": "Your hand",
+      "answer": "Your double six is out. The table answers: {tiles}.",
+      "answerLater": "You played {tile}. The table answers: {tiles}.",
+      "pass": "passes",
+      "tile": "Tile with {first} and {second}.",
+      "choice": "A win in {wins} of {games} games",
+      "noFit": "Does not fit",
+      "undo": "Go back",
+      "restart": "Start over",
+      "checks": "The three conditions",
+      "yes": "Yes",
+      "no": "No",
+      "neverBlocks": "No game gets blocked",
+      "canWin": "At least one ends with you winning",
+      "alwaysFits": "The chain always fits on the table",
+      "checksNote": "Meeting them does not make a deal fair.",
+      "sampleTitle": "What if the deals were random?",
+      "sampleText": "In The game, I use four preselected deals. Generate a thousand random deals and check how many would meet the same conditions as the ones in this portfolio's game.",
+      "seed": "Seed",
+      "seedHint": "The same one always gives the same deals.",
+      "run": "Try a thousand deals",
+      "stop": "Stop",
+      "running": "Trying a thousand deals…",
+      "progress": "Deals tried",
+      "tried": "{count} of {total}",
+      "result": "{meet} of {tried} meet all three",
+      "stopped": "Stopped before the end.",
+      "resultDetail": "Deals with a blocked game: {block}. With no possible win: {cannotWin}. With a chain that does not fit: {doNotFit}. A deal can fail for more than one reason.",
+      "table": "The four deals of this site",
+      "possible": "Possible games"
+    },
+    "fall": {
+      "name": "Name",
+      "privacy": "What you type never leaves this page.",
+      "gap": "Gap between tiles",
+      "height": "Height of a tile",
+      "unit": "{value} tile widths",
+      "push": "Push",
+      "stand": "Stand up",
+      "reset": "Back to the sizes of the site",
+      "standing": "Initial state: {count, plural, one {1 tile standing} other {# tiles standing}}.",
+      "fallen": "Calculated result: {count, plural, one {the only tile falls} other {all # tiles fall}}.",
+      "cut": "Calculated result: the chain breaks. {fallen, plural, one {1 falls} other {# fall}} out of {count}, because the gap is as large as the height, or larger.",
+      "cutBetweenWords": "The chain breaks between two words: {fallen} of {count} tiles {fallen, plural, one {falls} other {fall}} because the gap between words is at least as large as the height of a tile.",
+      "table": "Angle of each tile",
+      "letter": "Tile",
+      "before": "Initial state",
+      "after": "Calculated result",
+      "up": "0°, standing",
+      "degrees": "{value}°",
+      "still": "Without JavaScript they cannot be pushed. These tiles are as they would end up in the calculation, with the sizes of the site."
+    }
+  },
+  "note": {
+    "problem": "The problem",
+    "decision": "The decision",
+    "excerpt": "In the code",
+    "cost": "What it costs",
+    "code": "Files",
+    "written": "Written on {date}",
+    "next": "The next note"
+  },
+  "recruiter": {
+    "backHome": "Back to home",
+    "contactTitle": "CV and contact",
+    "email": "Email me",
+    "yearsLabel": "Experience",
+    "years": "{years} years, mostly in frontend",
+    "statusLabel": "Current status",
+    "fullExperience": "Full experience",
+    "evidence": "See the evidence"
   },
   "experience": {
     "title": "Experience",
@@ -72,27 +333,40 @@
     "restart": "New game"
   },
   "skills": {
-    "title": "Skills",
-    "hint": "Pick a skill to see what backs it up.",
-    "also": "Also {skills}",
-    "projectCount": "{count, plural, one {# project} other {# projects}}",
-    "jobCount": "{count, plural, one {# job} other {# jobs}}",
-    "certificateCount": "{count, plural, one {# certificate} other {# certificates}}",
-    "project": "Project",
-    "job": "Job",
-    "certificate": "Certificate, {issuer}",
-    "result": "{skill}: {evidence}",
-    "namedCount": "{count} ({names})",
-    "showAll": "Show all {count}",
-    "showFewer": "Show fewer",
-    "certificates": "certificates"
+    "title": "What I can do",
+    "hint": "Each tile is a job or a project. Its numbers are the capabilities it proves.",
+    "capabilities": "Capabilities",
+    "places": "Jobs and projects",
+    "contribution": {
+      "job": "Job",
+      "internship": "Internship",
+      "training": "Training",
+      "own": "Implemented by me",
+      "ai": "Implemented with AI",
+      "environment": "Environment only"
+    },
+    "keyAi": "Implemented with AI: projects I directed, with the code written by AI assistants",
+    "also": "Also {names}",
+    "technologies": "Technologies",
+    "certificateCount": "{count, plural, one {# certificate} other {# certificates}}",
+    "certificate": "Certificate: {title}, {issuer}",
+    "viewCertificates": "See the certifications",
+    "viewJob": "See the job",
+    "viewCase": "How it was built",
+    "announce": "{name}: {evidence}",
+    "announcePlace": "{name} ({contribution})",
+    "catalogTitle": "{count} technologies",
+    "catalogHint": "Pick a group and a name."
   },
   "certifications": {
     "title": "Certifications",
+    "homeSummary": "{featured} of my {count} certificates. Open one to see it.",
     "summary": "{count} certificates from {platforms} platforms, {from} to {to}.",
     "hint": "Turn a tile over to read it. Open a face-up one to see the certificate.",
     "featured": "Featured certificates",
     "more": "More certificates",
+    "viewAll": "See all {count} certificates",
+    "backHome": "Back to home",
     "platform": "Platform",
     "area": "Area",
     "date": "Date",
@@ -112,6 +386,9 @@
     "imageAlt": "Certificate: {title}",
     "viewCredential": "View credential",
     "close": "Close"
+  },
+  "nextMove": {
+    "title": "The next move"
   },
   "contact": {
     "title": "Your turn",
@@ -138,7 +415,8 @@
     "copyFailed": "Your browser didn’t copy it. Select it here: <email></email>"
   },
   "common": {
-    "downloadCv": "Download CV"
+    "downloadCv": "Download CV",
+    "recruiters": "For recruiters"
   },
   "languages": {
     "en": "English",
@@ -148,7 +426,8 @@
     "rights": "© {year} {name}. All rights reserved.",
     "backToTop": "Back to top",
     "knockOver": "Knock over the {name} tiles",
-    "standUp": "Stand the {name} tiles back up"
+    "standUp": "Stand the {name} tiles back up",
+    "behind": "Behind the portfolio"
   },
   "notFound": {
     "metaTitle": "Page not found (404)",
