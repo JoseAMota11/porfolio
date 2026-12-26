@@ -29,6 +29,12 @@ export const profile = {
     en: "I'm a software developer who specializes in frontend. I like building complete products, where design, engineering, and user experience are one job.",
     es: "Soy desarrollador de software y me especializo en frontend. Me gusta construir productos completos, donde el diseño, la ingeniería y la experiencia de usuario son un mismo trabajo.",
   } satisfies Localized,
+  // Beside the flag in the drawing of About. Where he is from, not where he works. The
+  // fixed space keeps the name of the country in one line.
+  origin: {
+    en: "I'm from the Dominican\u00a0Republic",
+    es: "Soy de República\u00a0Dominicana",
+  } satisfies Localized,
   // The names of the projects become links to them.
   principles: [
     {

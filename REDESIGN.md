@@ -66,7 +66,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Page order
 Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies and `/behind`.
+Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` and `/recruiter`.
 
 ## Hero: the ring
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project. The role stays "Software Developer"; the tagline opens with the frontend specialty, in bold, and then says the backend.
@@ -149,6 +149,18 @@ Availability is an empty place on the table, with a dashed edge, that links to C
   2. Put it in the story of its project in `data/metricStories.ts`. A new project needs a story of its own, and the drawing is optional: an id in `MetricFigureId` and a component in `MetricFigure`.
   3. If its case needs it, name it in the `metrics` of a paragraph or a point.
   4. `tests/metrics.test.mts` checks the rest: languages, dates, versions, sums, and that drawings and cases agree with the registry.
+
+### For recruiters
+`/recruiter` answers who José is, what he has done and how to reach him in 30 seconds. It is a page to share, never a mode of the home page.
+
+- It is one sheet of paper on the table, and the same sheet is the one printed. What is read is on the paper. The CV, in accent, and the email are the only two tiles, on the table: beside the sheet and always in sight from 64rem, and under the introduction below that.
+- No pips, no game, no client components, and nothing moves but the two tiles when they are used.
+- The facts come from the other files of `data/`, through `lib/recruiter.ts`. A job is told by the first capability it proves, and a project by the opening of its description and by the role in its case. `data/recruiter.ts` only selects.
+- Projects do not follow the chain: ReadStack goes first, because José wrote its first version. Each one says who wrote the code, and links to its case and not to its demo, so the notes about the demo are read first.
+- Every technology of the list has to be backed by code that José wrote. A test checks it.
+- It never says work mode, time zone, salary or work permit, unless José provides them.
+- On paper: one page in A4 and in Letter, no text under 9 pt, white background, addresses in writing, and no navigation. Rules at the end of `app/recruiter.css`. After adding a job or a project, print it again in both languages.
+- The way in is "For recruiters" / "Para reclutadores", in the hero and in the footer. In the hero it takes no height: it is beside the availability on phones, and under the three tiles on larger screens.
 
 ## Experience
 - Pips are years: the last digit of the end year and of the start year. Most recent job first:
@@ -244,6 +256,9 @@ Summary, how José works, languages and education, with no tiles to play: it is 
 
 - A score sheet sums up years of experience, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
 - Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. The only other illustration on the site is the table of the game, with its print. The pencil is left out on phones.
+- On the same table, a small flag of the Dominican Republic on a stick, drawn with CSS, beside the line that says José is from there. The line is real text, from `profile.origin`; the flag is hidden from screen readers. It says where he is from, never a city or where he works.
+- The flag keeps its own blue `#002D62` and red `#CE1126`, the only colors outside the palette in the interface, and used only there. Its proportions are 2 by 3, with a cross as wide as a fifth of the height, and it has no coat of arms, like the flag for civil use.
+- It takes room that the scene already had and adds no height: below the coffee on phones, above the tiles on tablets, and under the sheet from 78rem.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.

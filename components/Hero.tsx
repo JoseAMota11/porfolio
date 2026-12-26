@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
+import { recruiterPath } from "../lib/pages";
 import { KeyPhrase } from "./KeyPhrase";
 import { ProjectRing } from "./ProjectRing";
 import { Tile } from "./Tile";
@@ -49,7 +50,12 @@ export async function Hero() {
       </div>
 
       <div className="hero-facts">
-        <p>{t("yearsOfExperience", { years: profile.yearsOfExperience })}</p>
+        <div>
+          <p>{t("yearsOfExperience", { years: profile.yearsOfExperience })}</p>
+          <a href={`/${locale}${recruiterPath}`} className="hero-recruiters">
+            {tCommon("recruiters")}
+          </a>
+        </div>
         {/* An empty place on the table. Hovering or focusing it plays a tile. */}
         <a href="#contact" className="hero-slot">
           <span>{t("availability")}</span>

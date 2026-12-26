@@ -5,7 +5,9 @@
     "certificationsTitle": "Certifications — {name}",
     "certificationsDescription": "The {count} certificates of {name}, software developer, with filters by platform and area: frontend, JavaScript, backend, security, AI, and more.",
     "behindTitle": "Behind the portfolio — {name}",
-    "behindDescription": "Engineering in numbers: what was measured in Devengo, ReadStack, Forma, and VerificaMente, how to repeat it, and what no figure can say."
+    "behindDescription": "Engineering in numbers: what was measured in Devengo, ReadStack, Forma, and VerificaMente, how to repeat it, and what no figure can say.",
+    "recruiterTitle": "Summary for recruiters — {name}",
+    "recruiterDescription": "{name}, software developer specialized in frontend: experience, four projects, technologies, CV, and contact on a single page."
   },
   "nav": {
     "about": "About",
@@ -169,6 +171,17 @@
       "decided": "With an applicable criterion"
     }
   },
+  "recruiter": {
+    "backHome": "Back to home",
+    "contactTitle": "CV and contact",
+    "email": "Email me",
+    "yearsLabel": "Experience",
+    "years": "{years} years, mostly in frontend",
+    "statusLabel": "Current status",
+    "fullExperience": "Full experience",
+    "evidence": "See the evidence",
+    "portfolio": "Portfolio"
+  },
   "experience": {
     "title": "Experience",
     "present": "Present",
@@ -278,7 +291,8 @@
     "copyFailed": "Your browser didn’t copy it. Select it here: <email></email>"
   },
   "common": {
-    "downloadCv": "Download CV"
+    "downloadCv": "Download CV",
+    "recruiters": "For recruiters"
   },
   "languages": {
     "en": "English",

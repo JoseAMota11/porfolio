@@ -844,8 +844,14 @@
       justify-content: space-between;
       gap: 1rem;
 
+      /* As tall as the slot, so the link takes no room from the first screen. */
       p {
         max-width: 8rem;
+        margin-top: -0.25rem;
+      }
+
+      .hero-recruiters {
+        margin-bottom: -0.25rem;
       }
 
       .hero-slot {
@@ -853,6 +859,14 @@
         margin-top: 0;
       }
     }
+  }
+
+  .hero-recruiters {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    text-underline-offset: 0.3em;
   }
 
   /* The place of a tile that has not been played yet. */
@@ -936,6 +950,7 @@
 
     .hero {
       --tile-unit: min(20vw, max(14.2svh, 5.5rem));
+      position: relative;
       grid-template: auto auto auto / 1fr 1fr;
       gap: 1.5rem 2.5rem;
       padding: 2.5rem 2.5rem var(--hero-padding-bottom);
@@ -998,6 +1013,13 @@
       grid-area: 3 / 2;
       margin-top: 0;
       padding-bottom: 9rem;
+    }
+
+    /* Under the three tiles, in the room that the hero leaves below them. */
+    .hero-recruiters {
+      position: absolute;
+      bottom: calc(var(--hero-padding-bottom) - 3.75rem);
+      left: 2.5rem;
     }
   }
 
@@ -3063,6 +3085,7 @@
 
   .table-scene {
     display: grid;
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     margin-top: 1rem;
@@ -3100,6 +3123,57 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  /* In room that the scene already has, so it adds no height: below the coffee on
+     phones, above the tiles on tablets and under the sheet on larger screens. */
+  .scene-origin {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0.75rem;
+    align-items: center;
+    gap: 1.25rem;
+
+    p {
+      max-width: 11em;
+      font-weight: 600;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+  }
+
+  /* A paper flag on a stick, lying on the table. It keeps the colors and proportions
+     of the Dominican flag: 2 by 3, and a cross as wide as a fifth of its height. */
+  .scene-flag {
+    --flag-height: 3.5rem;
+    --flag-blue: #002d62;
+    --flag-red: #ce1126;
+    --cross: linear-gradient(var(--color-tile), var(--color-tile)) no-repeat;
+
+    flex: none;
+    position: relative;
+    width: calc(var(--flag-height) * 1.5);
+    height: var(--flag-height);
+    margin-bottom: 0.75rem;
+    rotate: -6deg;
+    background:
+      var(--cross) center / 100% 20%,
+      var(--cross) center / calc(100% / 7.5) 100%,
+      conic-gradient(var(--flag-red) 25%, var(--flag-blue) 0 50%, var(--flag-red) 0 75%, var(--flag-blue) 0);
+    box-shadow: 0.25rem 0.375rem 0 var(--color-cast-shadow);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -0.375rem;
+      right: 100%;
+      width: 0.375rem;
+      height: calc(var(--flag-height) * 1.3);
+      border-radius: 1rem;
+      background: linear-gradient(90deg, var(--color-accent) 60%, var(--color-accent-side) 0);
+      box-shadow: 0.25rem 0.375rem 0 var(--color-cast-shadow);
+    }
   }
 
   .scene-coffee {
@@ -3173,7 +3247,11 @@
   .contact {
     display: grid;
     gap: 2rem;
-    padding-block: 5rem;
+    padding-block: 5rem 4rem;
+
+    @media (width >= 48rem) {
+      padding-bottom: 5rem;
+    }
   }
 
   .contact-intro {
@@ -3321,7 +3399,7 @@
      last one falls past the margin and the edge of the screen cuts it off. */
   .closing-name {
     container-type: inline-size;
-    padding: 1.5rem 1.25rem 2rem;
+    padding: 0.75rem 1.25rem 2rem;
     overflow-x: clip;
 
     @media (width >= 48rem) {
@@ -3492,6 +3570,22 @@
       width: 8rem;
     }
 
+    .scene-origin {
+      top: auto;
+      right: 0;
+      bottom: 9.25rem;
+      left: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .scene-flag {
+      --flag-height: 4rem;
+
+      margin-left: 0.5rem;
+    }
+
     .scene-playing-hand {
       width: 17rem;
     }
@@ -3550,6 +3644,19 @@
       padding-left: 7rem;
     }
 
+    .scene-origin {
+      right: 1rem;
+      bottom: 12rem;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 1.125rem;
+    }
+
+    .scene-flag {
+      --flag-height: 5rem;
+    }
+
     .scene-playing-hand {
       width: 21rem;
     }
@@ -3576,6 +3683,18 @@
         grid-area: 4 / 2;
         align-self: end;
         padding-left: 0;
+      }
+
+      .scene-origin {
+        position: static;
+        grid-area: 4 / 1;
+        align-self: center;
+        margin-left: 2.5rem;
+        font-size: 1.25rem;
+      }
+
+      .scene-flag {
+        --flag-height: 5.5rem;
       }
 
       .scene-playing-hand {

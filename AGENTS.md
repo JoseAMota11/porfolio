@@ -74,11 +74,12 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 ## Structure
 - `app/[locale]/`: root layout, the home page and, from 2.1, the inner pages listed below.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts` (the technologies and their evidence), `capabilities.ts` (what José can do, and the facts that prove it), `capabilityChain.ts` (how it is drawn), `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind` tells with them, and the data of its drawings).
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts` (the technologies and their evidence), `capabilities.ts` (what José can do, and the facts that prove it), `capabilityChain.ts` (how it is drawn), `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `recruiter.ts` (what `/recruiter` selects from the others), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind` tells with them, and the data of its drawings).
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
 - `lib/domino.ts` and `lib/tableLayout.ts`: rules of the game and places of its tiles.
 - `lib/places.ts`, `lib/capabilities.ts` and `lib/capabilityChain.ts`: the jobs and versions of projects as places, the relations read backwards, and the position of each tile of Skills.
+- `lib/recruiter.ts`: puts together the page for recruiters from the approved facts of the other files.
 - `lib/metrics.ts`: reads the metrics, and writes their figures, days and source links in each language.
 - `lib/pages.ts` and `lib/metadata.ts`: list of pages, and the metadata every page shares. A new page goes in both locales through them.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.

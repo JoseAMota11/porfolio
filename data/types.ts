@@ -11,7 +11,7 @@ type Highlight = Localized & {
   keyPhrase?: Localized;
 };
 
-type NonEmpty<T> = readonly [T, ...T[]];
+export type NonEmpty<T> = readonly [T, ...T[]];
 
 // How José took part in a place. In the first four he wrote the code himself. In "ai"
 // he directed the project, and AI assistants wrote the code.
