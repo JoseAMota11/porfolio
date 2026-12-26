@@ -68,8 +68,8 @@ export const notes: readonly EngineeringNote[] = [
         es: "El foco necesita código propio. El botón que pulsas desaparece con su ficha, así que el foco espera en la mano mientras la mesa responde y después pasa a la siguiente ficha que encaja, salvo que lo hayas movido tú.",
       },
       {
-        en: "It is not fully checked. On the date of this note it has gone through automated tools and the keyboard, but nobody has played it with a real screen reader yet.",
-        es: "No está comprobado del todo. En la fecha de esta nota ha pasado por herramientas automáticas y por el teclado, pero nadie la ha jugado todavía con un lector de pantalla real.",
+        en: "It is not checked with every screen reader. On the date of this note it has gone through automated tools and the keyboard, and a whole game has been played in Spanish with Windows Narrator. It has not been tried with NVDA or VoiceOver.",
+        es: "No está comprobado con todos los lectores de pantalla. En la fecha de esta nota ha pasado por herramientas automáticas y por el teclado, y se ha jugado una partida entera en español con el Narrador de Windows. No se ha probado con NVDA ni con VoiceOver.",
       },
     ],
     code: ["components/DominoTable.tsx", "components/TableBoard.tsx", "lib/domino.ts"],

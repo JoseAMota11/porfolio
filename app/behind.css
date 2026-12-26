@@ -336,6 +336,13 @@
 
       a {
         text-decoration-thickness: 2px;
+
+        /* This layer wins over the answer that every link has, so it is said again here. */
+        @media (hover: hover) {
+          &:hover {
+            text-decoration-thickness: max(2px, 0.14em);
+          }
+        }
       }
     }
 

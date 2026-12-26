@@ -85,6 +85,7 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/JoseAMota11/readstack",
     image: "/projects/readstack.png",
+    phoneImage: "/projects/readstack-phone.webp",
   },
   {
     id: "devengo",
