@@ -8,7 +8,7 @@ import { metricStories } from "../data/metricStories";
 import { projects } from "../data/projects";
 import type { Localized } from "../data/types";
 import { formatDay, formatFigure, getMetric, getSourceName, getSourceUrl } from "../lib/metrics";
-import { pagePaths } from "../lib/pages";
+import { metricsPath, pagePaths } from "../lib/pages";
 import en from "../messages/en.json" with { type: "json" };
 import es from "../messages/es.json" with { type: "json" };
 
@@ -185,6 +185,6 @@ test("folders keep their path, and files open as files", () => {
 });
 
 test("the page is published, and its description fits in a search result", () => {
-  assert.ok((pagePaths as readonly string[]).includes("/behind"));
-  for (const { metadata } of [en, es]) assert.ok(metadata.behindDescription.length <= 160);
+  assert.ok((pagePaths as readonly string[]).includes(metricsPath));
+  for (const { metadata } of [en, es]) assert.ok(metadata.numbersDescription.length <= 160);
 });

@@ -1,0 +1,104 @@
+/* An engineering note. It is read on paper, and what is worth remembering goes straight on
+   the table, drawn large. */
+@layer components {
+  .note-opening .note-date {
+    font-size: 1rem;
+  }
+
+  .note-sheet {
+    padding-block: 0.5rem;
+
+    > section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 1.75rem;
+    }
+
+    > section + section {
+      border-top: 3px solid var(--color-pip);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      line-height: 1.05;
+    }
+
+    p {
+      max-width: 62ch;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    p + p {
+      margin-top: 1rem;
+    }
+
+    /* It wraps, so nothing has to be pushed sideways to read it. */
+    pre {
+      margin-block: 1.25rem 0.5rem;
+      padding: 1.125rem 1.25rem;
+      background-color: var(--color-pip);
+      color: var(--color-tile);
+      font-family: ui-monospace, monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      tab-size: 2;
+    }
+  }
+
+  .note-cost > li {
+    max-width: 62ch;
+    padding-block: 0.875rem;
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    & + & {
+      border-top: 1px solid var(--color-tile-side);
+    }
+  }
+
+  .note-idea {
+    max-width: 20ch;
+    padding-block: 3.5rem;
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  @media (width >= 64rem) {
+    .note-sheet {
+      padding: 1rem 4rem;
+
+      > section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+        gap: 3rem;
+        padding-block: 2.5rem;
+      }
+
+      h2 {
+        font-size: 2.25rem;
+      }
+
+      pre {
+        padding: 1.5rem 1.75rem;
+      }
+    }
+
+    .note-idea {
+      max-width: 22ch;
+      padding-block: 5.5rem;
+      font-size: 4rem;
+      line-height: 1.02;
+    }
+  }
+}

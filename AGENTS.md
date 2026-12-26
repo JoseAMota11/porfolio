@@ -74,19 +74,20 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 ## Structure
 - `app/[locale]/`: root layout, the home page and, from 2.1, the inner pages listed below.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts` (the technologies and their evidence), `capabilities.ts` (what José can do, and the facts that prove it), `capabilityChain.ts` (how it is drawn), `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `recruiter.ts` (what `/recruiter` selects from the others), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind` tells with them, and the data of its drawings).
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts` (the technologies and their evidence), `capabilities.ts` (what José can do, and the facts that prove it), `capabilityChain.ts` (how it is drawn), `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `recruiter.ts` (what `/recruiter` selects from the others), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind/numbers` tells with them, and the data of its drawings), `behind.ts`, `experiments.ts` and `notes.ts` (the other sections of `/behind`), `nextMove.ts` (what José wants next, in his words).
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
 - `lib/domino.ts` and `lib/tableLayout.ts`: rules of the game and places of its tiles.
 - `lib/places.ts`, `lib/capabilities.ts` and `lib/capabilityChain.ts`: the jobs and versions of projects as places, the relations read backwards, and the position of each tile of Skills.
 - `lib/recruiter.ts`: puts together the page for recruiters from the approved facts of the other files.
 - `lib/metrics.ts`: reads the metrics, and writes their figures, days and source links in each language.
+- `lib/lab/`: the logic of the experiments, without React. `lib/code.ts`: links to the files of this site in its published version, tag `v2.1`.
 - `lib/pages.ts` and `lib/metadata.ts`: list of pages, and the metadata every page shares. A new page goes in both locales through them.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
 - `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es).
-- Home page: one page per locale with sections in this order: Hero, Projects, Experience, The game, Skills, Certifications, About, Contact. Navbar links scroll to the section anchors.
+- Home page: one page per locale with sections in this order: Hero, Projects, Experience, Skills (the master tile), The game, Certifications, About, The next move, Contact. Navbar links scroll to the section anchors.
 - Approved for 2.1, each part only in its own stage. Where it differs from the line above or from `REDESIGN.md`, this wins:
-  - Inner pages, in both locales and with the same path: `/projects/[slug]` (the four case studies), `/recruiter`, `/certifications` (all the certificates) and `/behind` (how the site is made, engineering in numbers, lab, engineering notes and how AI assistants were used). A single experiment or note may have its own page under `/behind/` when it needs one. Any other route needs my approval.
+  - Inner pages, in both locales and with the same path: `/projects/[slug]` (the four case studies), `/recruiter`, `/certifications` (all the certificates) and `/behind` (how the site is made, engineering in numbers, lab, engineering notes and how AI assistants were used). The figures are in `/behind/numbers`, each experiment in `/behind/lab/<id>` and each note in `/behind/notes/<id>`. Any other route needs my approval.
   - Home page order: Hero, Projects, Experience, The master tile, The game, Certifications (six featured), About, The next move, Contact. The master tile replaces Skills and keeps its evidence. They never coexist.
   - `/recruiter` is a page of its own, never a mode that changes the home page.
 - Projects: domino tiles, each with its screenshot, description, stack, and links (demo, repo) visible without interaction. Their only detail pages are the 2.1 case studies.
@@ -128,7 +129,7 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 
 ## Quality
 - No `any` in TypeScript.
-- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, `ClosingName`, `DominoTable` (the game), and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
+- Server Components by default; `"use client"` only for `MobileNav`, `LocaleSwitcher`, `ClosingName`, `DominoTable` (the game), `EveryGame`, `RandomDeals` and `ChainFall` (the lab), and the interactive parts of skills, certificates and the copy-email tile, unless I approve more.
 - Accessibility: skip link, semantic landmarks, one `h1`, ordered headings, `alt` on images, keyboard navigation, visible focus, WCAG AA contrast, translated `aria-label`s.
 - SEO: per-page metadata, Open Graph, `sitemap` and `robots` covering both locales.
 - Use `next/image` and `next/font`.

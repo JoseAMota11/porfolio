@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
+import { behindPath } from "../lib/pages";
 import { ProjectMentions } from "./ProjectMentions";
 import { TableScene } from "./TableScene";
 
@@ -23,7 +24,11 @@ export async function About() {
               <div key={title.en}>
                 <dt>{title[locale]}</dt>
                 <dd>
-                  <ProjectMentions text={text[locale]} />
+                  {/* How it is done is told in "Behind the portfolio". */}
+                  <ProjectMentions
+                    text={text[locale]}
+                    links={{ [t("assistants")]: `/${locale}${behindPath}#method` }}
+                  />
                 </dd>
               </div>
             ))}

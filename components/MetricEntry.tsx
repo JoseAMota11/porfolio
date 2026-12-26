@@ -5,8 +5,8 @@ import {
   getMetric,
   getSourceName,
   getSourceUrl,
-  metricsPath,
 } from "../lib/metrics";
+import { metricsPath } from "../lib/pages";
 import { ExternalLink } from "./ExternalLink";
 import { MetricMethod } from "./MetricMethod";
 import { MetricTrace } from "./MetricTrace";
@@ -25,14 +25,13 @@ type MetricEntryProps = {
 export async function MetricEntry({ id, inCase, showTrace }: MetricEntryProps) {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("metrics")]);
   const metric = getMetric(id);
-  const Heading = inCase ? "h3" : "h4";
 
   return (
     <li id={inCase ? undefined : id} className="metric">
-      <Heading>
+      <h3>
         <span className="metric-value">{formatFigure(metric, locale)}</span>{" "}
         <span className="metric-unit">{metric.unit[locale]}</span>
-      </Heading>
+      </h3>
       <dl className="metric-ends">
         <div>
           <dt>{t("says")}</dt>

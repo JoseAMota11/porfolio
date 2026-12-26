@@ -1,9 +1,17 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { EngineeringNumbers } from "./EngineeringNumbers";
+import { metrics } from "../data/metrics";
+import { BehindLab } from "./BehindLab";
+import { BehindMethod } from "./BehindMethod";
+import { BehindNotes } from "./BehindNotes";
+import { BehindNumbers } from "./BehindNumbers";
+import { BehindSite } from "./BehindSite";
 import { Tile } from "./Tile";
 import { TileBack } from "./TileBack";
 
-/** The other side of the projects: the entrance to how they are built and checked. */
+// Their anchors, in the order of the page.
+const sections = ["site", "method", "numbers", "lab", "notes"] as const;
+
+/** The other side of the site: what holds it up, and the way into the rest of its pages. */
 export async function Behind() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("behind")]);
 
@@ -21,7 +29,21 @@ export async function Behind() {
           </div>
         </div>
       </header>
-      <EngineeringNumbers />
+      <nav aria-label={t("index")} className="back-index page-width">
+        <ul>
+          {sections.map((id) => (
+            <li key={id}>
+              <a href={`#${id}`}>{t(`${id}.title`)}</a>
+              <span>{t(`${id}.hint`, { count: Object.keys(metrics).length })}</span>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <BehindSite />
+      <BehindMethod />
+      <BehindNumbers />
+      <BehindLab />
+      <BehindNotes />
     </>
   );
 }

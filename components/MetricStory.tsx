@@ -21,7 +21,7 @@ export async function MetricStory({ story }: { story: Story }) {
     >
       <header>
         <p className="metric-project">{shortName}</p>
-        <h3 id={`${projectId}-title`}>{title[locale]}</h3>
+        <h2 id={`${projectId}-title`}>{title[locale]}</h2>
         <p>{text[locale]}</p>
         {hasCaseStudy(projectId) && (
           <a href={`/${locale}${caseStudyPath(projectId)}`} className="metric-case">

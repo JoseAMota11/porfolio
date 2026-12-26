@@ -12,9 +12,6 @@ export function findProject(projectId: string) {
   return project;
 }
 
-/** The measurements are a section of the page about the engineering. */
-export const metricsPath = "/behind";
-
 type Figure = { value: number; of?: number; asPercent?: true };
 
 /**

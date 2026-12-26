@@ -13,7 +13,7 @@ export async function ClaimLines() {
       <ul>
         {messages.map(({ topic, claims }) => (
           <li key={topic.en}>
-            <h4>{topic[locale]}</h4>
+            <h3>{topic[locale]}</h3>
             <ul>
               {claims.map(({ words, verdict }, index) => (
                 <li

@@ -64,9 +64,11 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - Avoid: gradients, glassmorphism, identical rounded cards, scroll fade-ins, all-caps labels above headings, decorative icons. The drawing in About is the one approved illustration.
 
 ## Page order
-Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
+Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, The next move, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` and `/recruiter`.
+On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`.
+
+Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` with the pages that hang from it, and `/recruiter`.
 
 ## Hero: the ring
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project. The role stays "Software Developer"; the tagline opens with the frontend specialty, in bold, and then says the backend.
@@ -123,7 +125,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Every technical claim has its files next to it, on the margin of the sheet, linked at a fixed commit. The commit and its date are at the top.
 - Each decision says what it costs, and every case has its limits.
 - Figures are drawn for one case, with real data of the product, and are also a table or a list for screen readers. The accent marks one kind of thing in a drawing on the table, never on paper: the net pay in Devengo, the only copy of the book in ReadStack, the part that works in Forma, the word that decides in VerificaMente.
-- A figure that was measured comes from `data/metrics.ts`. In the margin it is a link to its place in `/behind`. A block of kind `metrics` also shows what it says and what it leaves out, and is only for the figure that the section depends on.
+- A figure that was measured comes from `data/metrics.ts`. In the margin it is a link to its place in `/behind/numbers`. A block of kind `metrics` also shows what it says and what it leaves out, and is only for the figure that the section depends on.
 - Captures use made-up data and say so.
 - The page closes with the chain: the tile of the project touches the next one. Its link goes to the case of that project, or to its place on the home page while it has none.
 - Nothing moves. The index stays beside the text from 64rem and is two columns above it below that.
@@ -137,13 +139,41 @@ Availability is an empty place on the table, with a dashed edge, that links to C
   5. Test its figures in `tests/caseStudies.test.mts`. The general rules already run for every case.
 
 ### Behind the portfolio
-`/behind` is the other side of the projects, and its opening is a tile face down. The link to it is in the footer of every page. Its first section is `#numbers`, "Engineering in numbers" / "Ingeniería en números". Each project and each figure has its own anchor.
+`/behind` says how this site is made, and its opening is a tile face down. The link to it is in the footer of every page. It has five sections, and the index at the top names them: how it is built (`#site`), who decides (`#method`), engineering in numbers (`#numbers`), the lab (`#lab`) and the engineering notes (`#notes`).
+
+- Three surfaces with one meaning each. Paper is what is read, a tile is what opens or continues, and the felt, darker than the table, is where one plays: only the lab has it.
+- "How it is built" only lists what cannot be published by mistake, and each rule names its file. A new rule goes in `data/behind.ts` after breaking it on purpose and seeing where it stops.
+- "Who decides" has the words that José approved. It is about this site. His jobs and the 2024 version of ReadStack are his own code, and the section says so.
+- The numbers, each experiment and each note have a page of their own. `/behind` shows what each one is about, and keeps the anchor of every project and figure, so old addresses still lead somewhere.
+- Links to the code of this site go to the published version, tag `v2.1`, through `lib/code.ts`. They answer 404 until that tag is pushed, and a new version changes the tag there.
+- Rules in `app/behind.css`, which its inner pages share.
+
+#### The lab
+- An experiment is about a real piece of the site and answers one question. It always has "How it works", "What it does not say" and "The code", on one sheet of paper.
+- It uses the code of the site, or a test compares it with what the site shows.
+- It works with the keyboard, says its results in text, and moves only when it is asked to, never under `prefers-reduced-motion`. Without JavaScript nothing looks playable, and the explanation and the results stay.
+- "Every game" plays all the games of a deal with the rules of The game. It is about the game of this portfolio, not about traditional dominoes, and its texts say so. It counts possible games, never odds, and a deal that meets the three conditions is not called fair. The random deals run in short slices, so the page keeps answering, and a seed repeats them.
+- "Chain fall" works out the angles of the name at the end of every page. It is geometry and says so: not a physical simulation. If the sizes in `.closing-name` change, its test fails until the angles of `ClosingName` do too. The row and the text of its state have a fixed room for any name and size, so the controls never move while someone types: the tiles adapt to that room.
+- To add an experiment:
+  1. Its logic goes in `lib/lab/`, without React, and its texts in `data/experiments.ts`.
+  2. Its drawing goes in `ExperimentDrawing` and its bench in a component. The id goes in `ExperimentId`.
+  3. Copy a folder of `app/[locale]/behind/lab/` and change the id in its page.
+  4. Test its results in `tests/lab.test.mts`. `tests/behind.test.mts` already checks its texts and its files.
+
+#### The notes
+- A note is a problem of this site, the decision, its code and what it cost. It says what the site does, never who thought of it, and nothing about José that he has not said.
+- The code is an exact piece of a file. When the file changes, the test fails until the note does too.
+- What is worth remembering goes straight on the table, drawn large, as in the cases.
+- To add a note, write it in `data/notes.ts`, copy a folder of `app/[locale]/behind/notes/` and change the id in its page. Rules in `app/note.css`.
+
+#### Engineering in numbers
+`/behind/numbers` has every measured figure. Each project and each figure has its own anchor.
 
 - A figure has two ends, like a tile: what it says and what it leaves out. They are always together, on paper, with a thick line between them and no pips.
 - Each project has one drawing on the table, made with its own data: the poses of Forma, the routes of ReadStack at each side of a door, the code of Devengo in squares (a bigger block is more code, and the caption says so), and the claims of VerificaMente as lines of text. The accent is always what the main figure leaves out, and it is also hollow, dashed or apart.
 - The projects are not compared. There are no totals, rankings, counters that go up, or marks out of a hundred, and an absence is told like any other figure.
 - The date and the version are written once for each sheet, and next to each figure when they are not the same. The sources go below it, and "How to repeat it" opens the commands with `<details>`, without JavaScript.
-- Nothing moves. Rules in `app/behind.css` and, for the sheet that the cases share, `app/metrics.css`. No client components.
+- Nothing moves. Rules in `app/numbers.css` and, for the sheet that the cases share, `app/metrics.css`. No client components.
 - To add a figure:
   1. Measure it at a fixed commit, twice if it comes from running something, and write it in `data/metrics.ts` with what it leaves out. Keep apart what was measured now (`value`) and what the continuous integration of the project said (`ciRun`).
   2. Put it in the story of its project in `data/metricStories.ts`. A new project needs a story of its own, and the drawing is optional: an id in `MetricFigureId` and a component in `MetricFigure`.
@@ -190,7 +220,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - It is the double-six set: 28 tiles, seven for each side. Each half is a technology: 0 Next.js, 1 CSS3, 2 JavaScript, 3 React, 4 Zod, 5 Express, 6 TypeScript. Each tile is two technologies used together in one project or job, and a double is one technology used there. The nine projects and jobs have up to four tiles each, and the projects keep the one they have in Projects. They are in `data/table.ts`, and the build fails if `data/` does not back one.
 - Real rules: the double six opens, a tile fits where the ends match, the turn goes around the table, a side with nothing to play passes, and the first one without tiles wins. The visitor always has the double six, so nothing moves before they play.
 - The table answers each tile of the visitor: the other three sides play one after another. A timer only passes the turn from one side to the next: tiles, score sheet and tray go together, and the visitor's tiles are dimmed and can't be played until the turn comes back. They play their doubles first, then the tile with the most pips.
-- The deals are fixed and "New game" goes to the next one. In all of them, whatever is played, the game is never blocked, the visitor can win, and the chain stays on the felt without touching itself. A new deal, or a change in the rules or in `lib/tableLayout.ts`, means checking that again.
+- The deals are fixed and "New game" goes to the next one. In all of them, whatever is played, the game is never blocked, the visitor can win, and the chain stays on the felt without touching itself. A new deal, or a change in the rules or in `lib/tableLayout.ts`, means checking that again: `tests/lab.test.mts` plays every game of the four.
 - The table is a drawing for pointers, hidden from screen readers. Beside it, the visitor's tiles are real buttons with their technologies and names. The game is scored on the same paper as the sheet in About: a row for each side, with what it just played, a link to that project or job, and the tiles it has left. The row of the winner turns accent. The finished game lists the whole chain.
 - The felt has a print about José: the Dominican Republic with the cross of its flag, a palm, a code window, a dumbbell, and the tambora and güira of merengue. It uses only the blues of the table, so the tiles stay the bold element, and accent keeps meaning the turn and the last tile. It has no round dots, which would read as pips. A long chain can cover part of it. It is still and hidden from screen readers.
 - It is optional: everything in it is also in Projects, Experience and Skills.
@@ -252,13 +282,16 @@ The master tile of 2.1, in the form of a chain. It keeps the anchor `#skills` an
 ## About
 Summary, how José works, languages and education, with no tiles to play: it is the rest after the certificates.
 
-- "How I work" has four short facts, not opinions or technologies. Each one can be checked in a project, and the names of the projects are links to them. The one about AI assistants only says who directs the work: the details belong to `/behind`.
+- "How I work" has four short facts, not opinions or technologies. Each one can be checked in a project, and the names of the projects are links to them. The one about AI assistants only says who directs the work, and links to `/behind#method`, which has the details.
 
 - A score sheet sums up years of experience, projects, jobs and certificates. Every figure is counted from `data/`, never typed by hand. It is paper, not a tile: square corners, ruled lines, no pips.
 - Around it, the table seen from above: a hand that holds the sheet, another that plays a tile, a coffee and a pencil. It is a still, flat drawing in the palette, hidden from screen readers. Its tiles are face down, so no pip is left without a meaning. The only other illustration on the site is the table of the game, with its print. The pencil is left out on phones.
 - On the same table, a small flag of the Dominican Republic on a stick, drawn with CSS, beside the line that says José is from there. The line is real text, from `profile.origin`; the flag is hidden from screen readers. It says where he is from, never a city or where he works.
 - The flag keeps its own blue `#002D62` and red `#CE1126`, the only colors outside the palette in the interface, and used only there. Its proportions are 2 by 3, with a cross as wide as a fifth of the height, and it has no coat of arms, like the flag for civil use.
 - It takes room that the scene already had and adds no height: below the coffee on phones, above the tiles on tablets, and under the sheet from 78rem.
+
+## The next move
+What José wants next, professionally and personally, in his own words. A chain has two open ends, so there are two: two tiles face down come in from the sides, and the edge of the screen cuts them off. It has no pips, no links and no motion, and it is quieter than Contact, which goes right after it. The texts are in `data/nextMove.ts`: never a promise or a date. Rules in `app/next-move.css`.
 
 ## Contact: "Your turn" / "Te toca jugar"
 A blank tile, with no pips, copies the email, with copied and error states. The email is also visible as a link, next to LinkedIn, GitHub and the CV.

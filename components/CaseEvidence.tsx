@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { MetricId } from "../data/metrics";
-import { formatFigure, getMetric, metricsPath } from "../lib/metrics";
+import { formatFigure, getMetric } from "../lib/metrics";
+import { metricsPath } from "../lib/pages";
 import { ExternalLink } from "./ExternalLink";
 
 type CaseEvidenceProps = {

@@ -1,6 +1,6 @@
-/* "Behind the portfolio". Each project has one drawing on the table, made with its own
-   data, and its figures on a sheet of paper. In every drawing, the accent is what the
-   main figure leaves out, and it is also hollow or apart, never only a color. */
+/* "Behind the portfolio", and what its pages share. Paper is what is read, and a tile is what
+   opens or continues. Lists and rules go straight on the table. The lab is on felt, darker
+   than the table, because its experiments are for playing. */
 @layer components {
   .behind-back {
     display: inline-flex;
@@ -41,12 +41,95 @@
     display: none;
   }
 
-  .numbers-intro {
+  /* A long word breaks if the browser shows the text at double size. */
+  :is(.back-section, .back-opening, .note-idea, .lab-bench) {
+    overflow-wrap: break-word;
+  }
+
+  /* The opening of the pages that hang from this one. */
+  .back-opening {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-top: 2.5rem;
-    border-top: 2px solid var(--color-tile);
+    gap: 0.75rem;
+    padding-block: 1rem 2rem;
+
+    h1 {
+      max-width: 14ch;
+      margin-bottom: 0.25rem;
+      font-size: min(14vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 50ch;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    .back-question {
+      max-width: 32ch;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+  }
+
+  .back-index {
+    ul {
+      border-top: 2px solid var(--color-tile);
+    }
+
+    li {
+      display: grid;
+      padding-block: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--color-tile);
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-self: start;
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.625rem;
+      line-height: 1;
+      text-decoration-line: none;
+      text-underline-offset: 0.2em;
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-line: underline;
+        }
+      }
+    }
+  }
+
+  .back-section {
+    padding-top: 4rem;
+
+    > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    &:last-child {
+      padding-bottom: 4rem;
+    }
+
+    a {
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  .back-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
 
     h2 {
       max-width: 12ch;
@@ -57,329 +140,366 @@
     }
 
     p {
-      max-width: 60ch;
+      max-width: 52ch;
       font-size: 1.125rem;
       line-height: 1.55;
       text-wrap: pretty;
     }
 
-    p + p {
-      margin-top: 0.875rem;
-    }
-
-    .numbers-idea {
+    .back-idea {
       max-width: 30ch;
+      margin-bottom: 0.875rem;
       font-size: 1.5rem;
       font-weight: 600;
       line-height: 1.3;
     }
-
-    strong {
-      color: var(--color-accent);
-    }
-
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: 1.5rem;
-    }
-
-    nav a {
-      display: inline-flex;
-      min-height: 2.75rem;
-      align-items: center;
-      font-weight: 600;
-      text-underline-offset: 0.3em;
-    }
   }
 
-  .metric-story {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
-    padding-top: 5rem;
-
-    > header {
-      h3 {
-        max-width: 15ch;
-        margin-block: 0.375rem 1rem;
-        font-size: 2.5rem;
-        line-height: 1;
-        letter-spacing: -0.01em;
-        text-wrap: balance;
-      }
-
-      > p:not(.metric-project) {
-        max-width: 46ch;
-        font-size: 1.125rem;
-        line-height: 1.55;
-        text-wrap: pretty;
-      }
-    }
-
-    > .metric-sheet {
-      margin-inline: -1.25rem;
-      padding: 0.5rem 1.25rem;
-    }
-
-    figcaption {
-      max-width: 60ch;
-      font-size: 0.9375rem;
-      line-height: 1.5;
-    }
-  }
-
-  .metric-project {
-    font-weight: 700;
-  }
-
-  .metric-case {
+  .code-link {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    margin-top: 0.25rem;
-    font-weight: 600;
-    text-underline-offset: 0.3em;
+    font-family: ui-monospace, monospace;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
   }
 
-  /* Forma: the whole catalog, as a contact sheet. */
-  .poses {
-    display: grid;
-    gap: 1.5rem;
+  .back-rules {
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
 
-    p {
-      margin-bottom: 0.5rem;
+    th {
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--color-tile);
+      text-align: left;
+    }
+
+    td {
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--color-tile);
+      line-height: 1.4;
+      vertical-align: top;
+    }
+
+    :is(th, td):first-child {
+      width: 50%;
+      padding-right: 1.25rem;
+
+      @media (width >= 48rem) {
+        width: 56%;
+      }
+    }
+
+    td:last-child {
+      padding-bottom: 0.25rem;
       font-weight: 700;
     }
 
-    ul {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr));
-      gap: 0.75rem 0.5rem;
-    }
-
-    svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      fill: none;
-      stroke: var(--color-tile);
-      stroke-width: 10;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    circle {
-      fill: var(--color-tile);
-      stroke: none;
-    }
-
-    [data-poses="shared"] {
-      p {
-        color: var(--color-accent);
-      }
-
-      svg {
-        stroke: var(--color-accent);
-        stroke-width: 6;
-      }
-
-      circle {
-        fill: none;
-        stroke: var(--color-accent);
-      }
-    }
-  }
-
-  /* ReadStack: the routes at each side of the door. */
-  .door {
-    h4 {
-      margin-bottom: 0.5rem;
-      font-size: 1.625rem;
-      line-height: 1;
-    }
-
-    li {
-      display: grid;
-      align-items: baseline;
-      column-gap: 1rem;
-      padding-block: 0.5rem;
-
-      /* Below this, a whole path does not fit next to its name. */
-      @media (width >= 30rem) {
-        grid-template-columns: minmax(0, 1fr) auto;
-      }
-    }
-
-    li + li {
-      border-top: 1px solid var(--color-tile);
-    }
-
-    span {
-      font-weight: 600;
-    }
-
-    code {
-      font-family: ui-monospace, monospace;
-      font-size: 0.8125rem;
-    }
-  }
-
-  .door-open {
-    padding: 0 1rem 1.5rem;
-    color: var(--color-accent);
-
-    li + li {
-      border-top-color: var(--color-accent);
-    }
-  }
-
-  .door-closed {
-    padding: 1.25rem 1rem 0.5rem;
-    border: 4px solid var(--color-tile);
-    background-color: var(--color-table-shade);
-  }
-
-  /* Devengo: the code itself, a square for every ten statements. */
-  .field {
-    ul {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: end;
-      gap: 2rem 1.5rem;
-    }
-
-    svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    p {
-      margin-top: 0.875rem;
-      font-weight: 600;
-      line-height: 1.25;
-    }
-
-    strong {
-      display: block;
-      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-      font-size: 3.25rem;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    figcaption {
-      margin-top: 1.75rem;
-    }
-  }
-
-  .field-run {
-    fill: var(--color-tile);
-  }
-
-  .field-idle {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-width: 1.25;
-  }
-
-  /* VerificaMente: the claims as lines of text, open where nothing decides. */
-  .lines {
-    > ul {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.75rem 1.25rem;
-    }
-
-    h4 {
-      margin-bottom: 0.625rem;
-      font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-      font-weight: 700;
-    }
-
-    ul ul {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    ul ul li,
-    .lines-key {
-      height: 1.125rem;
-      border: 2px solid var(--color-tile);
-      background-color: var(--color-tile);
-    }
-
-    ul ul li {
-      width: calc(var(--length) * 100%);
-    }
-
-    [data-verdict="insufficient"] {
-      border-color: var(--color-accent);
-      border-style: dashed;
-      background-color: transparent;
-    }
-
-    figcaption {
+    .code-link {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      margin-top: 1.75rem;
+      font-weight: 400;
+    }
+
+    > p {
+      max-width: 52ch;
+      margin-top: 1rem;
       font-weight: 600;
-
-      > span {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-    }
-
-    .lines-key {
-      width: 2.5rem;
-    }
-  }
-
-  .numbers-absent {
-    max-width: 44rem;
-    padding-block: 5rem 4rem;
-
-    h3 {
-      margin-bottom: 0.75rem;
-      font-size: 2rem;
-      line-height: 1;
-    }
-
-    p {
-      font-size: 1.125rem;
-      line-height: 1.55;
+      line-height: 1.5;
       text-wrap: pretty;
     }
   }
 
+  /* Paper: square corners and ruled lines. On phones it goes from side to side. */
+  .back-sheet {
+    margin-inline: -1.25rem;
+    padding: 1.25rem;
+    background-color: var(--color-tile);
+    color: var(--color-pip);
+
+    :focus-visible {
+      outline-color: var(--color-pip);
+    }
+
+    a {
+      text-underline-offset: 0.25em;
+    }
+
+    li {
+      line-height: 1.5;
+    }
+
+    > ol > li {
+      display: grid;
+      gap: 0.125rem;
+      padding-block: 0.875rem;
+
+      > strong {
+        font-size: 1.125rem;
+      }
+    }
+
+    > :is(ol, ul) > li + li {
+      border-top: 1px solid var(--color-tile-side);
+    }
+
+    > h3 {
+      margin-top: 1rem;
+      padding-block: 1.25rem 0.5rem;
+      border-top: 3px solid var(--color-pip);
+      font-size: 1.625rem;
+      line-height: 1.05;
+    }
+
+    > h3 + ul > li {
+      padding-block: 0.75rem;
+    }
+  }
+
+  .back-own {
+    max-width: 46ch;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* The way into the figures is a tile with how many there are. */
+  .numbers-all {
+    --tile-unit: 5.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-block: 1.25rem calc(var(--tile-unit) * 0.2);
+
+    > .tile {
+      flex: 0 1 calc(var(--tile-unit) * 2);
+    }
+
+    > p {
+      flex: 1 1 8rem;
+    }
+
+    .tile-face {
+      height: var(--tile-unit);
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+
+      > [aria-hidden] {
+        flex: 1;
+        text-align: center;
+      }
+
+      > [aria-hidden]:nth-child(2) {
+        font-size: 3.5rem;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 13%;
+        left: calc(50% - 1px);
+        width: 2px;
+        border-radius: 1rem;
+        background-color: var(--color-pip);
+      }
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+  }
+
+  .back-list {
+    > li {
+      padding-block: 0.875rem 1.125rem;
+      border-top: 1px solid var(--color-tile);
+    }
+
+    h3 {
+      font-size: 1.625rem;
+      line-height: 1.1;
+      text-wrap: balance;
+
+      > span {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      a {
+        text-decoration-thickness: 2px;
+      }
+    }
+
+    ul {
+      margin-top: 0.375rem;
+    }
+
+    ul a {
+      display: block;
+      padding-block: 0.375rem;
+      line-height: 1.4;
+      text-decoration-line: none;
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-line: underline;
+        }
+      }
+    }
+  }
+
+  /* The lab, on felt from side to side. */
+  #lab.back-section {
+    margin-top: 4rem;
+    padding-block: 3.5rem 4rem;
+    border-block: 2px solid var(--color-pip);
+    background-color: var(--color-table-shade);
+  }
+
+  .back-lab {
+    display: grid;
+    gap: 3.5rem;
+
+    > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+
+    figure {
+      width: 100%;
+    }
+
+    figcaption {
+      margin-top: 1rem;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+
+    h3 {
+      margin-top: 1.25rem;
+      font-size: 2.5rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      max-width: 34ch;
+      margin-block: 0.5rem 1.25rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+  }
+
+  .back-open,
+  .next-piece .tile {
+    --tile-unit: 3.5rem;
+    width: max-content;
+    max-width: 100%;
+    margin-bottom: calc(var(--tile-unit) * 0.2);
+
+    .tile-face {
+      min-height: var(--tile-unit);
+      padding-inline: 1.75rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+    }
+  }
+
+  .back-notes {
+    padding-block: 0.5rem;
+
+    li {
+      padding-block: 1.125rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      line-height: 1.1;
+
+      a {
+        display: inline-block;
+        padding-block: 0.25rem;
+      }
+    }
+
+    p {
+      max-width: 48ch;
+      margin-top: 0.25rem;
+    }
+  }
+
+  /* The chain goes on, at the end of an experiment or a note. */
+  .next-piece {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 0.875rem;
+    padding-block: 3rem 4rem;
+
+    p {
+      font-weight: 700;
+    }
+
+    .tile {
+      --tile-unit: 5rem;
+    }
+
+    .tile-face {
+      font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.625rem;
+      font-weight: 400;
+      line-height: 1.1;
+      text-align: center;
+      text-wrap: balance;
+    }
+  }
+
   @media (width >= 48rem) {
-    .poses ul {
-      grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-      gap: 1.25rem 1rem;
+    .back-index li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: center;
+      gap: 2rem;
+      padding-block: 0.375rem;
     }
 
-    .field ul {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 2.5rem;
-    }
-
-    .field strong {
-      font-size: 5rem;
-    }
-
-    .lines > ul {
-      column-gap: 2.5rem;
-    }
-
-    .metric-story > .metric-sheet {
+    .back-sheet {
       margin-inline: 0;
-      padding: 1rem 2rem;
+      padding: 1.5rem 2rem;
       box-shadow: 0.375rem 0.5rem 0 var(--color-cast-shadow);
+    }
+
+    .back-list ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 2rem;
+    }
+
+    .back-lab {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem;
+
+      /* Both drawings rest on the same line, and so does what follows. */
+      > li {
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+
+      figure {
+        align-self: end;
+      }
     }
   }
 
@@ -404,99 +524,103 @@
       rotate: -8deg;
     }
 
-    .numbers-intro {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-      gap: 2rem 3rem;
-      padding-top: 3.5rem;
+    .back-opening {
+      padding-block: 1.5rem 3rem;
+    }
+
+    .back-section {
+      padding-top: 7rem;
+
+      > div {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+        gap: 2rem 4rem;
+      }
+
+      &:last-child {
+        padding-bottom: 6rem;
+      }
+    }
+
+    .back-intro {
+      align-content: start;
 
       h2 {
-        font-size: 4.5rem;
-      }
-
-      nav {
-        grid-column: 2;
-      }
-
-      .numbers-idea {
-        font-size: 1.75rem;
+        font-size: 3.5rem;
       }
     }
 
-    .metric-story {
-      gap: 3.5rem;
-      padding-top: 8rem;
-
-      > header h3 {
-        font-size: 4rem;
-      }
-
-      > .metric-sheet {
-        padding: 1.5rem 4rem;
-      }
+    .back-own {
+      grid-column: 2;
     }
 
-    /* The drawings that are a list go beside the title, on one side and the other. */
-    .metric-story:is([data-figure="session-door"], [data-figure="claim-lines"]) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      align-items: center;
-
-      > .metric-sheet {
-        grid-column: 1 / -1;
-      }
+    .back-index a {
+      font-size: 2.25rem;
     }
 
-    .metric-story[data-figure="claim-lines"] {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-
-      > figure {
-        grid-area: 1 / 1;
-      }
+    .back-list h3 {
+      font-size: 2.25rem;
     }
 
-    .metric-story:is([data-figure="code-field"], [data-figure="pose-sheet"]) > header {
+    .back-sheet > ol > li {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .numbers-all {
+      --tile-unit: 7.5rem;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 3rem;
+      justify-items: start;
+      gap: 2.25rem;
+      margin-top: 1.75rem;
 
-      > :is(.metric-project, h3) {
-        grid-column: 1;
+      .tile {
+        width: calc(var(--tile-unit) * 2);
       }
 
-      > p:not(.metric-project) {
-        grid-area: 2 / 2;
-        align-self: end;
-        margin-bottom: 1rem;
-      }
+      .tile-face {
+        font-size: 2.25rem;
 
-      .metric-case {
-        grid-column: 2;
-        justify-self: start;
+        > [aria-hidden]:nth-child(2) {
+          font-size: 5rem;
+        }
       }
     }
 
-    .poses {
-      grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
-      column-gap: 5rem;
+    #lab.back-section {
+      margin-top: 7rem;
+      padding-block: 5.5rem 6rem;
 
-      figcaption {
-        grid-column: 1 / -1;
+      > div {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 4rem;
+      }
+
+      .back-intro {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: end;
+        column-gap: 6rem;
+
+        h2 {
+          font-size: 6rem;
+        }
+
+        p {
+          font-size: 1.375rem;
+        }
       }
     }
 
-    .poses [data-poses="shared"] ul {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .back-lab {
+      column-gap: 6rem;
 
-    .poses [data-poses="own"] ul {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-    }
+      h3 {
+        margin-top: 2rem;
+        font-size: 3.5rem;
+      }
 
-    .field strong {
-      font-size: 7rem;
-    }
-
-    .door code {
-      font-size: 0.9375rem;
+      p {
+        font-size: 1.375rem;
+      }
     }
   }
 }

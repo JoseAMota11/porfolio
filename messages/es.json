@@ -5,7 +5,11 @@
     "certificationsTitle": "Certificaciones — {name}",
     "certificationsDescription": "Los {count} certificados de {name}, desarrollador de software, con filtros por plataforma y área: frontend, JavaScript, backend, seguridad, IA y más.",
     "behindTitle": "Detrás del portafolio — {name}",
-    "behindDescription": "Ingeniería en números: qué se midió en Devengo, ReadStack, Forma y VerificaMente, cómo repetir cada cifra y lo que ninguna alcanza a decir.",
+    "behindDescription": "Cómo está hecho este portafolio, quién decide y quién escribe el código, qué se midió en cada proyecto, y un laboratorio con experimentos que se pueden usar.",
+    "numbersTitle": "Ingeniería en números — {name}",
+    "numbersDescription": "Ingeniería en números: qué se midió en Devengo, ReadStack, Forma y VerificaMente, cómo repetir cada cifra y lo que ninguna alcanza a decir.",
+    "experimentTitle": "{title}, un experimento — {name}",
+    "noteTitle": "{title} — {name}",
     "recruiterTitle": "Resumen para reclutadores — {name}",
     "recruiterDescription": "{name}, desarrollador de software especializado en frontend: experiencia, cuatro proyectos, tecnologías, CV y contacto en una sola página."
   },
@@ -38,7 +42,8 @@
       "projects": "{count, plural, one {Proyecto} other {Proyectos}}",
       "jobs": "{count, plural, one {Empleo} other {Empleos}}",
       "certificates": "{count, plural, one {Certificado} other {Certificados}}"
-    }
+    },
+    "assistants": "asistentes de IA"
   },
   "projects": {
     "title": "Proyectos",
@@ -133,9 +138,32 @@
   "behind": {
     "title": "Detrás del portafolio",
     "backHome": "Volver al inicio",
-    "lead": "El reverso de los proyectos: cómo se comprueban, cuánto cubren y dónde se quedan cortos.",
+    "lead": "Qué sostiene lo que ves: las reglas, el método, las cifras y lo que todavía se puede probar.",
+    "index": "En esta página",
+    "site": {
+      "title": "Cómo está hecho",
+      "hint": "Qué impide que el sitio se contradiga",
+      "text": "Páginas estáticas en dos idiomas, con Next.js y TypeScript. El contenido vive en datos con tipos, y las páginas solo lo dibujan. Si una pieza no encaja, el sitio no se publica.",
+      "when": "Si…",
+      "then": "Entonces…",
+      "compile": "No compila",
+      "build": "El build se detiene",
+      "limit": "Esto evita contradicciones, no errores: una afirmación falsa y bien escrita también compila. Por eso alguien la revisa antes."
+    },
+    "method": {
+      "title": "Quién decide",
+      "hint": "Mi trabajo y el de los asistentes de IA",
+      "examples": "Dos veces en que el método sirvió",
+      "evidence": "Ver las evidencias"
+    },
     "numbers": {
       "title": "Ingeniería en números",
+      "hint": "Las {count} cifras que se midieron en los proyectos",
+      "text": "Cada proyecto se mide con lo suyo, y cada cifra dice también lo que deja fuera.",
+      "allCount": "Ver las",
+      "allUnit": "cifras",
+      "allLabel": "Ver las {count} cifras, sus fuentes y cómo repetirlas",
+      "allText": "Con sus fuentes, lo que dejan fuera y cómo repetirlas.",
       "idea": "Una cifra tiene dos extremos, como una ficha: lo que dice y lo que no dice. Aquí van siempre juntos.",
       "reading": "Cada proyecto se mide con lo suyo, así que estas cifras no sirven para compararlos.",
       "authorship": "Estas cifras describen los proyectos, no mi contribución individual. Cada caso de estudio explica cuál fue mi papel y cómo utilicé asistentes de IA durante su desarrollo.",
@@ -144,6 +172,20 @@
       "caseLink": "Leer el caso de {project}",
       "absentTitle": "Lo que no está aquí",
       "absent": "Usuarios, ingresos o mejoras de eficiencia. Ninguno de estos proyectos tiene una fuente pública que respalde una cifra así, y sin fuente no hay cifra."
+    },
+    "lab": {
+      "title": "Laboratorio",
+      "hint": "Preguntas que se responden probando",
+      "text": "Experimentos con piezas reales de este sitio. Puedes usarlos y leer cómo funcionan.",
+      "open": "Abrir",
+      "openLabel": "Abrir el experimento: {title}",
+      "games": "Las {count} partidas posibles del primer reparto. Las llenas terminan en tu victoria.",
+      "fall": "El nombre del final de la página, con los ángulos calculados."
+    },
+    "notes": {
+      "title": "Notas de ingeniería",
+      "hint": "Problemas reales y lo que costó resolverlos",
+      "text": "Decisiones de este portafolio: el problema, lo elegido, el código y lo que costó."
     },
     "poses": {
       "own": "{count} con pose propia",
@@ -170,6 +212,87 @@
       "insufficient": "Evidencia insuficiente",
       "decided": "Con criterio aplicable"
     }
+  },
+  "lab": {
+    "how": "Cómo funciona",
+    "limits": "Lo que no dice",
+    "code": "El código",
+    "codeNote": "En la versión publicada de este sitio.",
+    "needsScript": "Para probarlo hace falta JavaScript. Todo lo demás se puede leer sin él.",
+    "next": "Otro experimento",
+    "games": {
+      "deals": "Repartos",
+      "deal": "Reparto {number}",
+      "random": "Uno al azar",
+      "left": "{games, plural, one {Queda 1 partida posible} other {Quedan # partidas posibles}}. {wins, plural, =0 {Ninguna termina en tu victoria.} one {1 termina en tu victoria.} other {# terminan en tu victoria.}}",
+      "won": "Ganaste. Es una de las {wins} victorias entre {games} partidas posibles.",
+      "lost": "Ganó la mesa. Era una de {games} partidas posibles.",
+      "blocked": "Nadie puede seguir. Era una de {games} partidas posibles.",
+      "counting": "Cada ficha pequeña es una partida posible completa. Se cuentan partidas, no probabilidades.",
+      "win": "Termina en tu victoria",
+      "lose": "Gana la mesa",
+      "block": "Se bloquea",
+      "hand": "Tu mano",
+      "answer": "Ya salió tu doble seis. La mesa responde: {tiles}.",
+      "answerLater": "Jugaste {tile}. La mesa responde: {tiles}.",
+      "pass": "pasa",
+      "tile": "Ficha de {first} y {second}.",
+      "choice": "Victoria en {wins} de {games} partidas",
+      "noFit": "No encaja",
+      "undo": "Volver atrás",
+      "restart": "Empezar de nuevo",
+      "checks": "Las tres condiciones",
+      "yes": "Sí",
+      "no": "No",
+      "neverBlocks": "Ninguna partida se bloquea",
+      "canWin": "Al menos una termina en tu victoria",
+      "alwaysFits": "La cadena siempre cabe en la mesa",
+      "checksNote": "Cumplirlas no hace que un reparto sea justo.",
+      "sampleTitle": "¿Y si los repartos fueran al azar?",
+      "sampleText": "En La partida utilizo cuatro repartos seleccionados previamente. Genera mil repartos al azar y comprueba cuántos cumplirían las mismas condiciones del juego del portafolio.",
+      "seed": "Semilla",
+      "seedHint": "La misma da siempre los mismos repartos.",
+      "run": "Probar mil repartos",
+      "stop": "Detener",
+      "running": "Probando mil repartos…",
+      "progress": "Repartos probados",
+      "tried": "{count} de {total}",
+      "result": "{meet} de {tried} cumplen las tres",
+      "stopped": "Detenido antes de terminar.",
+      "resultDetail": "Repartos con alguna partida bloqueada: {block}. Sin ninguna victoria posible: {cannotWin}. Con alguna cadena que no cabe: {doNotFit}. Un reparto puede fallar por varias razones.",
+      "table": "Los cuatro repartos de este sitio",
+      "possible": "Partidas posibles"
+    },
+    "fall": {
+      "stage": "Nombre en fichas",
+      "name": "Nombre",
+      "privacy": "Lo que escribes no sale de esta página.",
+      "gap": "Separación entre fichas",
+      "height": "Altura de la ficha",
+      "unit": "{value} anchos de ficha",
+      "push": "Empujar",
+      "stand": "Levantar",
+      "reset": "Volver a las medidas del sitio",
+      "standing": "Estado inicial: {count, plural, one {1 ficha en pie} other {# fichas en pie}}.",
+      "fallen": "Resultado calculado: {count, plural, one {cae la única ficha} other {caen las # fichas}}.",
+      "cut": "Resultado calculado: la cadena se corta. {fallen, plural, one {Cae 1} other {Caen #}} de {count}, porque la separación iguala o supera la altura.",
+      "table": "Ángulo de cada ficha",
+      "letter": "Ficha",
+      "before": "Estado inicial",
+      "after": "Resultado calculado",
+      "up": "0°, en pie",
+      "degrees": "{value}°",
+      "still": "Sin JavaScript no se puede empujar. Estas fichas están como quedarían según el cálculo, con las medidas del sitio."
+    }
+  },
+  "note": {
+    "problem": "El problema",
+    "decision": "La decisión",
+    "excerpt": "En el código",
+    "cost": "Lo que cuesta",
+    "code": "Archivos",
+    "written": "Escrita el {date}",
+    "next": "La siguiente nota"
   },
   "recruiter": {
     "backHome": "Volver al inicio",
@@ -265,6 +388,9 @@
     "imageAlt": "Certificado: {title}",
     "viewCredential": "Ver credencial",
     "close": "Cerrar"
+  },
+  "nextMove": {
+    "title": "La próxima jugada"
   },
   "contact": {
     "title": "Te toca jugar",

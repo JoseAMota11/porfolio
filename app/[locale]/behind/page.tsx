@@ -6,10 +6,10 @@ import { Behind } from "../../../components/Behind";
 import { profile } from "../../../data/profile";
 import { routing } from "../../../i18n/routing";
 import { getPageMetadata } from "../../../lib/metadata";
-import { metricsPath } from "../../../lib/metrics";
+import { behindPath } from "../../../lib/pages";
 import "../../inner-page.css";
-import "../../metrics.css";
 import "../../behind.css";
+import "../../lab-drawings.css";
 
 export async function generateMetadata({
   params,
@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   return getPageMetadata({
     locale,
-    path: metricsPath,
+    path: behindPath,
     title: t("behindTitle", names),
     description: t("behindDescription"),
     siteName: profile.name,

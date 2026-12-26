@@ -258,3 +258,52 @@ export type Certification = {
   linkedinCredentialId?: string;
   note?: string;
 };
+
+// Files of this repository, as paths from its root.
+type CodeFiles = NonEmpty<string>;
+
+// Something about the site that cannot be published by mistake, and what prevents it.
+export type SiteRule = {
+  when: Localized;
+  // Where it stops: when the types are checked, or while the pages are built.
+  stops: "compile" | "build";
+  file: string;
+};
+
+// Each id has its drawing in `ExperimentDrawing`.
+export type ExperimentId = "every-game" | "chain-fall";
+
+// A question about a real piece of the site that the visitor answers by trying.
+export type Experiment = {
+  // Last part of its address, the same in both languages.
+  id: ExperimentId;
+  title: Localized;
+  question: Localized;
+  lead: Localized;
+  // For search results: 160 characters at most.
+  description: Localized;
+  how: NonEmpty<Localized>;
+  // Its own details, such as how a sample is taken.
+  method?: { title: Localized; text: NonEmpty<Localized> };
+  limits: NonEmpty<Localized>;
+  code: CodeFiles;
+};
+
+// A decision about this site: the problem, what was chosen, its code and what it cost.
+export type EngineeringNote = {
+  // Last part of its address, the same in both languages.
+  id: string;
+  title: Localized;
+  // What is told, in one or two sentences, before opening it.
+  summary: Localized;
+  description: Localized; // 160 characters at most.
+  writtenOn: string; // YYYY-MM-DD
+  // What is worth remembering, in one sentence.
+  idea: Localized;
+  problem: NonEmpty<Localized>;
+  decision: NonEmpty<Localized>;
+  // An exact piece of a file. A test checks that it is still there.
+  excerpt: { file: string; code: string; text: Localized };
+  cost: NonEmpty<Localized>;
+  code: CodeFiles;
+};

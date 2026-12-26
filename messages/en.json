@@ -5,7 +5,11 @@
     "certificationsTitle": "Certifications — {name}",
     "certificationsDescription": "The {count} certificates of {name}, software developer, with filters by platform and area: frontend, JavaScript, backend, security, AI, and more.",
     "behindTitle": "Behind the portfolio — {name}",
-    "behindDescription": "Engineering in numbers: what was measured in Devengo, ReadStack, Forma, and VerificaMente, how to repeat it, and what no figure can say.",
+    "behindDescription": "How this portfolio is built, who decides and who writes the code, what was measured in each project, and a lab with experiments you can use.",
+    "numbersTitle": "Engineering in numbers — {name}",
+    "numbersDescription": "Engineering in numbers: what was measured in Devengo, ReadStack, Forma, and VerificaMente, how to repeat it, and what no figure can say.",
+    "experimentTitle": "{title}, an experiment — {name}",
+    "noteTitle": "{title} — {name}",
     "recruiterTitle": "Summary for recruiters — {name}",
     "recruiterDescription": "{name}, software developer specialized in frontend: experience, four projects, technologies, CV, and contact on a single page."
   },
@@ -38,7 +42,8 @@
       "projects": "{count, plural, one {Project} other {Projects}}",
       "jobs": "{count, plural, one {Job} other {Jobs}}",
       "certificates": "{count, plural, one {Certificate} other {Certificates}}"
-    }
+    },
+    "assistants": "AI assistants"
   },
   "projects": {
     "title": "Projects",
@@ -133,9 +138,32 @@
   "behind": {
     "title": "Behind the portfolio",
     "backHome": "Back to home",
-    "lead": "The other side of the projects: how they are checked, how much they cover, and where they fall short.",
+    "lead": "What holds up what you see: the rules, the method, the figures, and what can still be tried.",
+    "index": "On this page",
+    "site": {
+      "title": "How it is built",
+      "hint": "What keeps the site from contradicting itself",
+      "text": "Static pages in two languages, built with Next.js and TypeScript. The content lives in typed data, and the pages only draw it. If a piece does not fit, the site is not published.",
+      "when": "If…",
+      "then": "Then…",
+      "compile": "It does not compile",
+      "build": "The build stops",
+      "limit": "This prevents contradictions, not mistakes: a false claim that is well written compiles too. That is why someone reviews it first."
+    },
+    "method": {
+      "title": "Who decides",
+      "hint": "My work and the work of the AI assistants",
+      "examples": "Two times the method paid off",
+      "evidence": "See the evidence"
+    },
     "numbers": {
       "title": "Engineering in numbers",
+      "hint": "The {count} figures measured in the projects",
+      "text": "Each project is measured on its own terms, and each figure also says what it leaves out.",
+      "allCount": "See the",
+      "allUnit": "figures",
+      "allLabel": "See the {count} figures, their sources, and how to repeat them",
+      "allText": "With their sources, what they leave out, and how to repeat them.",
       "idea": "A figure has two ends, like a tile: what it says and what it leaves out. Here they always go together.",
       "reading": "Each project is measured on its own terms, so these figures are not a way to compare them.",
       "authorship": "These figures describe the projects, not my individual contribution. Each case study explains what my role was and how I used AI assistants during development.",
@@ -144,6 +172,20 @@
       "caseLink": "Read the case of {project}",
       "absentTitle": "What is not here",
       "absent": "Users, revenue, or efficiency gains. None of these projects has a public source to back a figure like that, and without a source there is no figure."
+    },
+    "lab": {
+      "title": "Lab",
+      "hint": "Questions you answer by trying",
+      "text": "Experiments with real pieces of this site. You can use them and read how they work.",
+      "open": "Open",
+      "openLabel": "Open the experiment: {title}",
+      "games": "The {count} possible games of the first deal. The solid ones end with you winning.",
+      "fall": "The name at the end of the page, with the angles worked out."
+    },
+    "notes": {
+      "title": "Engineering notes",
+      "hint": "Real problems and what solving them cost",
+      "text": "Decisions from this portfolio: the problem, the choice, the code, and what it cost."
     },
     "poses": {
       "own": "{count} with a pose of their own",
@@ -170,6 +212,87 @@
       "insufficient": "Insufficient evidence",
       "decided": "With an applicable criterion"
     }
+  },
+  "lab": {
+    "how": "How it works",
+    "limits": "What it does not say",
+    "code": "The code",
+    "codeNote": "In the published version of this site.",
+    "needsScript": "Trying it needs JavaScript. Everything else can be read without it.",
+    "next": "Another experiment",
+    "games": {
+      "deals": "Deals",
+      "deal": "Deal {number}",
+      "random": "A random one",
+      "left": "{games, plural, one {1 possible game left} other {# possible games left}}. {wins, plural, =0 {None ends with you winning.} one {1 ends with you winning.} other {# end with you winning.}}",
+      "won": "You won. It is one of the {wins} wins among {games} possible games.",
+      "lost": "The table won. It was one of {games} possible games.",
+      "blocked": "Nobody can go on. It was one of {games} possible games.",
+      "counting": "Each small tile is a whole possible game. This counts games, not odds.",
+      "win": "Ends with you winning",
+      "lose": "The table wins",
+      "block": "Gets blocked",
+      "hand": "Your hand",
+      "answer": "Your double six is out. The table answers: {tiles}.",
+      "answerLater": "You played {tile}. The table answers: {tiles}.",
+      "pass": "passes",
+      "tile": "Tile with {first} and {second}.",
+      "choice": "A win in {wins} of {games} games",
+      "noFit": "Does not fit",
+      "undo": "Go back",
+      "restart": "Start over",
+      "checks": "The three conditions",
+      "yes": "Yes",
+      "no": "No",
+      "neverBlocks": "No game gets blocked",
+      "canWin": "At least one ends with you winning",
+      "alwaysFits": "The chain always fits on the table",
+      "checksNote": "Meeting them does not make a deal fair.",
+      "sampleTitle": "What if the deals were random?",
+      "sampleText": "In The game, I use four preselected deals. Generate a thousand random deals and check how many would meet the same conditions as the ones in this portfolio's game.",
+      "seed": "Seed",
+      "seedHint": "The same one always gives the same deals.",
+      "run": "Try a thousand deals",
+      "stop": "Stop",
+      "running": "Trying a thousand deals…",
+      "progress": "Deals tried",
+      "tried": "{count} of {total}",
+      "result": "{meet} of {tried} meet all three",
+      "stopped": "Stopped before the end.",
+      "resultDetail": "Deals with a blocked game: {block}. With no possible win: {cannotWin}. With a chain that does not fit: {doNotFit}. A deal can fail for more than one reason.",
+      "table": "The four deals of this site",
+      "possible": "Possible games"
+    },
+    "fall": {
+      "stage": "Name in tiles",
+      "name": "Name",
+      "privacy": "What you type never leaves this page.",
+      "gap": "Gap between tiles",
+      "height": "Height of a tile",
+      "unit": "{value} tile widths",
+      "push": "Push",
+      "stand": "Stand up",
+      "reset": "Back to the sizes of the site",
+      "standing": "Initial state: {count, plural, one {1 tile standing} other {# tiles standing}}.",
+      "fallen": "Calculated result: {count, plural, one {the only tile falls} other {all # tiles fall}}.",
+      "cut": "Calculated result: the chain breaks. {fallen, plural, one {1 falls} other {# fall}} out of {count}, because the gap is as large as the height, or larger.",
+      "table": "Angle of each tile",
+      "letter": "Tile",
+      "before": "Initial state",
+      "after": "Calculated result",
+      "up": "0°, standing",
+      "degrees": "{value}°",
+      "still": "Without JavaScript they cannot be pushed. These tiles are as they would end up in the calculation, with the sizes of the site."
+    }
+  },
+  "note": {
+    "problem": "The problem",
+    "decision": "The decision",
+    "excerpt": "In the code",
+    "cost": "What it costs",
+    "code": "Files",
+    "written": "Written on {date}",
+    "next": "The next note"
   },
   "recruiter": {
     "backHome": "Back to home",
@@ -265,6 +388,9 @@
     "imageAlt": "Certificate: {title}",
     "viewCredential": "View credential",
     "close": "Close"
+  },
+  "nextMove": {
+    "title": "The next move"
   },
   "contact": {
     "title": "Your turn",

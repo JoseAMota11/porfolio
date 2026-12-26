@@ -1,21 +1,26 @@
 import { Fragment } from "react";
 import { projects } from "../data/projects";
 
-type ProjectMentionsProps = { text: string };
+type ProjectMentionsProps = {
+  text: string;
+  // Other phrases of the text that lead somewhere, with their address.
+  links?: Readonly<Record<string, string>>;
+};
 
-const names = new RegExp(`(${projects.map(({ shortName }) => shortName).join("|")})`);
+const projectLinks = Object.fromEntries(projects.map(({ id, shortName }) => [shortName, `#${id}`]));
 
 /** A text where the name of each project is a link to it. */
-export function ProjectMentions({ text }: ProjectMentionsProps) {
-  return text.split(names).map((part, index) => {
-    const project = projects.find(({ shortName }) => shortName === part);
+export function ProjectMentions({ text, links = {} }: ProjectMentionsProps) {
+  const addresses: Record<string, string> = { ...projectLinks, ...links };
+  const phrases = new RegExp(`(${Object.keys(addresses).join("|")})`);
 
-    return project ? (
-      <a key={index} href={`#${project.id}`}>
+  return text.split(phrases).map((part, index) =>
+    part in addresses ? (
+      <a key={index} href={addresses[part]}>
         {part}
       </a>
     ) : (
       <Fragment key={index}>{part}</Fragment>
-    );
-  });
+    ),
+  );
 }

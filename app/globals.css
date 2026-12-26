@@ -3729,6 +3729,37 @@
     }
   }
 
+  /* The home page on phones, where its sections go one under the other. What is apart keeps
+     its order: 7rem between sections, 4rem between projects and 3rem between jobs. */
+  @media (width < 48rem) {
+    :is(.projects, .experience, .game, .about),
+    .certifications:not(.catalog) {
+      padding-block: 3.5rem;
+    }
+
+    :not(.catalog) > :is(.projects-intro, .section-intro) {
+      margin-bottom: 2.25rem;
+    }
+
+    .project + .project {
+      margin-top: 4rem;
+    }
+
+    .jobs {
+      gap: 3rem;
+    }
+
+    .contact {
+      gap: 1.5rem;
+      padding-block: 3rem 2.75rem;
+    }
+
+    .play-status {
+      min-height: 1.5rem;
+      margin-top: calc(7cqi + 0.25rem);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tile-face,
     .tile-turner,

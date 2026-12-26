@@ -22,11 +22,11 @@ export async function SessionDoor() {
   return (
     <figure className="door">
       <div className="door-open">
-        <h4>{t("open")}</h4>
+        <h3>{t("open")}</h3>
         {list(false)}
       </div>
       <div className="door-closed">
-        <h4>{t("closed")}</h4>
+        <h3>{t("closed")}</h3>
         {list(true)}
       </div>
     </figure>

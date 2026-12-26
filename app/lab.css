@@ -1,0 +1,519 @@
+/* The page of an experiment: a bench on the table, and a sheet with how it works. */
+@layer components {
+  .lab-no-script {
+    font-weight: 700;
+  }
+
+  .lab-bench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    padding-bottom: 3rem;
+
+    h2 {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    button:not(.tile) {
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+      border: 2px solid var(--color-tile);
+      border-radius: 0.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+
+      @media (hover: hover) {
+        &:hover:not(:disabled, [aria-pressed="true"], .lab-main) {
+          background-color: var(--color-table-shade);
+        }
+      }
+
+      &:disabled {
+        border-style: dashed;
+        cursor: default;
+        opacity: 0.55;
+      }
+
+      &[aria-pressed="true"] {
+        background-color: var(--color-tile);
+        color: var(--color-pip);
+      }
+
+      &.lab-main {
+        min-height: 3.25rem;
+        padding-inline: 1.5rem;
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
+        color: var(--color-pip);
+        font-size: 1.125rem;
+      }
+    }
+
+    p {
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+  }
+
+  .lab-status {
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-wrap: balance;
+
+    .lab-bench & {
+      line-height: 1.3;
+    }
+  }
+
+  .lab-control {
+    display: grid;
+    gap: 0.375rem;
+    width: 100%;
+
+    label {
+      font-weight: 700;
+    }
+
+    input:not([type="range"]) {
+      width: 100%;
+      min-height: 3.25rem;
+      padding-inline: 0.875rem;
+      background-color: var(--color-tile);
+      color: var(--color-pip);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 2.75rem;
+      accent-color: var(--color-tile);
+      cursor: pointer;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .lab-actions,
+  .games-deals > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Every game */
+  .games-field,
+  .games-hand {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  /* The text changes with each tile, and what is below stays where it was. */
+  .games-field .lab-status {
+    min-height: 2.6em;
+  }
+
+  .games-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-weight: 600;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    span {
+      width: 0.875rem;
+      height: 1.625rem;
+    }
+  }
+
+  .games-hand {
+    > p {
+      min-height: 3em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-content: start;
+      gap: 1.25rem 1rem;
+      /* Two rows, so the buttons do not move as the hand gets smaller. */
+      min-height: 16rem;
+    }
+
+    .tile {
+      --tile-unit: 3rem;
+    }
+
+    [data-playable="false"] .tile-face {
+      opacity: 0.45;
+    }
+  }
+
+  .games-choice {
+    display: block;
+    margin-top: 0.875rem;
+    color: var(--color-tile);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+
+    [data-playable="true"] & {
+      font-weight: 700;
+    }
+  }
+
+  .games-verdict {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+
+    li {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 0.625rem;
+      border-bottom: 1px solid var(--color-tile);
+      font-weight: 500;
+    }
+
+    [data-met="false"] b {
+      color: var(--color-accent);
+      text-decoration-line: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .games-sample {
+    display: grid;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--color-tile);
+
+    h2 {
+      max-width: 14ch;
+      font-size: 2rem;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 52ch;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 0.875rem;
+      margin-bottom: 0.5rem;
+      appearance: none;
+      border: 2px solid var(--color-tile);
+      background-color: transparent;
+
+      &::-webkit-progress-bar {
+        background-color: transparent;
+      }
+
+      &::-webkit-progress-value {
+        background-color: var(--color-tile);
+      }
+
+      &::-moz-progress-bar {
+        background-color: var(--color-tile);
+      }
+    }
+  }
+
+  .games-run {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.625rem 0.75rem;
+    margin-top: 1rem;
+
+    .lab-control {
+      flex: 0 1 7.5rem;
+    }
+
+    .lab-main {
+      flex: 1 1 11rem;
+      max-width: max-content;
+    }
+
+    > p {
+      flex-basis: 100%;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* As tall as the result from the start of the work, and nothing before. */
+  .games-result:not([data-state="idle"]) {
+    min-height: 13rem;
+    padding-top: 1.5rem;
+  }
+
+  .games-figure {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: 2.25rem;
+
+    .lab-bench & {
+      line-height: 1.05;
+    }
+  }
+
+  /* Chain fall */
+  .fall-scene {
+    display: grid;
+    gap: 1.25rem;
+
+    > .lab-live {
+      display: grid;
+      justify-items: start;
+      gap: 1rem;
+    }
+
+    .lab-main {
+      min-width: 9rem;
+    }
+
+    /* Room for the longest state, so the controls below never move. */
+    .lab-status {
+      min-height: 5.2em;
+      font-size: 1.125rem;
+
+      @media (width >= 22.5rem) {
+        min-height: 3.9em;
+      }
+
+      @media (width >= 48rem) {
+        min-height: 2.6em;
+        font-size: 1.375rem;
+      }
+    }
+
+    /* The row always has the same height, whatever the name and the sizes are: the one that
+       the name of the site needs. The tiles are as large as its width and its height allow. */
+    .fall-row {
+      --room: max(5.5rem, 18.1cqi);
+      --tile: min(100cqi / var(--width), var(--room) / (var(--tall) + 0.56));
+      height: var(--room);
+      min-height: 0;
+      margin-bottom: 0;
+      padding-bottom: calc(var(--tile) * 0.16);
+    }
+  }
+
+  .fall-controls {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.25rem;
+    max-width: 28rem;
+  }
+
+  .fall-angles {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :is(th, td) {
+      padding-block: 0.5rem;
+      border-bottom: 1px solid var(--color-tile);
+      text-align: left;
+    }
+
+    thead th {
+      border-bottom-width: 2px;
+      vertical-align: bottom;
+    }
+
+    :is(th, td):first-child {
+      width: 16%;
+    }
+
+    thead th:last-child {
+      width: 47%;
+    }
+
+    td:last-child {
+      font-weight: 700;
+    }
+  }
+
+  /* The sheet */
+  .lab-paper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 1.75rem;
+
+    h2 {
+      font-size: 1.625rem;
+      line-height: 1.1;
+    }
+
+    h3 {
+      margin-top: 1.25rem;
+      font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    p {
+      max-width: 60ch;
+      margin-top: 0.625rem;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+  }
+
+  .lab-limits {
+    margin-top: 0.375rem;
+
+    li {
+      max-width: 60ch;
+      padding-block: 0.75rem;
+      text-wrap: pretty;
+    }
+
+    li + li {
+      border-top: 1px solid var(--color-tile-side);
+    }
+  }
+
+  .lab-scroll {
+    margin-top: 0.75rem;
+    overflow-x: auto;
+  }
+
+  .lab-deal-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+
+    :is(th, td) {
+      padding: 0.625rem 0.5rem 0.625rem 0;
+      border-bottom: 1px solid var(--color-tile-side);
+      line-height: 1.3;
+      text-align: left;
+    }
+
+    thead :is(th, td) {
+      border-bottom: 3px solid var(--color-pip);
+      vertical-align: bottom;
+
+      /* The five columns fit on a phone without scrolling. */
+      @media (width < 30rem) {
+        font-size: 0.875rem;
+      }
+    }
+
+    tbody th {
+      white-space: nowrap;
+    }
+  }
+
+  /* Without scripts nothing can be tried, so nothing looks like it. The name is shown as the
+     calculation leaves it, and the tables have the results. */
+  @media (scripting: none) {
+    .lab-live {
+      display: none !important;
+    }
+
+    .fall-bench .fall-tile > span {
+      rotate: var(--lean);
+    }
+  }
+
+  @media (width >= 48rem) {
+    .games-hand ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .games-result:not([data-state="idle"]) {
+      min-height: 10.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .lab-bench {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 4rem;
+      padding-bottom: 4.5rem;
+    }
+
+    :is(.games-deals, .games-sample, .fall-scene) {
+      grid-column: 1 / -1;
+    }
+
+    .games-field .lab-status {
+      min-height: 0;
+    }
+
+    .games-verdict {
+      grid-column: 1;
+    }
+
+    .games-hand {
+      grid-area: 2 / 2 / span 2;
+    }
+
+    .games-sample {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem;
+      padding-top: 2.5rem;
+
+      h2 {
+        font-size: 2.75rem;
+      }
+    }
+
+    .games-figure {
+      font-size: 3rem;
+    }
+
+    .game-field > span {
+      height: 2.5rem;
+    }
+
+    .fall-scene > .lab-live {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+
+      > .lab-status {
+        display: grid;
+        align-items: center;
+      }
+    }
+
+    .lab-paper {
+      grid-template-columns: 1.3fr 1.2fr 0.8fr;
+      gap: 3rem;
+      padding: 2.5rem 3rem;
+    }
+
+    .lab-deal-table {
+      grid-column: 1 / -1;
+    }
+  }
+}

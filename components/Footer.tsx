@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "../data/profile";
-import { metricsPath } from "../lib/metrics";
-import { recruiterPath } from "../lib/pages";
+import { behindPath, recruiterPath } from "../lib/pages";
 import { ClosingName } from "./ClosingName";
 
 async function getYear() {
@@ -22,7 +21,7 @@ export async function Footer() {
       {/* One row, and two pairs where it does not fit. */}
       <div className="page-width -mb-1.5 grid grid-cols-[1fr_auto] items-center gap-x-6 sm:mb-0 lg:flex lg:justify-between">
         <a
-          href={`/${locale}${metricsPath}`}
+          href={`/${locale}${behindPath}`}
           className="quiet-link -mx-3 flex min-h-11 items-center px-3"
         >
           {t("behind")}

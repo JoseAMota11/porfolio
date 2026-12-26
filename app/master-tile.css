@@ -7,6 +7,11 @@
     --mark: var(--color-pip);
     padding-block: 4rem 5rem;
 
+    /* As the other sections of the home page. */
+    @media (width < 48rem) {
+      padding-block: 3.5rem;
+    }
+
     button {
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
