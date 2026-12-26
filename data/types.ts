@@ -109,7 +109,7 @@ export type CaseBlock =
   | { kind: "shot"; shot: CaseShot }
   | { kind: "figure"; figure: CaseFigureId }
   // Measurements, with what each one leaves out.
-  | { kind: "metrics"; metrics: MetricId[] };
+  | { kind: "metrics"; metrics: NonEmpty<MetricId> };
 
 export type CaseSection = {
   // Anchor, the same in both languages.
@@ -161,7 +161,8 @@ export type Metric = {
   commit: string;
   commitDate: string; // YYYY-MM-DD
   measuredOn: string; // YYYY-MM-DD
-  // Files or folders, as paths from the root of the repository, read at that commit.
+  // Files or folders, as paths from the root of the repository, read at that commit. A
+  // folder ends in "/", because a name alone does not tell: `LICENSE` is a file.
   sources: NonEmpty<string>;
   // Commands, from a copy of the repository at that commit.
   method: { environment?: string; steps: NonEmpty<string>; note?: Localized };

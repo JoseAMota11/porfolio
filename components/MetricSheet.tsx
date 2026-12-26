@@ -1,10 +1,11 @@
 import type { MetricId } from "../data/metrics";
+import type { NonEmpty } from "../data/types";
 import { getMetric } from "../lib/metrics";
 import { MetricEntry } from "./MetricEntry";
 import { MetricTrace } from "./MetricTrace";
 
 type MetricSheetProps = {
-  ids: readonly MetricId[];
+  ids: NonEmpty<MetricId>;
   // A case shows the same figure, and leads here for how to repeat it.
   inCase?: boolean;
 };

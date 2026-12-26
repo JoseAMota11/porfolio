@@ -19,8 +19,8 @@
 
   .recruiter-opening,
   .recruiter-body {
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
     background-color: var(--color-tile);
     color: var(--color-pip);
 
@@ -59,7 +59,7 @@
 
   .recruiter-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
     gap: 1rem 0.75rem;
 
     .tile {
@@ -459,7 +459,7 @@
 
     :is(.skip-link, .page-header, .page-footer, .sr-only, .recruiter-back, .recruiter-tiles),
     .recruiter-margin a,
-    .recruiter-links a > span:first-child,
+    .recruiter-links a > span:first-child:not(.print-address),
     .recruiter-case > span:first-child {
       display: none;
     }

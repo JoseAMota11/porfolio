@@ -67,6 +67,11 @@ export const experience: Experience[] = [
         keyPhrase: { en: "entire frontend", es: "totalidad del frontend" },
       },
       {
+        en: "Integrated a WebSocket API into the frontend.",
+        es: "Integré una API WebSocket desde el frontend.",
+        keyPhrase: { en: "WebSocket API", es: "API WebSocket" },
+      },
+      {
         en: "The system was adopted by the internal team, according to client feedback.",
         es: "El sistema fue adoptado por el equipo interno, según la retroalimentación del cliente.",
         keyPhrase: { en: "adopted by the internal team", es: "adoptado por el equipo interno" },
@@ -113,8 +118,8 @@ export const experience: Experience[] = [
         keyPhrase: { en: "entire UI and business logic", es: "toda la interfaz y la lógica de negocio" },
       },
       {
-        en: "Worked in a 5-person team on an e-commerce platform with real-time cryptocurrency tracking, with a WebSocket API and a React.js frontend.",
-        es: "Trabajé en un equipo de 5 personas en una plataforma de e-commerce con seguimiento de criptomonedas en tiempo real, con una API WebSocket y un frontend en React.js.",
+        en: "Worked in a 5-person team on an e-commerce platform with real-time cryptocurrency tracking, with a React.js frontend.",
+        es: "Trabajé en un equipo de 5 personas en una plataforma de e-commerce con seguimiento de criptomonedas en tiempo real, con un frontend en React.js.",
         keyPhrase: { en: "5-person team", es: "equipo de 5 personas" },
       },
     ],

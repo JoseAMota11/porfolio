@@ -99,7 +99,7 @@ for (const id of ids) {
 
   test(`${id}: its sources are paths of the repository`, () => {
     for (const path of metric.sources) {
-      assert.match(path, /^[\w.-]+(\/[\w.-]+)*$/);
+      assert.match(path, /^[\w.-]+(\/[\w.-]+)*\/?$/);
       assert.ok(getSourceUrl(metric, path).startsWith("https://github.com/"));
     }
     assert.ok(isUnique(metric.sources.map(getSourceName)));
@@ -178,10 +178,14 @@ test("figures and days are written as each language does", () => {
 
 test("folders keep their path, and files open as files", () => {
   const metric = getMetric("readstack-tests");
-  assert.equal(getSourceName("backend/tests"), "backend/tests");
+  assert.equal(getSourceName("backend/tests/"), "backend/tests");
   assert.equal(getSourceName(".github/workflows/ci.yml"), "ci.yml");
-  assert.match(getSourceUrl(metric, "backend/tests"), /\/tree\/[0-9a-f]{40}\/backend\/tests$/);
+  assert.match(getSourceUrl(metric, "backend/tests/"), /\/tree\/[0-9a-f]{40}\/backend\/tests$/);
   assert.match(getSourceUrl(metric, "package.json"), /\/blob\/[0-9a-f]{40}\/package\.json$/);
+  // The name alone does not tell a file from a folder.
+  assert.equal(getSourceName("backend/Dockerfile"), "Dockerfile");
+  assert.match(getSourceUrl(metric, "LICENSE"), /\/blob\/[0-9a-f]{40}\/LICENSE$/);
+  assert.match(getSourceUrl(metric, ".github/"), /\/tree\/[0-9a-f]{40}\/\.github$/);
 });
 
 test("the page is published, and its description fits in a search result", () => {

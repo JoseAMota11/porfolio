@@ -53,22 +53,24 @@ export async function CentSteps() {
         })}
       </figcaption>
       {/* The same figures for whoever can't see the drawing. */}
-      <table className="sr-only">
-        <thead>
-          <tr>
-            <th scope="col">{t("gross")}</th>
-            <th scope="col">{t("net")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {nets.map((net, index) => (
-            <tr key={index}>
-              <th scope="row">{formatPesos(firstGross + index)}</th>
-              <td>{formatPesos(net)}</td>
+      <div className="sr-only">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t("gross")}</th>
+              <th scope="col">{t("net")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {nets.map((net, index) => (
+              <tr key={index}>
+                <th scope="row">{formatPesos(firstGross + index)}</th>
+                <td>{formatPesos(net)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

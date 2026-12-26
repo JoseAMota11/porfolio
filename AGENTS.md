@@ -72,7 +72,7 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
   - Never invent anything to fill a section. Leave a `TODO:` and tell me.
 
 ## Structure
-- `app/[locale]/`: root layout, the home page and, from 2.1, the inner pages listed below.
+- `app/[locale]/`: root layout, the home page and, from 2.1, the inner pages listed below. `@footer/` is the slot of the footer: it has a file for each page that the footer links to.
 - `components/`: small reusable components, one per file.
 - `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts` (the technologies and their evidence), `capabilities.ts` (what José can do, and the facts that prove it), `capabilityChain.ts` (how it is drawn), `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `recruiter.ts` (what `/recruiter` selects from the others), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind/numbers` tells with them, and the data of its drawings), `behind.ts`, `experiments.ts` and `notes.ts` (the other sections of `/behind`), `nextMove.ts` (what José wants next, in his words).
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
@@ -84,7 +84,7 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 - `lib/lab/`: the logic of the experiments, without React. `lib/code.ts`: links to the files of this site in its published version, tag `v2.1`.
 - `lib/pages.ts` and `lib/metadata.ts`: list of pages, and the metadata every page shares. A new page goes in both locales through them.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
-- `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es).
+- `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es). Rules in "The CVs".
 - Home page: one page per locale with sections in this order: Hero, Projects, Experience, Skills (the master tile), The game, Certifications, About, The next move, Contact. Navbar links scroll to the section anchors.
 - Approved for 2.1, each part only in its own stage. Where it differs from the line above or from `REDESIGN.md`, this wins:
   - Inner pages, in both locales and with the same path: `/projects/[slug]` (the four case studies), `/recruiter`, `/certifications` (all the certificates) and `/behind` (how the site is made, engineering in numbers, lab, engineering notes and how AI assistants were used). The figures are in `/behind/numbers`, each experiment in `/behind/lab/<id>` and each note in `/behind/notes/<id>`. Any other route needs my approval.
@@ -108,7 +108,14 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 - Every metric has its commit, dates, sources, the steps to repeat it, and what it leaves out. Measure it at a fixed commit, the same one as its case, and never from a changed copy.
 - `value` is what was measured now, and `ciRun` is what the continuous integration of the project said, with its own date and commit. Never mix them.
 - Say apart what passed, failed and was skipped. Do not compare projects, and do not present a metric as my individual contribution or as a guarantee.
+- In its sources, a folder ends in `/` and a file does not.
 - A new or changed metric needs my approval. Steps in `REDESIGN.md`, "Behind the portfolio". `tests/metrics.test.mts` checks the registry.
+
+## The CVs
+- `public/` has two PDFs, one per language, and nothing else of the CV. They never have my phone, or the name, phone or email of a reference or of anyone else, in the text, the links or the properties of the file.
+- The versions for applications, with my phone, and every Word file stay in the private documentation (`docs/2.1/cv/`), under other names. Never add them to this repository.
+- Both languages say the same facts, and they are the facts of `data/`. If a fact of `data/` that is in the CV changes, tell me: the CV is not generated from there.
+- To replace them: change both languages in the private documentation, check them with its scripts, get my approval, and copy the two PDFs with the same names. Compare their SHA-256 with the approved files before the commit.
 
 ## Adding a certificate
 1. Add an entry to `data/certifications.ts` → `certifications[]`:

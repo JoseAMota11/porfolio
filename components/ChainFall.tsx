@@ -31,7 +31,10 @@ export function ChainFall() {
 
   function describeStage() {
     if (!isFallen) return t("standing", { count });
-    return fallen === count ? t("fallen", { count }) : t("cut", { count, fallen });
+    if (fallen === count) return t("fallen", { count });
+    // Only the gap between words is wider than the one of the slider.
+    const isBetweenWords = tiles[fallen].gapBefore > sizes.gap;
+    return t(isBetweenWords ? "cutBetweenWords" : "cut", { count, fallen });
   }
 
   return (

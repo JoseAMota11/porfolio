@@ -344,11 +344,11 @@
 
     /* Room for the longest state, so the controls below never move. */
     .lab-status {
-      min-height: 5.2em;
+      min-height: 6.5em;
       font-size: 1.125rem;
 
       @media (width >= 22.5rem) {
-        min-height: 3.9em;
+        min-height: 5.2em;
       }
 
       @media (width >= 48rem) {

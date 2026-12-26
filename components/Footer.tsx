@@ -8,7 +8,12 @@ async function getYear() {
   return new Date().getFullYear();
 }
 
-export async function Footer() {
+type FooterProps = {
+  // The page being read, when the footer links to it. The slot `@footer` knows it.
+  currentPath?: string;
+};
+
+export async function Footer({ currentPath }: FooterProps) {
   const [locale, t, tCommon, year] = await Promise.all([
     getLocale(),
     getTranslations("footer"),
@@ -31,10 +36,12 @@ export async function Footer() {
           <ul>
             {links.map(({ path, label }) => (
               <li key={path}>
-                <a href={`/${locale}${path}`} className="quiet-link">
+                <a
+                  href={`/${locale}${path}`}
+                  aria-current={path === currentPath ? "page" : undefined}
+                  className="quiet-link"
+                >
                   {label}
-                  {/* This component does not know its page, so the styles show it there. */}
-                  <span className="footer-here"> {t("here")}</span>
                 </a>
               </li>
             ))}

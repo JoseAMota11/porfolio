@@ -28,13 +28,14 @@ export function formatFigure({ value, of, asPercent }: Figure, locale: "en" | "e
 export const formatDay = (day: string, locale: "en" | "es") =>
   new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(day));
 
-// Files have an extension, and folders do not.
-const isFile = (path: string) => /\.\w+$/.test(path);
+const isFolder = (path: string) => path.endsWith("/");
 
 /** Files go by their name. Folders need their path: there are many called "tests". */
-export const getSourceName = (path: string) => (isFile(path) ? path.split("/").at(-1)! : path);
+export const getSourceName = (path: string) =>
+  isFolder(path) ? path.slice(0, -1) : path.split("/").at(-1)!;
 
 /** Address of a file or a folder at the commit that was measured. */
 export function getSourceUrl({ projectId, commit }: Metric, path: string) {
-  return `${findProject(projectId).repoUrl}/${isFile(path) ? "blob" : "tree"}/${commit}/${path}`;
+  const [kind, address] = isFolder(path) ? ["tree", path.slice(0, -1)] : ["blob", path];
+  return `${findProject(projectId).repoUrl}/${kind}/${commit}/${address}`;
 }

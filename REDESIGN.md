@@ -7,7 +7,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 - The previous version is tagged `v1.0`. No information from it may be lost.
 - Approved exception: the Agency Landing Page project, with its texts and screenshot, was removed on purpose and replaced by VerificaMente. Phase 7 must not report it as missing. React 17 is no longer a featured certificate, but it stays in the full list.
 - Never invent facts, metrics or links.
-- Confirmed by José, do not report again: the references in the Spanish CV are intentional, and the Banco Ademi line is correct.
+- Confirmed by José, do not report again: the Banco Ademi line of the CV is correct. The public CVs have no phone and no references: rules in `AGENTS.md`, "The CVs".
 - Spanish text says "responsive", not "responsivo". The role stays "Ingeniero de Desarrollo de Software".
 - One phase at a time. Stop after each one and wait for approval.
 - The goal is interviews: recruiters reach projects, CV and contact in seconds, without playing.
@@ -66,7 +66,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Page order
 Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, The next move, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`. The next move and Contact keep the same 7rem, measured from the flag of About. In Spanish, at 375 px, the whole page is 15,148 px and its limit is 15,149.
+On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`. The next move and Contact keep the same 7rem, measured from the flag of About. In Spanish, at 375 px, the whole page is 15,206 px. That figure is a reference to notice a regression, not a limit: when it grows, the reason is written down.
 
 Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` with the pages that hang from it, and `/recruiter`. All of them start with the same underlined link back, at the same height. Only `/recruiter` has it higher, so its first screen has the contact links.
 
@@ -303,7 +303,7 @@ A blank tile, with no pips, copies the email, with copied and error states. The 
 - The result stays until the tile is pressed again. Nothing moves on a timer.
 - The page closes with "José Mota" whole, from margin to margin, inside the footer: one standing tile per letter, with no pips. The row is a single button. Pressing it knocks the tiles over in a chain, each one resting on the next, and the edge of the screen cuts the last one off. Pressing it again stands them up. The letters are hidden from screen readers and the button says what it does.
 - The name stands on a strip of felt, the same as the header's: the page opens and closes with it. The strip has the copyright and three links (`/behind`, `/recruiter` and back to top), and it is as wide as the name, not as the text of the page. On large screens the copyright is on the left and the links on the right.
-- The link to the page being read is underlined, and says so to screen readers. It is done with `:has()` in the styles, because the footer is in the layout and does not know its page.
+- The link to the page being read is underlined, and says so to screen readers. It is `aria-current="page"`, written on the server: the footer is a slot, `app/[locale]/@footer/`, with a file for each page it links to and a default one for the rest. The links of the site load the page again. If one ever changes it without loading, a slot keeps the footer of the page before, so that has to be solved first.
 
 ## 404, icons and Open Graph
 - The 404 follows the locale that `proxy.ts` puts in the request, so it is rendered per request. Its last tile is cut by the right edge of the screen.
@@ -320,4 +320,6 @@ A blank tile, with no pips, copies the email, with copied and error states. The 
 - Strict TypeScript, small components, content separate from UI.
 - Before finishing a UI phase, view it at 375, 768 and 1440 px, critique it and fix the weakest parts.
 - Never claim a check passed unless it ran.
+- Letters twice as large, with the setting of the browser and not with zoom: nothing overflows or gets cut from 320 px. The margins of a phone are `--gutter`, and a large size has a limit in `vw` that is not reached with the usual letters. `@media (width < 20rem)` is only for this case, because every phone from 320 px has at least 20rem at the usual size. There, what goes side by side goes one under the other, and the chain of Skills is two lists. The letters of the header and of the largest titles grow less than twice.
+- The security headers are in `next.config.ts`. The policy only lets the site load its own files, and it has no nonce, because a nonce would render every page per request. A new source, such as a font, an image or a script of another site, has to be added there. The CVs go without the policy, so any viewer opens them.
 - Playwright, axe and Lighthouse run through `pnpm dlx`. They are not project dependencies.

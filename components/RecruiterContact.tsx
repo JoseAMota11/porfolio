@@ -49,7 +49,6 @@ export async function RecruiterContact() {
         {/* On the screen, the way back already goes there. */}
         <li className="print-only">
           <a href={portfolioUrl}>
-            <span>{t("portfolio")}</span>
             <PrintAddress url={portfolioUrl} />
           </a>
         </li>

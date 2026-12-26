@@ -160,7 +160,6 @@
       "title": "Engineering in numbers",
       "hint": "The {count} figures measured in the projects",
       "text": "Each project is measured on its own terms, and each figure also says what it leaves out.",
-      "allCount": "See the",
       "allUnit": "figures",
       "allLabel": "See the {count} figures, their sources, and how to repeat them",
       "allText": "With their sources, what they leave out, and how to repeat them.",
@@ -264,7 +263,6 @@
       "possible": "Possible games"
     },
     "fall": {
-      "stage": "Name in tiles",
       "name": "Name",
       "privacy": "What you type never leaves this page.",
       "gap": "Gap between tiles",
@@ -276,6 +274,7 @@
       "standing": "Initial state: {count, plural, one {1 tile standing} other {# tiles standing}}.",
       "fallen": "Calculated result: {count, plural, one {the only tile falls} other {all # tiles fall}}.",
       "cut": "Calculated result: the chain breaks. {fallen, plural, one {1 falls} other {# fall}} out of {count}, because the gap is as large as the height, or larger.",
+      "cutBetweenWords": "The chain breaks between two words: {fallen} of {count} tiles {fallen, plural, one {falls} other {fall}} because the gap between words is at least as large as the height of a tile.",
       "table": "Angle of each tile",
       "letter": "Tile",
       "before": "Initial state",
@@ -302,8 +301,7 @@
     "years": "{years} years, mostly in frontend",
     "statusLabel": "Current status",
     "fullExperience": "Full experience",
-    "evidence": "See the evidence",
-    "portfolio": "Portfolio"
+    "evidence": "See the evidence"
   },
   "experience": {
     "title": "Experience",
@@ -429,8 +427,7 @@
     "backToTop": "Back to top",
     "knockOver": "Knock over the {name} tiles",
     "standUp": "Stand the {name} tiles back up",
-    "behind": "Behind the portfolio",
-    "here": "(current page)"
+    "behind": "Behind the portfolio"
   },
   "notFound": {
     "metaTitle": "Page not found (404)",

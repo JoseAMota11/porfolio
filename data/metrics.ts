@@ -116,7 +116,7 @@ export const metrics = {
       { id: "session", name: { en: "With a session", es: "Con sesión" }, value: 10 },
       { id: "open", name: { en: "Without a session", es: "Sin sesión" }, value: 3 },
     ],
-    sources: ["backend/src/routes", "backend/src/application.ts", "backend/src/middlewares/book.middleware.ts"],
+    sources: ["backend/src/routes/", "backend/src/application.ts", "backend/src/middlewares/book.middleware.ts"],
     method: {
       steps: [
         `grep -cE "Router\\.(get|post|patch|put|delete)\\(" backend/src/routes/*.ts`,
@@ -149,7 +149,7 @@ export const metrics = {
       { id: "api", name: { en: "API", es: "API" }, value: 175 },
       { id: "interface", name: { en: "Interface", es: "Interfaz" }, value: 168 },
     ],
-    sources: ["backend/tests", "frontend/tests", ".github/workflows/ci.yml"],
+    sources: ["backend/tests/", "frontend/tests/", ".github/workflows/ci.yml"],
     method: {
       environment: "Node.js 22",
       steps: [
@@ -192,7 +192,7 @@ export const metrics = {
       { id: "screens", name: { en: "Screens", es: "Pantallas" }, value: 930, of: 1929 },
       { id: "utilities", name: { en: "Utilities", es: "Utilidades" }, value: 198, of: 209 },
     ],
-    sources: ["vitest.config.ts", "tests/unit", "src/domain"],
+    sources: ["vitest.config.ts", "tests/unit/", "src/domain/"],
     method: {
       environment: "Node.js 26",
       steps: ["npm ci", "npx vitest run --coverage --coverage.reporter=json-summary"],
@@ -217,7 +217,7 @@ export const metrics = {
       es: "Comparan el código con las reglas que documentó el proyecto, y no con una nómina oficial.",
     },
     scope: { en: "The 27 files of tests/unit.", es: "Los 27 archivos de tests/unit." },
-    sources: ["tests/unit"],
+    sources: ["tests/unit/"],
     method: { environment: "Node.js 26", steps: ["npm ci", "npm test"] },
     ciRun: { ...devengoCi, value: 540 },
   },
@@ -235,7 +235,7 @@ export const metrics = {
       es: "Solo usan Chromium. Falta probar en Safari.",
     },
     scope: { en: "The 11 files of tests/e2e.", es: "Los 11 archivos de tests/e2e." },
-    sources: ["tests/e2e", "playwright.config.ts"],
+    sources: ["tests/e2e/", "playwright.config.ts"],
     method: {
       environment: "Node.js 26, Playwright 1.65.2",
       steps: ["npm ci", "npx playwright install chromium", "npm run build", "npm run test:e2e"],
@@ -351,7 +351,7 @@ export const metrics = {
       { id: "failed", name: { en: "Failed", es: "Fallidas" }, value: 0 },
       { id: "skipped", name: { en: "Skipped, not run", es: "Omitidas, sin ejecutar" }, value: 12 },
     ],
-    sources: ["tests/unit", "tests/integration", "vitest.config.ts"],
+    sources: ["tests/unit/", "tests/integration/", "vitest.config.ts"],
     method: { environment: "Node.js 26", steps: ["npm ci", "npm test"] },
     ciRun: {
       value: 800,

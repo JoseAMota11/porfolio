@@ -396,7 +396,7 @@
   }
 
   /* A column: capabilities on one side, places on the other. */
-  @media (width < 78rem) {
+  @media (20rem <= width < 78rem) {
     .master-chain {
       --unit: 2.5rem;
       display: grid;
@@ -544,6 +544,57 @@
 
     .master-key {
       margin-top: 3.375rem;
+    }
+
+    .master-answer {
+      margin-top: 1.25rem;
+    }
+  }
+
+  /* Phones with letters twice as large: two names do not fit beside a tile, so there are
+     two lists, one of capabilities and one of places. */
+  @media (width < 20rem) {
+    .master-chain,
+    .master-numbers,
+    .master-links {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .master-chain {
+      --unit: 1.75rem;
+      gap: 2.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .master-numbers > li::after {
+      content: none;
+    }
+
+    .master-link {
+      --tile-unit: var(--unit);
+      width: var(--unit);
+      height: calc(var(--unit) * 2);
+
+      .tile[data-orientation] > .tile-face {
+        flex-direction: column;
+      }
+
+      .master-end + .master-end::before {
+        inset: -1px 13% auto;
+        height: 2px;
+      }
+    }
+
+    .master-name {
+      top: 50%;
+      left: calc(100% + 0.75rem);
+      width: calc(100vw - 2 * var(--gutter) - var(--unit) - 0.75rem);
+      translate: 0 -50%;
+    }
+
+    .master-key {
+      margin-top: 2rem;
     }
 
     .master-answer {

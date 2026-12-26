@@ -3,7 +3,6 @@ import { Figtree, Lilita_One } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { ChainEntrance } from "../../components/ChainEntrance";
-import { Footer } from "../../components/Footer";
 import { Navbar } from "../../components/Navbar";
 import { RingEntrance } from "../../components/RingEntrance";
 import { SkipLink } from "../../components/SkipLink";
@@ -33,6 +32,7 @@ export const metadata: Metadata = { metadataBase: siteUrl };
 
 export default async function LocaleLayout({
   children,
+  footer,
   params,
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -51,7 +51,7 @@ export default async function LocaleLayout({
           <SkipLink />
           <Navbar />
           <main id="main" className="page-main">{children}</main>
-          <Footer />
+          {footer}
           <RingEntrance />
           <ChainEntrance />
         </NextIntlClientProvider>

@@ -160,7 +160,6 @@
       "title": "Ingeniería en números",
       "hint": "Las {count} cifras que se midieron en los proyectos",
       "text": "Cada proyecto se mide con lo suyo, y cada cifra dice también lo que deja fuera.",
-      "allCount": "Ver las",
       "allUnit": "cifras",
       "allLabel": "Ver las {count} cifras, sus fuentes y cómo repetirlas",
       "allText": "Con sus fuentes, lo que dejan fuera y cómo repetirlas.",
@@ -264,7 +263,6 @@
       "possible": "Partidas posibles"
     },
     "fall": {
-      "stage": "Nombre en fichas",
       "name": "Nombre",
       "privacy": "Lo que escribes no sale de esta página.",
       "gap": "Separación entre fichas",
@@ -276,6 +274,7 @@
       "standing": "Estado inicial: {count, plural, one {1 ficha en pie} other {# fichas en pie}}.",
       "fallen": "Resultado calculado: {count, plural, one {cae la única ficha} other {caen las # fichas}}.",
       "cut": "Resultado calculado: la cadena se corta. {fallen, plural, one {Cae 1} other {Caen #}} de {count}, porque la separación iguala o supera la altura.",
+      "cutBetweenWords": "La cadena se corta entre dos palabras: {fallen, plural, one {cae 1} other {caen #}} de {count} fichas porque el espacio entre palabras es igual o mayor que la altura de una ficha.",
       "table": "Ángulo de cada ficha",
       "letter": "Ficha",
       "before": "Estado inicial",
@@ -302,8 +301,7 @@
     "years": "{years} años, sobre todo en frontend",
     "statusLabel": "Situación actual",
     "fullExperience": "Experiencia completa",
-    "evidence": "Ver las evidencias",
-    "portfolio": "Portafolio"
+    "evidence": "Ver las evidencias"
   },
   "experience": {
     "title": "Experiencia",
@@ -429,8 +427,7 @@
     "backToTop": "Volver arriba",
     "knockOver": "Tumbar las fichas de {name}",
     "standUp": "Levantar las fichas de {name}",
-    "behind": "Detrás del portafolio",
-    "here": "(página actual)"
+    "behind": "Detrás del portafolio"
   },
   "notFound": {
     "metaTitle": "Página no encontrada (404)",

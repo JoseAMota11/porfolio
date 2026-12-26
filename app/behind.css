@@ -133,7 +133,7 @@
 
     h2 {
       max-width: 12ch;
-      font-size: 2.75rem;
+      font-size: min(2.75rem, 16vw);
       line-height: 0.95;
       letter-spacing: -0.01em;
       text-wrap: balance;
@@ -214,8 +214,8 @@
 
   /* Paper: square corners and ruled lines. On phones it goes from side to side. */
   .back-sheet {
-    margin-inline: -1.25rem;
-    padding: 1.25rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1.25rem var(--gutter);
     background-color: var(--color-tile);
     color: var(--color-pip);
 

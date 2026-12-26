@@ -16,6 +16,7 @@
 
   .metric {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding-block: 1.75rem;
 
@@ -36,7 +37,7 @@
 
   .metric-value {
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-    font-size: 3.5rem;
+    font-size: min(3.5rem, 17.5vw);
     font-weight: 400;
     line-height: 0.9;
     letter-spacing: -0.02em;

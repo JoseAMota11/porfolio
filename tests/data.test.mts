@@ -57,6 +57,16 @@ test("jobs go from the newest to the oldest, and their pips are their years", ()
   });
 });
 
+// Confirmed by José on 2026-12-26, for the CVs and for this site.
+test("the WebSocket API belongs to K3D alone", () => {
+  for (const { id, highlights } of experience) {
+    const saysIt = (["en", "es"] as const).map((locale) =>
+      highlights.some((highlight) => highlight[locale].includes("WebSocket")),
+    );
+    assert.deepEqual(saysIt, [id === "k3d", id === "k3d"], id);
+  }
+});
+
 for (const locale of ["en", "es"] as const) {
   test(`key phrases are part of their text (${locale})`, () => {
     for (const { id, highlights } of experience) {

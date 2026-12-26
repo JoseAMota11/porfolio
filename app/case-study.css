@@ -15,7 +15,7 @@
     padding-block: 1rem 3rem;
 
     h1 {
-      --column: calc(100vw - 2.5rem);
+      --column: calc(100vw - 2 * var(--gutter));
 
       /* A letter takes about half of its size, so a long name still fits its column. */
       font-size: min(21vw, 7rem, var(--column) / (var(--letters) * 0.495));
@@ -159,8 +159,8 @@
   }
 
   .case-section[data-surface="paper"] {
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
     background-color: var(--color-tile);
     color: var(--color-pip);
 
@@ -176,6 +176,7 @@
 
   .case-text {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
 
     p {
@@ -223,6 +224,7 @@
   .case-flow {
     ol {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     > ol {
@@ -236,12 +238,12 @@
 
   .case-zone {
     position: relative;
-    padding: 1.25rem;
+    padding: 1.25rem var(--gutter);
     border: 2px solid var(--color-tile);
 
     h3 {
       margin-bottom: 1rem;
-      font-size: 1.625rem;
+      font-size: min(1.625rem, 13vw);
       line-height: 1;
     }
 
@@ -371,15 +373,15 @@
 
   .slip tbody .slip-net {
     align-items: center;
-    padding: 1rem 1.25rem;
-    margin-inline: -1.25rem;
+    padding: 1rem var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
     border-top: 0;
     background-color: var(--color-pip);
     color: var(--color-tile);
 
     .slip-amount {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-      font-size: 1.75rem;
+      font-size: min(1.75rem, 9vw);
       font-weight: 400;
       line-height: 1;
     }
@@ -401,7 +403,7 @@
 
     dd {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-      font-size: 2rem;
+      font-size: min(2rem, 10.5vw);
       line-height: 1.1;
     }
 
@@ -437,7 +439,7 @@
 
     p {
       width: max-content;
-      font-size: 0.9375rem;
+      font-size: min(0.9375rem, 4.7vw);
       line-height: 1.35;
     }
 
@@ -446,7 +448,7 @@
     }
 
     strong {
-      font-size: 1.125rem;
+      font-size: min(1.125rem, 5.65vw);
     }
   }
 
@@ -739,6 +741,7 @@
   .claims {
     li {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
       padding-block: 1.75rem;
       border-top: 2px solid var(--color-tile);
@@ -747,7 +750,7 @@
     blockquote {
       max-width: 22ch;
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-      font-size: 1.875rem;
+      font-size: min(1.875rem, 10vw);
       line-height: 1.15;
       text-wrap: pretty;
     }
@@ -775,12 +778,13 @@
 
   .case-next {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     padding-block: 4rem 5rem;
 
     h2 {
       margin-bottom: 0.75rem;
-      font-size: 2.375rem;
+      font-size: min(2.375rem, 12vw);
       line-height: 1;
     }
 
@@ -790,7 +794,7 @@
   }
 
   .case-next-tiles {
-    --tile-unit: min(9rem, (100vw - 2.5rem) / 4);
+    --tile-unit: min(9rem, (100vw - 2 * var(--gutter)) / 4);
     display: grid;
     grid-template-columns: repeat(2, calc(var(--tile-unit) * 2));
     margin-top: 3.5rem;
@@ -801,6 +805,24 @@
       bottom: 100%;
       left: 0;
       padding-bottom: 0.5em;
+    }
+  }
+
+  /* Phones with letters twice as large: an amount or a number goes below its name. */
+  @media (width < 20rem) {
+    .slip tbody tr {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slip-amount {
+      grid-area: auto;
+      text-align: left;
+    }
+
+    .muscles :is(li, tbody tr) {
+      flex-wrap: wrap;
+      column-gap: 1rem;
+      row-gap: 0;
     }
   }
 
