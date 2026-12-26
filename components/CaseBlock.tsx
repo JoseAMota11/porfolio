@@ -4,6 +4,7 @@ import { CaseEvidence } from "./CaseEvidence";
 import { CaseFigure } from "./CaseFigure";
 import { CaseFlow } from "./CaseFlow";
 import { CaseShot } from "./CaseShot";
+import { MetricSheet } from "./MetricSheet";
 
 type CaseBlockProps = {
   block: Block;
@@ -21,11 +22,11 @@ export async function CaseBlock({ block, source }: CaseBlockProps) {
       return (
         <div className="case-text">
           <p>{block.text[locale]}</p>
-          {block.evidence && <CaseEvidence paths={block.evidence} source={source} />}
+          <CaseEvidence paths={block.evidence} metrics={block.metrics} source={source} />
         </div>
       );
     case "points":
-      return block.points.map(({ title, text, figure, tradeOff, evidence }) => (
+      return block.points.map(({ title, text, figure, tradeOff, evidence, metrics }) => (
         <div key={title.en} className="case-text case-point">
           <div>
             <h3>{title[locale]}</h3>
@@ -37,7 +38,7 @@ export async function CaseBlock({ block, source }: CaseBlockProps) {
               </p>
             )}
           </div>
-          {evidence && <CaseEvidence paths={evidence} source={source} />}
+          <CaseEvidence paths={evidence} metrics={metrics} source={source} />
         </div>
       ));
     case "flow":
@@ -46,5 +47,7 @@ export async function CaseBlock({ block, source }: CaseBlockProps) {
       return <CaseShot shot={block.shot} sizes={SHOT_SIZES} />;
     case "figure":
       return <CaseFigure id={block.figure} />;
+    case "metrics":
+      return <MetricSheet ids={block.metrics} inCase />;
   }
 }

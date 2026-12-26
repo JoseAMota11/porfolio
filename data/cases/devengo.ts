@@ -317,6 +317,7 @@ export const devengo: CaseStudy = {
                 "src/domain/regulations/payroll-sources.ts",
                 "src/domain/payroll/coverage.ts",
               ],
+              metrics: ["devengo-official-documents"],
             },
             {
               title: {
@@ -428,6 +429,7 @@ export const devengo: CaseStudy = {
                 es: "Playwright recorre las calculadoras y los simuladores en Chromium, también con el teclado, y axe busca problemas de accesibilidad.",
               },
               evidence: ["playwright.config.ts", "tests/e2e/foundation.spec.ts"],
+              metrics: ["devengo-browser-tests"],
             },
             {
               title: { en: "Everything again on every change", es: "Todo otra vez en cada cambio" },
@@ -436,8 +438,13 @@ export const devengo: CaseStudy = {
                 es: "La integración continua repite el lint, los tipos, las pruebas, el build y una revisión de dependencias vulnerables.",
               },
               evidence: [".github/workflows/ci.yml"],
+              metrics: ["devengo-unit-tests"],
             },
           ],
+        },
+        {
+          kind: "metrics",
+          metrics: ["devengo-coverage"],
         },
       ],
     },

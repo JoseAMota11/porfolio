@@ -290,6 +290,7 @@ export const readstack: CaseStudy = {
             "backend/src/models/book.model.ts",
             "backend/src/models/user.model.ts",
           ],
+          metrics: ["readstack-session-routes"],
         },
       ],
     },
@@ -379,6 +380,7 @@ export const readstack: CaseStudy = {
           },
         },
         { kind: "figure", figure: "two-versions" },
+        { kind: "metrics", metrics: ["readstack-tests"] },
         {
           kind: "shot",
           shot: {

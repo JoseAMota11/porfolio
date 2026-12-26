@@ -7,5 +7,6 @@ export const caseStudyPath = (projectId: string) => `/projects/${projectId}` as 
 export const pagePaths = [
   "",
   "/certifications",
+  "/behind",
   ...caseStudies.map(({ projectId }) => caseStudyPath(projectId)),
 ] as const;

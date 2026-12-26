@@ -1,21 +1,33 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { MetricId } from "../data/metrics";
+import { formatFigure, getMetric, metricsPath } from "../lib/metrics";
 import { ExternalLink } from "./ExternalLink";
 
 type CaseEvidenceProps = {
-  paths: string[];
+  paths?: string[];
+  // Figures of the text that were measured.
+  metrics?: MetricId[];
   // Address of the repository at the commit of the case.
   source: string;
 };
 
-/** The files that back a text, by their name. */
-export async function CaseEvidence({ paths, source }: CaseEvidenceProps) {
-  const t = await getTranslations("caseStudy");
+/** The files that back a text, by their name, and how its figures were measured. */
+export async function CaseEvidence({ paths = [], metrics = [], source }: CaseEvidenceProps) {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("caseStudy")]);
+  if (paths.length + metrics.length === 0) return null;
 
   return (
     <ul aria-label={t("evidence")} className="case-evidence">
       {paths.map((path) => (
         <li key={path}>
           <ExternalLink href={`${source}/${path}`}>{path.split("/").at(-1)}</ExternalLink>
+        </li>
+      ))}
+      {metrics.map(getMetric).map((metric) => (
+        <li key={metric.id}>
+          <a href={`/${locale}${metricsPath}#${metric.id}`}>
+            {formatFigure(metric, locale)} {metric.unit[locale]}
+          </a>
         </li>
       ))}
     </ul>

@@ -1,3 +1,5 @@
+import type { MetricId } from "./metrics";
+
 export type Localized = { en: string; es: string };
 
 export type Pips = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -68,8 +70,9 @@ export type CaseFigureId =
   | "study-gap";
 
 // Files of the repository that back a text, as paths from its root. They are
-// read at the commit of the case, so the links never change.
-type Backed = { evidence?: string[] };
+// read at the commit of the case, so the links never change. A figure of the text
+// that is in `data/metrics.ts` is linked to how it was measured.
+type Backed = { evidence?: string[]; metrics?: MetricId[] };
 
 export type CasePoint = Backed & {
   title: Localized;
@@ -94,7 +97,9 @@ export type CaseBlock =
   | { kind: "points"; points: CasePoint[] }
   | { kind: "flow"; zones: CaseZone[]; caption: Localized }
   | { kind: "shot"; shot: CaseShot }
-  | { kind: "figure"; figure: CaseFigureId };
+  | { kind: "figure"; figure: CaseFigureId }
+  // Measurements, with what each one leaves out.
+  | { kind: "metrics"; metrics: MetricId[] };
 
 export type CaseSection = {
   // Anchor, the same in both languages.
@@ -120,6 +125,59 @@ export type CaseStudy = {
   facts: { term: Localized; text: Localized }[];
   shot: CaseShot;
   sections: CaseSection[];
+};
+
+// How the product is checked, how much it covers, what its data says, or how it is built.
+export type MetricKind = "quality" | "scope" | "product" | "architecture";
+
+type NonEmpty<T> = readonly [T, ...T[]];
+
+// A figure without a date, a version, a source and a way to repeat it does not compile.
+export type Metric = {
+  projectId: string;
+  kind: MetricKind;
+  value: number;
+  // The whole that the value is part of.
+  of?: number;
+  // Shown as a share of the whole, in whole points.
+  asPercent?: true;
+  // What is counted, to be read after the value.
+  unit: Localized;
+  // What the figure says, and what it does not.
+  says: Localized;
+  leavesOut: Localized;
+  // Where it was counted.
+  scope: Localized;
+  parts?: readonly { id: string; name: Localized; value: number; of?: number }[];
+  // The version of the project that was measured.
+  commit: string;
+  commitDate: string; // YYYY-MM-DD
+  measuredOn: string; // YYYY-MM-DD
+  // Files or folders, as paths from the root of the repository, read at that commit.
+  sources: NonEmpty<string>;
+  // Commands, from a copy of the repository at that commit.
+  method: { environment?: string; steps: NonEmpty<string>; note?: Localized };
+  // The same figure in the continuous integration of the project, on its own date.
+  ciRun?: {
+    value: number;
+    of?: number;
+    date: string; // YYYY-MM-DD
+    commit: string;
+    url: string;
+    note?: Localized;
+  };
+};
+
+// Drawings made for one project. `MetricFigure` has the component of each one.
+export type MetricFigureId = "pose-sheet" | "session-door" | "code-field" | "claim-lines";
+
+// What a project shows in "Engineering in numbers". The drawing is optional.
+export type MetricStory = {
+  projectId: string;
+  title: Localized;
+  text: Localized;
+  figure?: MetricFigureId;
+  metrics: NonEmpty<MetricId>;
 };
 
 // Ids of the projects, jobs and certificates that use the skill in `data/`.

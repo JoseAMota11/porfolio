@@ -1,3 +1,4 @@
+import { metrics } from "../metrics";
 import type { CaseStudy, Localized } from "../types";
 
 type Point = [x: number, y: number];
@@ -105,6 +106,8 @@ export const muscleSets = (Object.keys(muscles) as RoutineMuscle[])
   .map((id) => ({ id, name: muscles[id], sets: setsFor(id) }))
   .sort((a, b) => b.sets - a.sets);
 
+const poses = metrics["forma-own-poses"];
+
 export const forma: CaseStudy = {
   projectId: "forma",
   commit: "5e04d12b6f1419aeead9c8849f4693732ea8db46",
@@ -114,8 +117,8 @@ export const forma: CaseStudy = {
     es: "Leer cómo se hace una sentadilla no es verla. Forma dibuja cada postura de la repetición, con el ángulo de la articulación y el músculo que trabaja.",
   },
   description: {
-    en: "How Forma draws the technique of 53 exercises: figures made with coordinates, a muscle map, data without an account, and its limits.",
-    es: "Cómo Forma dibuja la técnica de 53 ejercicios: figuras hechas con coordenadas, un mapa muscular, datos sin cuenta y sus límites.",
+    en: `How Forma draws the technique of ${poses.of} exercises: figures made with coordinates, a muscle map, data without an account, and its limits.`,
+    es: `Cómo Forma dibuja la técnica de ${poses.of} ejercicios: figuras hechas con coordenadas, un mapa muscular, datos sin cuenta y sus límites.`,
   },
   facts: [
     {
@@ -225,8 +228,8 @@ export const forma: CaseStudy = {
         {
           kind: "text",
           text: {
-            en: "Later I continued it with Claude Code. The dark panels and the generated photos gave way to an anatomical atlas in ink on paper. The catalog grew to 53 exercises. And the synchronization was reworked so that a network failure does not lose what you had written.",
-            es: "Después la continué con Claude Code. Los paneles oscuros y las fotos generadas dejaron paso a un atlas anatómico, de tinta sobre papel. El catálogo creció a 53 ejercicios. Y la sincronización se rehízo para que un fallo de red no pierda lo que habías anotado.",
+            en: `Later I continued it with Claude Code. The dark panels and the generated photos gave way to an anatomical atlas in ink on paper. The catalog grew to ${poses.of} exercises. And the synchronization was reworked so that a network failure does not lose what you had written.`,
+            es: `Después la continué con Claude Code. Los paneles oscuros y las fotos generadas dejaron paso a un atlas anatómico, de tinta sobre papel. El catálogo creció a ${poses.of} ejercicios. Y la sincronización se rehízo para que un fallo de red no pierda lo que habías anotado.`,
           },
           evidence: [
             "src/data/exercises.ts",
@@ -330,10 +333,11 @@ export const forma: CaseStudy = {
                 es: "Una figura son unos pocos números, así que la misma sirve para la lista, la guía y las miniaturas, en claro u oscuro. Y sobre ella se puede marcar el músculo que trabaja.",
               },
               tradeOff: {
-                en: "It is a diagram seen from the side. 39 exercises have their own pose, and the other 14 borrow the one of their type of movement.",
-                es: "Es un esquema visto de lado. 39 ejercicios tienen su propia pose, y los otros 14 toman prestada la de su tipo de movimiento.",
+                en: `It is a diagram seen from the side. ${poses.value} exercises have their own pose, and the other ${poses.of - poses.value} borrow the one of their type of movement.`,
+                es: `Es un esquema visto de lado. ${poses.value} ejercicios tienen su propia pose, y los otros ${poses.of - poses.value} toman prestada la de su tipo de movimiento.`,
               },
               evidence: ["src/lib/poses.ts", "src/data/exercises.ts"],
+              metrics: ["forma-own-poses"],
             },
             {
               title: { en: "The account comes last", es: "La cuenta va al final" },
@@ -379,6 +383,7 @@ export const forma: CaseStudy = {
                 es: "El repositorio no tiene pruebas automáticas ni integración continua. La única red es la comprobación de tipos, y hay que ejecutarla a mano.",
               },
               evidence: ["package.json"],
+              metrics: ["forma-tests"],
             },
             {
               title: { en: "It does not replace a coach", es: "No sustituye a un entrenador" },

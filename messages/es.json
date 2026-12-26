@@ -3,7 +3,9 @@
     "defaultTitle": "{name} — {role}",
     "openGraphAlt": "Portafolio de {name}, {role}",
     "certificationsTitle": "Certificaciones — {name}",
-    "certificationsDescription": "Los {count} certificados de {name}, desarrollador de software, con filtros por plataforma y área: frontend, JavaScript, backend, seguridad, IA y más."
+    "certificationsDescription": "Los {count} certificados de {name}, desarrollador de software, con filtros por plataforma y área: frontend, JavaScript, backend, seguridad, IA y más.",
+    "behindTitle": "Detrás del portafolio — {name}",
+    "behindDescription": "Ingeniería en números: qué se midió en Devengo, ReadStack, Forma y VerificaMente, cómo repetir cada cifra y lo que ninguna alcanza a decir."
   },
   "nav": {
     "about": "Sobre mí",
@@ -116,6 +118,57 @@
       "note": "Fuente: <source>{organization}</source>."
     }
   },
+  "metrics": {
+    "says": "Lo que dice",
+    "leavesOut": "Lo que no dice",
+    "trace": "{count, plural, one {Medida} other {Medidas}} el {measured} en la <version>versión {commit}</version>, del {date}.",
+    "sources": "Archivos de donde sale",
+    "repeat": "Cómo repetirla",
+    "howMeasured": "Cómo se midió",
+    "environment": "Con {tools}.",
+    "ci": "En la <run>integración continua del {date}</run>, sobre {commit}, el resultado fue {figure}. GitHub pide iniciar sesión para leer el registro."
+  },
+  "behind": {
+    "title": "Detrás del portafolio",
+    "backHome": "Volver al inicio",
+    "lead": "El reverso de los proyectos: cómo se comprueban, cuánto cubren y dónde se quedan cortos.",
+    "numbers": {
+      "title": "Ingeniería en números",
+      "idea": "Una cifra tiene dos extremos, como una ficha: lo que dice y lo que no dice. Aquí van siempre juntos.",
+      "reading": "Cada proyecto se mide con lo suyo, así que estas cifras no sirven para compararlos.",
+      "authorship": "Estas cifras describen los proyectos, no mi contribución individual. Cada caso de estudio explica cuál fue mi papel y cómo utilicé asistentes de IA durante su desarrollo.",
+      "key": "En los dibujos, <mark>lo amarillo</mark> es lo que la cifra principal deja fuera.",
+      "projects": "Proyectos medidos",
+      "caseLink": "Leer el caso de {project}",
+      "absentTitle": "Lo que no está aquí",
+      "absent": "Usuarios, ingresos o mejoras de eficiencia. Ninguno de estos proyectos tiene una fuente pública que respalde una cifra así, y sin fuente no hay cifra."
+    },
+    "poses": {
+      "own": "{count} con pose propia",
+      "shared": "{count} con la pose de su tipo de movimiento",
+      "note": "Dibujadas con las coordenadas del código de Forma, sin bancos, barras ni pesas."
+    },
+    "door": {
+      "open": "No piden sesión",
+      "closed": "Piden sesión"
+    },
+    "field": {
+      "note": "Cada cuadro son {unit} sentencias de código. Los llenos los ejecutan las pruebas unitarias; los huecos, no. Un bloque más grande es una parte con más código, no una mejor probada.",
+      "caption": "Sentencias de código que ejecutan las pruebas unitarias, por parte",
+      "part": "Parte",
+      "run": "Sentencias ejecutadas",
+      "total": "Sentencias en total",
+      "share": "Porcentaje",
+      "all": "Las tres partes juntas"
+    },
+    "claims": {
+      "supported": "Respaldada",
+      "partial": "Respaldada en parte",
+      "unsupported": "Sin respaldo",
+      "insufficient": "Evidencia insuficiente",
+      "decided": "Con criterio aplicable"
+    }
+  },
   "experience": {
     "title": "Experiencia",
     "present": "Presente",
@@ -225,7 +278,8 @@
     "rights": "© {year} {name}. Todos los derechos reservados.",
     "backToTop": "Volver arriba",
     "knockOver": "Tumbar las fichas de {name}",
-    "standUp": "Levantar las fichas de {name}"
+    "standUp": "Levantar las fichas de {name}",
+    "behind": "Detrás del portafolio"
   },
   "notFound": {
     "metaTitle": "Página no encontrada (404)",

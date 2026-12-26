@@ -74,10 +74,11 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 ## Structure
 - `app/[locale]/`: root layout, the home page and, from 2.1, the inner pages listed below.
 - `components/`: small reusable components, one per file.
-- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`, `table.ts` (tiles and deal of the game).
+- `data/` (root level, outside `app/`): `types.ts`, `profile.ts`, `projects.ts`, `experience.ts`, `skills.ts`, `certifications.ts`, `table.ts` (tiles and deal of the game), `caseStudies.ts` and `cases/` (the case studies), `metrics.ts` (every measured figure), `metricStories.ts`, `metricFigures.ts` and `metricPoses.ts` (what `/behind` tells with them, and the data of its drawings).
 - `i18n/`: `routing.ts`, `request.ts`, `navigation.ts`.
 - `messages/`: translation JSON files and `parity.ts`.
 - `lib/domino.ts` and `lib/tableLayout.ts`: rules of the game and places of its tiles.
+- `lib/metrics.ts`: reads the metrics, and writes their figures, days and source links in each language.
 - `lib/pages.ts` and `lib/metadata.ts`: list of pages, and the metadata every page shares. A new page goes in both locales through them.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
 - `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es).
@@ -97,6 +98,13 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 - VerificaMente: present its capabilities, challenges, conceptual architecture, engineering decisions and quality criteria. Leave out model instructions, specific configuration and internal details that give the visitor nothing.
 - AI assistants: say openly that they were used. The focus is my direction, planning, judgment, review, validation and responsibility for the result.
 - No filler phrases. Short, concrete text.
+
+## Measured figures
+- `data/metrics.ts` is the only place where a measured figure of a project is written. Pages, cases and descriptions read it from there.
+- Every metric has its commit, dates, sources, the steps to repeat it, and what it leaves out. Measure it at a fixed commit, the same one as its case, and never from a changed copy.
+- `value` is what was measured now, and `ciRun` is what the continuous integration of the project said, with its own date and commit. Never mix them.
+- Say apart what passed, failed and was skipped. Do not compare projects, and do not present a metric as my individual contribution or as a guarantee.
+- A new or changed metric needs my approval. Steps in `REDESIGN.md`, "Behind the portfolio". `tests/metrics.test.mts` checks the registry.
 
 ## Adding a certificate
 1. Add an entry to `data/certifications.ts` → `certifications[]`:

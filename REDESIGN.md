@@ -66,7 +66,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Page order
 Hero, Projects, Experience, Skills, The game, Certificates, About, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications` and the case studies.
+Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies and `/behind`.
 
 ## Hero: the ring
 Name, role, tagline, and the actions "View projects", CV and contact. Next to them, the four project tiles close a 3x3 square, and each tile links to its project. The role stays "Software Developer"; the tagline opens with the frontend specialty, in bold, and then says the backend.
@@ -123,6 +123,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Every technical claim has its files next to it, on the margin of the sheet, linked at a fixed commit. The commit and its date are at the top.
 - Each decision says what it costs, and every case has its limits.
 - Figures are drawn for one case, with real data of the product, and are also a table or a list for screen readers. The accent marks one kind of thing in a drawing on the table, never on paper: the net pay in Devengo, the only copy of the book in ReadStack, the part that works in Forma, the word that decides in VerificaMente.
+- A figure that was measured comes from `data/metrics.ts`. In the margin it is a link to its place in `/behind`. A block of kind `metrics` also shows what it says and what it leaves out, and is only for the figure that the section depends on.
 - Captures use made-up data and say so.
 - The page closes with the chain: the tile of the project touches the next one. Its link goes to the case of that project, or to its place on the home page while it has none.
 - Nothing moves. The index stays beside the text from 64rem and is two columns above it below that.
@@ -134,6 +135,20 @@ Availability is an empty place on the table, with a dashed edge, that links to C
   3. Put its captures, wide and phone, in `public/projects/cases/`.
   4. Give it its own order of sections and its own figure: an id in `CaseFigureId`, a component in `CaseFigure`, its styles, and its labels in `caseStudy` of both message files. Compare two sides with `CaseCompare`.
   5. Test its figures in `tests/caseStudies.test.mts`. The general rules already run for every case.
+
+### Behind the portfolio
+`/behind` is the other side of the projects, and its opening is a tile face down. The link to it is in the footer of every page. Its first section is `#numbers`, "Engineering in numbers" / "Ingeniería en números". Each project and each figure has its own anchor.
+
+- A figure has two ends, like a tile: what it says and what it leaves out. They are always together, on paper, with a thick line between them and no pips.
+- Each project has one drawing on the table, made with its own data: the poses of Forma, the routes of ReadStack at each side of a door, the code of Devengo in squares (a bigger block is more code, and the caption says so), and the claims of VerificaMente as lines of text. The accent is always what the main figure leaves out, and it is also hollow, dashed or apart.
+- The projects are not compared. There are no totals, rankings, counters that go up, or marks out of a hundred, and an absence is told like any other figure.
+- The date and the version are written once for each sheet, and next to each figure when they are not the same. The sources go below it, and "How to repeat it" opens the commands with `<details>`, without JavaScript.
+- Nothing moves. Rules in `app/behind.css` and, for the sheet that the cases share, `app/metrics.css`. No client components.
+- To add a figure:
+  1. Measure it at a fixed commit, twice if it comes from running something, and write it in `data/metrics.ts` with what it leaves out. Keep apart what was measured now (`value`) and what the continuous integration of the project said (`ciRun`).
+  2. Put it in the story of its project in `data/metricStories.ts`. A new project needs a story of its own, and the drawing is optional: an id in `MetricFigureId` and a component in `MetricFigure`.
+  3. If its case needs it, name it in the `metrics` of a paragraph or a point.
+  4. `tests/metrics.test.mts` checks the rest: languages, dates, versions, sums, and that drawings and cases agree with the registry.
 
 ## Experience
 - Pips are years: the last digit of the end year and of the start year. Most recent job first:

@@ -3,7 +3,9 @@
     "defaultTitle": "{name} — {role}",
     "openGraphAlt": "Portfolio of {name}, {role}",
     "certificationsTitle": "Certifications — {name}",
-    "certificationsDescription": "The {count} certificates of {name}, software developer, with filters by platform and area: frontend, JavaScript, backend, security, AI, and more."
+    "certificationsDescription": "The {count} certificates of {name}, software developer, with filters by platform and area: frontend, JavaScript, backend, security, AI, and more.",
+    "behindTitle": "Behind the portfolio — {name}",
+    "behindDescription": "Engineering in numbers: what was measured in Devengo, ReadStack, Forma, and VerificaMente, how to repeat it, and what no figure can say."
   },
   "nav": {
     "about": "About",
@@ -116,6 +118,57 @@
       "note": "Source: <source>{organization}</source>."
     }
   },
+  "metrics": {
+    "says": "What it says",
+    "leavesOut": "What it leaves out",
+    "trace": "Measured on {measured} in <version>version {commit}</version>, from {date}.",
+    "sources": "Files it comes from",
+    "repeat": "How to repeat it",
+    "howMeasured": "How it was measured",
+    "environment": "With {tools}.",
+    "ci": "In the <run>continuous integration of {date}</run>, on {commit}, the result was {figure}. GitHub asks you to sign in to read the log."
+  },
+  "behind": {
+    "title": "Behind the portfolio",
+    "backHome": "Back to home",
+    "lead": "The other side of the projects: how they are checked, how much they cover, and where they fall short.",
+    "numbers": {
+      "title": "Engineering in numbers",
+      "idea": "A figure has two ends, like a tile: what it says and what it leaves out. Here they always go together.",
+      "reading": "Each project is measured on its own terms, so these figures are not a way to compare them.",
+      "authorship": "These figures describe the projects, not my individual contribution. Each case study explains what my role was and how I used AI assistants during development.",
+      "key": "In the drawings, <mark>yellow</mark> is what the main figure leaves out.",
+      "projects": "Measured projects",
+      "caseLink": "Read the case of {project}",
+      "absentTitle": "What is not here",
+      "absent": "Users, revenue, or efficiency gains. None of these projects has a public source to back a figure like that, and without a source there is no figure."
+    },
+    "poses": {
+      "own": "{count} with a pose of their own",
+      "shared": "{count} with the pose of their type of movement",
+      "note": "Drawn with the coordinates in the code of Forma, without benches, bars, or weights."
+    },
+    "door": {
+      "open": "No session needed",
+      "closed": "Session needed"
+    },
+    "field": {
+      "note": "Each square is {unit} statements of code. The unit tests run the solid ones, and not the hollow ones. A bigger block is a part with more code, not a better tested one.",
+      "caption": "Statements of code run by the unit tests, by part",
+      "part": "Part",
+      "run": "Statements run",
+      "total": "Statements in total",
+      "share": "Share",
+      "all": "The three parts together"
+    },
+    "claims": {
+      "supported": "Supported",
+      "partial": "Partially supported",
+      "unsupported": "Not supported",
+      "insufficient": "Insufficient evidence",
+      "decided": "With an applicable criterion"
+    }
+  },
   "experience": {
     "title": "Experience",
     "present": "Present",
@@ -225,7 +278,8 @@
     "rights": "© {year} {name}. All rights reserved.",
     "backToTop": "Back to top",
     "knockOver": "Knock over the {name} tiles",
-    "standUp": "Stand the {name} tiles back up"
+    "standUp": "Stand the {name} tiles back up",
+    "behind": "Behind the portfolio"
   },
   "notFound": {
     "metaTitle": "Page not found (404)",

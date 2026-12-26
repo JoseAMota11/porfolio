@@ -3,6 +3,7 @@ import { CaseStudy } from "../../../../components/CaseStudy";
 import { getCaseMetadata } from "../../../../lib/caseMetadata";
 import "../../../inner-page.css";
 import "../../../case-study.css";
+import "../../../metrics.css";
 
 export async function generateMetadata({
   params,

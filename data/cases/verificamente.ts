@@ -1,3 +1,4 @@
+import { metrics } from "../metrics";
 import type { CaseStudy, Localized } from "../types";
 
 // Everything here is quoted from the prepared cases of the public demo. Its
@@ -80,6 +81,8 @@ export const studySource = {
   },
   url: "https://www.nccih.nih.gov/health/anxiety-and-complementary-health-approaches",
 };
+
+const reviewed = metrics["verificamente-reviewed-criteria"];
 
 export const verificamente: CaseStudy = {
   projectId: "verificamente",
@@ -193,6 +196,7 @@ export const verificamente: CaseStudy = {
           },
           evidence: ["src/content/cases.ts", "src/lib/analysis/scoring.ts"],
         },
+        { kind: "metrics", metrics: ["verificamente-verdicts"] },
         {
           kind: "shot",
           shot: {
@@ -321,8 +325,8 @@ export const verificamente: CaseStudy = {
                 es: "Para decir que una afirmación está respaldada, parcialmente respaldada o sin respaldo hace falta un criterio que la evalúe directamente, con su fuente, su sección y su límite. Si no lo hay, la conclusión es «Evidencia insuficiente». La página puede enseñar entonces material relacionado, como el de los suplementos de manzanilla: ayuda a entender el límite, pero no decide. Y si un caso cita un criterio que no existe, el sitio no se puede construir.",
               },
               tradeOff: {
-                en: "The catalog has 24 criteria to evaluate with. Many reasonable sentences are left at “Insufficient evidence”.",
-                es: "El catálogo tiene 24 criterios para evaluar. Muchas frases razonables se quedan en «Evidencia insuficiente».",
+                en: `The catalog has ${reviewed.of} criteria to evaluate with. Many reasonable sentences are left at “Insufficient evidence”.`,
+                es: `El catálogo tiene ${reviewed.of} criterios para evaluar. Muchas frases razonables se quedan en «Evidencia insuficiente».`,
               },
               evidence: [
                 "src/content/cases.ts",
@@ -383,10 +387,11 @@ export const verificamente: CaseStudy = {
             {
               title: { en: "No professional has reviewed it", es: "Ningún profesional la ha revisado" },
               text: {
-                en: "The criteria and the conclusions are drafts. The site shows it as a figure: 0 criteria reviewed by a professional.",
-                es: "Los criterios y las conclusiones son borradores. El sitio lo enseña como una cifra más: 0 criterios revisados por un profesional.",
+                en: `The criteria and the conclusions are drafts. The site shows it as a figure: ${reviewed.value} criteria reviewed by a professional.`,
+                es: `Los criterios y las conclusiones son borradores. El sitio lo enseña como una cifra más: ${reviewed.value} criterios revisados por un profesional.`,
               },
               evidence: ["src/data/evidence/academic-2/catalog.json", "src/app/fuentes/page.tsx"],
+              metrics: ["verificamente-reviewed-criteria"],
             },
             {
               title: { en: "It is not a health service", es: "No es un servicio de salud" },
