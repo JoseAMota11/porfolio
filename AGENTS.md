@@ -81,7 +81,7 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 - `lib/places.ts`, `lib/capabilities.ts` and `lib/capabilityChain.ts`: the jobs and versions of projects as places, the relations read backwards, and the position of each tile of Skills.
 - `lib/recruiter.ts`: puts together the page for recruiters from the approved facts of the other files.
 - `lib/metrics.ts`: reads the metrics, and writes their figures, days and source links in each language.
-- `lib/lab/`: the logic of the experiments, without React. `lib/code.ts`: links to the files of this site in its published version, tag `v2.1`.
+- `lib/lab/`: the logic of the experiments, without React. `lib/code.ts`: links to the files of this site in its published version, tag `v2.1.1`.
 - `lib/pages.ts` and `lib/metadata.ts`: list of pages, and the metadata every page shares. A new page goes in both locales through them.
 - `lib/site.ts`: resolves the site URL. It is `https://josemota.vercel.app` in production builds and `http://localhost:3000` in development. `NEXT_PUBLIC_SITE_URL` is optional and overrides both.
 - `public/`: images and CVs (CV_JoseMota_Developer.pdf for en, CV_JoseMota_Desarrollador.pdf for es). Rules in "The CVs".
@@ -129,7 +129,7 @@ Personal portfolio of a software developer (React, Next.js, TypeScript, Node.js)
 ## Design
 - Concept: a domino table. Details in `REDESIGN.md`.
 - One theme only. No theme toggle, no `prefers-color-scheme` logic.
-- Table `#1747B5`, tiles `#FFFDF7`, pips `#14213D`, one accent `#FFCB2E`. Lilita One for headings and Figtree for body, loaded with `next/font`.
+- Table `#285092`, second table `#1B407D` (every other section of the home page), tiles `#FFFDF7`, text `#F5F1E6`, pips `#14213D`, one accent `#FFCB2E`. Lilita One for headings and Figtree for body, loaded with `next/font`.
 - Modern and simple, with personality. Show only relevant information. No decorative filler.
 - Mobile-first and responsive. Layout must tolerate longer Spanish text without breaking.
 - Animations: CSS only, and only in response to user actions. There are two approved exceptions (see `REDESIGN.md`): the ring entrance in the hero, and the tiles of projects, jobs and the featured certificates, played as the visitor scrolls. No other section animates on scroll. Content must be fully visible without them. Disable them under `prefers-reduced-motion`. No JS observers, except the small one in `ChainEntrance`.

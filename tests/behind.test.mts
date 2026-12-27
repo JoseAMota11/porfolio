@@ -85,7 +85,7 @@ test("the next move has its two ends", () => {
 test("a link to the code goes to the published version", () => {
   assert.equal(
     getCodeUrl("app/[locale]/page.tsx"),
-    "https://github.com/JoseAMota11/porfolio/blob/v2.1/app/%5Blocale%5D/page.tsx",
+    "https://github.com/JoseAMota11/porfolio/blob/v2.1.1/app/%5Blocale%5D/page.tsx",
   );
   assert.equal(getFileName("lib/lab/games.ts"), "games.ts");
   assert.deepEqual(getFileNames(["src/content/cases.ts", "src/lib/cases.ts", "src/lib/sources.ts"]), [

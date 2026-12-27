@@ -81,7 +81,7 @@ export async function MasterTile() {
   }));
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="master page-width">
+    <section id="skills" aria-labelledby="skills-title" className="master second-tone page-width">
       <CapabilityTable
         heading={
           <div className="master-intro">

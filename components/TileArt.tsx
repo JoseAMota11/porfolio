@@ -13,7 +13,7 @@ export const TILE_DEPTH = 13;
 const TILE = "#fffdf7";
 const TILE_SIDE = "#d3cab3";
 const PIP = "#14213d";
-const TABLE_SHADE = "#103385";
+const TABLE_SHADE = "#1c396c";
 
 /** One tile as SVG shapes, for the images made outside the page. */
 export function drawTile({ ends, orientation = "horizontal", left = 0, top = 0 }: TileShapesProps) {

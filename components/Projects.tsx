@@ -6,7 +6,7 @@ export async function Projects() {
   const t = await getTranslations("projects");
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="projects page-width">
+    <section id="projects" aria-labelledby="projects-title" className="projects second-tone page-width">
       <div className="projects-intro">
         <h2 id="projects-title">{t("title")}</h2>
         <p>{t("sharedEnds")}</p>

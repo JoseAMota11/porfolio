@@ -46,8 +46,8 @@ export default async function Image({ params }: Props) {
         width: "100%",
         height: "100%",
         padding: "40px 40px 0",
-        background: "#1747b5",
-        color: "#fffdf7",
+        background: "#285092",
+        color: "#f5f1e6",
         fontFamily: "Lilita One",
       }}
     >

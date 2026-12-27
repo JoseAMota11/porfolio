@@ -13,6 +13,7 @@
 
   .page-grid:has(.inner-page) .header-name {
     margin-top: 0;
+    background: none;
   }
 
   .catalog {

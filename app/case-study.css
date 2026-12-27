@@ -377,7 +377,7 @@
     margin-inline: calc(var(--gutter) * -1);
     border-top: 0;
     background-color: var(--color-pip);
-    color: var(--color-tile);
+    color: var(--color-text);
 
     .slip-amount {
       font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;

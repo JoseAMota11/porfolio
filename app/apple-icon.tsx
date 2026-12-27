@@ -13,7 +13,7 @@ export default function AppleIcon() {
         justifyContent: "center",
         width: "100%",
         height: "100%",
-        background: "#1747b5",
+        background: "#285092",
       }}
     >
       <RingArt width={138} />
