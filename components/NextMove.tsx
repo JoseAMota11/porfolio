@@ -11,7 +11,7 @@ export async function NextMove() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("nextMove")]);
 
   return (
-    <section id="next" aria-labelledby="next-title" className="next-move">
+    <section id="next" aria-labelledby="next-title" className="next-move second-tone">
       <h2 id="next-title" className="page-width">
         {t("title")}
       </h2>

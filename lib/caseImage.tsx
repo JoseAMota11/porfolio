@@ -29,8 +29,8 @@ export async function drawCaseImage(projectId: string, locale: string) {
         width: "100%",
         height: "100%",
         padding: "56px 56px 40px",
-        background: "#1747b5",
-        color: "#fffdf7",
+        background: "#285092",
+        color: "#f5f1e6",
         fontFamily: "Lilita One",
       }}
     >

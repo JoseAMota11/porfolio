@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
+import { PlatformLogo } from "./PlatformLogo";
 
 export type FilterOption = { value: string; label: string };
 
@@ -43,6 +44,8 @@ export function CertificateFilter({ id, label, options, value, onChange }: Certi
               onChange={() => onChange(option.value)}
               className="sr-only"
             />
+            {/* Nothing for "All" and for the areas: they have no logo. */}
+            <PlatformLogo platform={option.value} />
             {option.label} <span className="filter-count">{option.count}</span>
           </label>
         ))}

@@ -39,20 +39,23 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Visual direction
 | Token | Value | Use |
 | --- | --- | --- |
-| Table | `#1747B5` | Page background |
-| Tile | `#FFFDF7` | Tiles, text on the table |
+| Table | `#285092` | Page background |
+| Second table | `#1B407D` | Every other section of the home page |
+| Tile | `#FFFDF7` | Tiles, paper, lines and drawings |
+| Text | `#F5F1E6` | Text on the table and on dark surfaces |
 | Pip | `#14213D` | Pips, text on tiles and on the accent |
 | Accent | `#FFCB2E` | Primary action, selection, focus on the table |
 
 - Headings: Lilita One. Body: Figtree. Both through `next/font`.
 - On screens below 1.5 dppx, text rendered at 24 px or below is never Lilita One: its i and l lose their shapes. Use bold Figtree at the same size. This includes text that grows with its tile, which changes font where it passes 24 px. The only exception is the header name.
 - From 1.5 dppx, at any width, names and headings are Lilita One at any size where they read clearly: role, project and company names, years, technologies on the tiles, capabilities and featured certificates. Buttons, hints and the small certificate tiles stay in Figtree.
-- Contrast: tile on table 7.93, accent on table 5.31, pip on tile 15.70, pip on accent 10.52.
-- Never use accent on a tile (1.49) or pip on the table (1.98).
+- Contrast on the table: text 7.01, tile 7.78, accent 5.21. On the second table: text 8.96, tile 9.94, accent 6.66. Pip on tile 15.70, pip on accent 10.52.
+- Since 2.1.1 the blue is less saturated, the text has its own white, softer than the tiles, and the home page has two tones. Hero, Experience, The game, About and Contact lie on the table; Projects, Skills, Certificates and The next move, on the second one (`.second-tone`). The tone goes to both edges of the screen, with no lines or cards. Inside it `--color-table` and `--color-table-shade` are its own, so nothing on it has to know where it is. Inner pages have only the table.
+- Never use accent on a tile (1.49) or pip on the table (2.02).
 - Focus rings: a ring drawn outside a tile sits on the table, so it is accent, with a small table-colored gap between tile and ring. Pip color is only for rings drawn inside a tile.
 - Pips mean technologies (Projects and the game), years (Experience) or, only in Skills, professional capabilities. No other tile has pips. The third meaning was approved for "The chain" on 2026-12-26 and does not change the other two: the tile of a project is not the same in Projects and in Skills.
 - Approved exception: the 404 page, where a 4-0 tile and a crooked one that starts with 4 read as "404". The ring in the Apple icon and the Open Graph image is the hero ring, so its pips are still technologies.
-- The shadow a tile casts is a translucent dark color (`--color-cast-shadow`), never an opaque one: pips and text under it stay visible. On the empty table it gives `#103385`. The cream edge and the dark base of a tile are opaque. Two shadows never add up to a darker patch.
+- The shadow a tile casts is a translucent dark color (`--color-cast-shadow`), never an opaque one: pips and text under it stay visible. On the empty table it gives `#1C396C`, and on the second one `#132E5E`: the shade of each. The cream edge and the dark base of a tile are opaque. Two shadows never add up to a darker patch.
 - The dominoes are the one bold element. Everything around them stays quiet.
 - Tiles feel physical: weight, snap, a short settle. Motion only responds to user actions, uses CSS only, and respects `prefers-reduced-motion`.
 - Two approved exceptions to "motion only responds to user actions": the ring entrance in the hero, and the tiles of projects, jobs and the featured certificates, played as the visitor scrolls. Nothing else moves on its own or on scroll.
@@ -66,7 +69,7 @@ Approved plan for the redesign. It is done and live, tagged `v2.0`. This file is
 ## Page order
 Hero, Projects, Experience, Skills (the master tile), The game, Certificates, About, The next move, Contact. Since 2.1 the game goes after Skills, so experience and its evidence are together.
 
-On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`. The next move and Contact keep the same 7rem, measured from the flag of About. In Spanish, at 375 px, the whole page is 15,206 px. That figure is a reference to notice a regression, not a limit: when it grows, the reason is written down.
+On phones, below 48rem, the home page keeps 7rem between sections, 4rem between projects and 3rem between jobs. The rule is one block at the end of `app/globals.css`, and Skills has its own in `app/master-tile.css`. The next move and Contact keep the same 7rem, measured from the flag of About. What is between two sections is shared by both sides of the edge between their tones. On phones that edge goes under the flag, never through it. In Spanish, at 375 px, the whole page is 15,206 px without the footer, and 15,244 px since 2.1.1, for the tile for recruiters. That figure is a reference to notice a regression, not a limit: when it grows, the reason is written down.
 
 Inner pages have no hero. Their header shows the name from the start, their links lead to the sections of the home page, and their own rules are in `app/inner-page.css`. They are `/certifications`, the case studies, `/behind` with the pages that hang from it, and `/recruiter`. All of them start with the same underlined link back, at the same height. Only `/recruiter` has it higher, so its first screen has the contact links.
 
@@ -147,7 +150,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - "How it is built" only lists what cannot be published by mistake, and each rule names its file. A new rule goes in `data/behind.ts` after breaking it on purpose and seeing where it stops.
 - "Who decides" has the words that José approved. It is about this site. His jobs and the 2024 version of ReadStack are his own code, and the section says so.
 - The numbers, each experiment and each note have a page of their own. `/behind` shows what each one is about, and keeps the anchor of every project and figure, so old addresses still lead somewhere.
-- Links to the code of this site go to the published version, tag `v2.1`, through `lib/code.ts`. They answer 404 until that tag is pushed, and a new version changes the tag there.
+- Links to the code of this site go to the published version, tag `v2.1.1`, through `lib/code.ts`. They answer 404 until that tag is pushed, and a new version changes the tag there.
 - Rules in `app/behind.css`, which its inner pages share.
 
 #### The lab
@@ -192,7 +195,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - Every technology of the list has to be backed by code that José wrote. A test checks it.
 - It never says work mode, time zone, salary or work permit, unless José provides them.
 - On paper: one page in A4 and in Letter, no text under 9 pt, white background, addresses in writing, and no navigation. Rules at the end of `app/recruiter.css`. After adding a job or a project, print it again in both languages.
-- The way in is "For recruiters" / "Para reclutadores", in the hero and in the footer. In the hero it takes no height: it is beside the availability on phones, and under the three tiles on larger screens.
+- The way in is "For recruiters" / "Para reclutadores", in the hero and in the footer. In the hero it is a long ivory tile under CV and contact, as wide as the hand, with a dark end and an arrow, because it leads to another page. It is never accent, which is for "View projects". On large screens the hand grows into the room under the first name, so the hero keeps its height. On phones it adds 38 px, and the availability, wide and low, stays right below.
 
 ## Experience
 - Pips are years: the last digit of the end year and of the start year. Most recent job first:
@@ -213,7 +216,7 @@ Availability is an empty place on the table, with a dashed edge, that links to C
 - The tiles are played as the visitor scrolls, under the rules of "Playing the chain". Each one comes from below. The printed years and the text stay still.
 - The key phrase of a highlight is in bold. It is an exact piece of its text in `data/`, never new wording.
 - The first highlight is the main contribution, and it is larger than the rest.
-- Each job ends with its technologies in one quiet line of small text, after the work they back. They come from the evidence in `data/skills.ts`, never typed by hand. A tool that only ran there is not in the line: Node.js in K3D.
+- Each job ends with its technologies, after the work they back and apart from it. Since 2.1.1 they are the labels of Skills: a thin border, with no fill, shadow, underline or answer to the pointer, because they are read and not pressed. On wide screens a row is one tile and a half tall, so the tile is 10.5rem: with a smaller one the labels reach the next job. They come from the evidence in `data/skills.ts`, never typed by hand. A tool that only ran there is not in the line: Node.js in K3D.
 - On phones and tablets (below 78rem) the text of a job is taller than its tile, so the tiles can't touch and nothing pretends they do. Each job is one block: its tile and years next to company, role, dates and place. The highlights go below on phones and beside the tile, under those details, from 768 px. The description is never apart from its job. The game stays in the pips, in the doubles laid crosswise and in the year that ends one tile and starts the next. The corner is only for the chain on larger screens.
 
 ## The game
@@ -277,7 +280,7 @@ The master tile of 2.1, in the form of a chain. It keeps the anchor `#skills` an
 - Featured: Introduction to Front-End Development, which is the largest, Google AI Professional Certificate, OWASP API Top 10, Programming with JavaScript, JavaScript Engine (V8) and the browser, and Web Design with CSS Grid and Flexbox.
 - Google AI is one certificate, not eight. It covers applying AI to research, communication, data analysis and app building. Never present it as machine learning or AI engineering.
 - The featured ones drop on the table as the visitor scrolls, under the rules of "Playing the chain". The ones face down stay still: they only turn over when asked to.
-- On `/certifications`: filters by platform and area, plus "flip all". The empty state is designed.
+- On `/certifications`: filters by platform and area, plus "flip all". From 768 px each platform has its logo before its name, in the color of the text. On phones the filter is the native picker, which takes no drawings. The empty state is designed.
 - Screen readers always get the title, whichever side is up.
 - Details show the image and the credential link. The two Alura Latam certificates have no link, only the image. Never render `credentialId` or `linkedinCredentialId`.
 

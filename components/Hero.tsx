@@ -46,16 +46,21 @@ export async function Hero() {
           <li>
             <Tile href="#contact">{t("contactMe")}</Tile>
           </li>
+          <li className="hero-recruiters">
+            <Tile href={`/${locale}${recruiterPath}`}>
+              <span className="recruiters-label">{tCommon("recruiters")}</span>
+              <span aria-hidden="true" className="recruiters-end">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 12h15M13 5.5 19.5 12 13 18.5" />
+                </svg>
+              </span>
+            </Tile>
+          </li>
         </ul>
       </div>
 
       <div className="hero-facts">
-        <div>
-          <p>{t("yearsOfExperience", { years: profile.yearsOfExperience })}</p>
-          <a href={`/${locale}${recruiterPath}`} className="hero-recruiters">
-            {tCommon("recruiters")}
-          </a>
-        </div>
+        <p>{t("yearsOfExperience", { years: profile.yearsOfExperience })}</p>
         {/* An empty place on the table. Hovering or focusing it plays a tile. */}
         <a href="#contact" className="hero-slot">
           <span>{t("availability")}</span>

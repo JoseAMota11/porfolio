@@ -19,7 +19,7 @@ export async function Certifications() {
     <section
       id="certifications"
       aria-labelledby="certifications-title"
-      className="certifications page-width"
+      className="certifications second-tone page-width"
     >
       <div className="section-intro">
         <h2 id="certifications-title">{t("title")}</h2>

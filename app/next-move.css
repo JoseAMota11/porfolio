@@ -4,8 +4,7 @@
   .next-move {
     display: grid;
     gap: 1.25rem;
-    /* On phones the flag of About hangs below its section. */
-    padding-top: 7.1875rem;
+    padding-block: 3.5rem;
     overflow-x: clip;
 
     h2 {
@@ -56,12 +55,8 @@
   }
 
   @media (width >= 48rem) {
-    .next-move {
-      padding-top: 0;
-
-      p {
-        max-width: 60ch;
-      }
+    .next-move p {
+      max-width: 60ch;
     }
   }
 
